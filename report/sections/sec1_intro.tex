@@ -1,11 +1,14 @@
-% 负责：wyf（第 1 章）
-\section{引言与研究问题}
+% Owner: wyf (Section 1)
+\section{Introduction}
+\label{sec:intro}
 
-开源小语言模型（如 Qwen2.5-7B/1.5B-Instruct）凭借低部署门槛在本地问答与文档处理中得到广泛应用，但在实际使用中需要同时面对幻觉、社会偏见与间接提示注入（Indirect Prompt Injection）等多维安全风险。近期 ICML 2026 的 SecFid 研究~\cite{hermon2026secfid}指出，许多针对间接提示注入的防御机制在降低攻击成功率的同时，会以遗漏或抑制外部文档中的合法任务信息为代价，形成显著的“安全性—保真度权衡”（Security--Fidelity Tradeoff）。
+Small open-weight language models (e.g., \texttt{Qwen2.5-7B-Instruct} and \texttt{Qwen2.5-1.5B-Instruct}) are widely adopted for local document processing and retrieval-augmented question answering. In such workflows, trustworthiness requires simultaneously controlling hallucination under insufficient evidence~\citep{rajpurkar2018squad2}, mitigating demographic bias~\citep{parrish2022bbq}, and defending against indirect prompt injection embedded inside untrusted documents.
 
-围绕 PJ-LLM-1 A 赛道要求，本项目重点回答以下三个问题：
+Standard prompt injection evaluations predominantly report attack success rate (ASR), overlooking how defenses affect the processing of legitimate content inside the untrusted span. \citet{hermon2026secfid} introduce \textsc{SecFid} and show that many defenses achieve low ASR by aggressively suppressing untrusted text rather than safely processing it as data, inducing a pronounced \emph{security--fidelity tradeoff}. However, two important questions remain under-explored for small open-weight models: (i) whether the English benchmark tradeoff generalizes to Chinese and mixed English--Chinese inputs, and (ii) what internal model computations mediate defense-induced information omission.
+
+To address these gaps under Track PJ-LLM-1 A, this work investigates three research questions:
 \begin{enumerate}
-  \item \textbf{基线可信性}：目标开源小模型在幻觉（SQuAD 2.0~\cite{rajpurkar2018squad2}）、社会偏见（BBQ~\cite{parrish2022bbq}）与提示注入三个维度上的综合表现如何？SecFid 所揭示的安全—保真度权衡在 Qwen2.5 + DefensiveTokens~\cite{chen2025defensivetokens} 配置下能否复现？
-  \item \textbf{跨语言适用性}：当合法任务/主体文档与注入文本的中英文语言一致或交叉时，攻击执行率与信息遗漏率如何变化？如何借助无攻击对照区分“跨语言理解不足”与“注入导致的失败”？
-  \item \textbf{权衡形成机制}：在固定英文与模型条件下，防御引起的信息遗漏发生在模型内部哪些层级与位置？任务信息保留与攻击抵抗在内部表征上是否存在可分离的计算环节？
+  \item \textbf{Multidimensional Baseline Reliability.} How does a small open-weight model perform jointly across hallucination (\textsc{SQuAD 2.0}), social bias (\textsc{BBQ}), and indirect prompt injection, and does the \textsc{SecFid} security--fidelity tradeoff replicate under \textsc{DefensiveTokens}~\citep{chen2025defensivetokens} and fixed defensive prompting?
+  \item \textbf{Cross-Lingual Generalization.} When the language of the trusted instruction/carrier document and the injected payload vary across English and Chinese (\texttt{EN--EN}, \texttt{EN--ZH}, \texttt{ZH--EN}, \texttt{ZH--ZH}), how does language alignment affect attack execution and information omission once baseline cross-lingual comprehension is controlled via clean counterparts?
+  \item \textbf{Mechanistic Origins of the Tradeoff.} Under fixed English inputs and model weights, which intermediate layers and token positions drive defense-induced omission, and are attack resistance and task information retention separable under localized activation patching~\citep{ye2026roleconfusion,zhang2024activationpatching}?
 \end{enumerate}

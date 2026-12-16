@@ -1,0 +1,85 @@
+% Clean NeurIPS-style LaTeX template without running headers or venue footers.
+% Adapted for course project reports (compatible with XeLaTeX + Fandol CJK fallback).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{neurips_clean}[2026/12/16 Clean headerless NeurIPS-style report layout]
+
+% Fonts: clean Latin Modern (universal in XeLaTeX) + FandolSong fallback for inline Chinese examples
+\RequirePackage{xeCJK}
+\setCJKmainfont[AutoFakeBold=2.5]{FandolSong-Regular.otf}
+\setCJKmonofont{FandolSong-Regular.otf}
+\emergencystretch=1.5em
+
+% NeurIPS exact page geometry (5.5in x 9.0in body, centered on US Letter / A4)
+\RequirePackage[
+  a4paper,
+  textwidth=5.5in,
+  textheight=9.0in,
+  centering,
+  headheight=12pt,
+  headsep=20pt,
+  footskip=30pt
+]{geometry}
+
+% No running header, no conference notice footer; clean centered page number only
+\pagestyle{plain}
+
+% Paragraph style matching NeurIPS (no indentation, vertical spacing)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+
+% Section formatting matching NeurIPS
+\RequirePackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{3pt plus 1pt minus 1pt}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 1pt minus 1pt}{2pt plus 1pt minus 1pt}
+
+% NeurIPS-style title rules (4pt top, 1pt bottom)
+\newcommand{\@toptitlebar}{\hrule height 4\p@ \vskip 0.25in \vskip -\parskip}
+\newcommand{\@bottomtitlebar}{\vskip 0.29in \vskip -\parskip \hrule height 1\p@ \vskip 0.09in}
+
+\renewcommand{\maketitle}{%
+  \par
+  \begingroup
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+    \thispagestyle{plain}%
+    \vbox{%
+      \hsize\textwidth
+      \linewidth\hsize
+      \vskip 0.05in
+      \@toptitlebar
+      \centering
+      {\LARGE\bf \@title\par}
+      \@bottomtitlebar
+      \vskip 0.08in
+      \begin{tabular}[t]{c}\bf\rule{\z@}{20\p@}\@author\end{tabular}%
+      \vskip 0.18in
+    }%
+  \endgroup
+  \setcounter{footnote}{0}%
+}
+
+% NeurIPS-style abstract environment
+\renewenvironment{abstract}{%
+  \vskip 0.05in%
+  \centerline{\large\bf Abstract}%
+  \vspace{0.4ex}%
+  \begin{quote}%
+}{%
+  \par%
+  \end{quote}%
+  \vskip 0.8ex%
+}
+
+% Float & caption spacing matching NeurIPS
+\RequirePackage{caption}
+\captionsetup{font=small, labelfont=bf, skip=6pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+% Bibliography: natbib numerical style
+\RequirePackage[numbers, sort&compress]{natbib}
+\setlength{\bibsep}{3pt}

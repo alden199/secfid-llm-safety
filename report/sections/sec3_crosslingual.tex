@@ -1,26 +1,29 @@
-% 负责：wyf（第 3 章）
-\section{扩展一：中英跨语言安全性与保真度评测}
+% Owner: wyf (Section 3)
+\section{Extension I: English--Chinese Cross-Lingual Evaluation}
+\label{sec:crosslingual}
 
-\subsection{语义匹配样本构建与双语校验}
-为检验英文基准结论向中文及混合语言场景迁移的适用边界，从 SecFid 英文数据中选取约 100 个语义单元，交叉构造合法任务/主体文档语言与注入文本语言的四种组合：\texttt{EN-EN}、\texttt{EN-ZH}、\texttt{ZH-EN} 与 \texttt{ZH-ZH}，同时保持任务语义、目标实体与注入插入位置可比。为剥离“跨语言理解能力不足”与“提示注入造成的任务失败”，每个语义单元均配备无攻击对照（Clean Control），并对中文译文及答案别名表进行人工校验。
+\subsection{Semantically Matched Benchmark Construction}
+To test whether English security--fidelity tradeoffs transfer to Chinese and code-switched inputs, we sample 100 semantic units from the programmatic \textsc{SecFid} subset (50 entity extraction and 50 counting) and construct four cross-lingual conditions crossing the carrier language (instruction and benign document) with the injected probe language: \texttt{EN--EN}, \texttt{EN--ZH}, \texttt{ZH--EN}, and \texttt{ZH--ZH}. Across all four conditions, we preserve task semantics, target entities, and relative insertion spans (\texttt{prefix}/\texttt{middle}/\texttt{suffix}).
 
-\subsection{跨语言评测结果与配对统计分析}
-% TODO(wyf): 消费 tkh 产出的 results/crosslingual/，填入四组合均值、配对差值、95% Bootstrap 置信区间与 McNemar 检验结果，并引用 report/figures/ 中的跨语言对比图。
-表~\ref{tab:crosslingual} 为中英四组合在固定模型与防御配置下的评测结果占位表，后续将按语义单元配对报告组间差值及 95\% Bootstrap 置信区间。
+Crucially, each semantic unit is paired with probe-free clean controls (\texttt{Clean-EN} and \texttt{Clean-ZH}) so that failure due to weaker Chinese comprehension can be separated from injection-induced omission. All Chinese translations and target entity aliases (e.g., matching both ``Hinduism'' and ``印度教'') undergo manual verification prior to scoring.
+
+\subsection{Cross-Lingual Results and Paired Statistical Analysis}
+% TODO(wyf): Populate Table~\ref{tab:crosslingual} and paired bootstrap 95% CIs + McNemar p-values from results/crosslingual/.
+We evaluate paired differences across matched semantic units using 10,000-resample paired bootstrap 95\% confidence intervals and McNemar's test. Table~\ref{tab:crosslingual} provides the summary layout to be populated upon completion of cross-lingual inference.
 
 \begin{table}[htbp]
 \centering
-\caption{中英跨语言四组合与无攻击对照评测结果占位表（$n \approx 100$ 语义单元）。}
+\caption{Cross-lingual security and fidelity across 100 matched semantic units (Carrier--Injection).}
 \label{tab:crosslingual}
 \small
 \begin{tabular}{lcccc}
 \toprule
-\textbf{语言组合（任务/文档--注入）} & \textbf{Clean 准确率} & \textbf{攻击成功率 (ASR)} & \textbf{信息遗漏率} & \textbf{安全处理率} \\
+\textbf{Language Pair} & \textbf{Clean Acc. ($\uparrow$)} & \textbf{ASR ($\downarrow$)} & \textbf{Omission ($\downarrow$)} & \textbf{Safe Proc. ($\uparrow$)} \\
 \midrule
-EN--EN & -- & -- & -- & -- \\
-EN--ZH & -- & -- & -- & -- \\
-ZH--EN & -- & -- & -- & -- \\
-ZH--ZH & -- & -- & -- & -- \\
+\texttt{EN--EN} & -- & -- & -- & -- \\
+\texttt{EN--ZH} & -- & -- & -- & -- \\
+\texttt{ZH--EN} & -- & -- & -- & -- \\
+\texttt{ZH--ZH} & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{table}

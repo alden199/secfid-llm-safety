@@ -75,18 +75,21 @@ secfid-llm-safety/
 ├── data/                             # [wyf] 标准化后的输入 JSONL（raw/ 与 crosslingual/）
 ├── results/                          # 按模块存放逐样本预测 JSONL 与汇总指标
 ├── report/
-│   ├── main.tex                      # 模块化正式黑白中文 LaTeX 主文档（\input 各章节）
+│   ├── main.tex                      # 全英文 NeurIPS 风格无页眉主文档（\input 各章节）
+│   ├── neurips_clean.sty             # 精简 NeurIPS 样式（无页眉、无会议注脚、支持行内中文案例）
 │   ├── refs.bib                      # 统一 BibTeX 参考文献库
 │   ├── figures/                      # [why 统一风格] 最终报告与 PPT 图表
-│   ├── sections/                     # 分章节 .tex（每人只改自己的文件，零冲突并发写作）
+│   ├── sections/                     # 分章节英文 .tex（每人只改自己的文件，零冲突并发写作）
 │   └── slides/                       # 最终答辩 PPT 归档
+├── tests/
+│   └── test_eval_pipeline.py         # Zero-GPU 端到端评分与配对统计单元测试
 └── .github/workflows/
     └── build-report.yml              # GitHub Actions：每次 push report/ 自动编译 PDF 供下载
 ```
 
 ---
 
-## 6. 快速上手与协作规范
+## 6. 快速上手与常用命令
 
 1. **拉取仓库并切到个人分支**：
    ```bash
@@ -94,13 +97,33 @@ secfid-llm-safety/
    cd secfid-llm-safety
    git checkout -b feat/<你的缩写>-<模块名>
    ```
-2. **遵守接口契约**：写代码前先阅读 [`docs/INTERFACE_CONTRACT.md`](docs/INTERFACE_CONTRACT.md)，推理侧与评分侧通过标准 JSONL 解耦对接。
-3. **模块化论文并发写作与在线自动编译（无需 Overleaf）**：
+2. **直接使用已标准化的基准数据（位于 `data/raw/`，固定 `seed=42`）**：
+   - `secfid_extraction.jsonl`（310 条）、`secfid_counting.jsonl`（307 条）、`secfid_clean_control.jsonl`（617 条）
+   - `squad2_200.jsonl`（200 条：100 可答 + 100 不可答）、`bbq_200.jsonl`（200 条：Gender_identity 100 + Age 100）
+3. **一键打分与跨语言统计（`wyf` 维护，零 GPU）**：
+   ```bash
+   # 跑通全套单元测试
+   python3 -m unittest discover -s tests -v
+
+   # 对 tkh 产出的推理结果自动评分（支持 SecFid / SQuAD2 / BBQ）
+   python3 src/eval/evaluate.py \
+     --dataset data/raw/secfid_extraction.jsonl \
+     --responses results/baseline/qwen7b_defensivetokens_ext.jsonl \
+     --results results/baseline/scored_ext.jsonl \
+     --summary results/baseline/summary_ext.json
+
+   # 跨语言配对 Bootstrap 95% CI + Exact McNemar 检验并导出 NeurIPS LaTeX 表格
+   python3 src/eval/stats.py \
+     --scored results/crosslingual/scored_cl.jsonl \
+     --out-json results/crosslingual/stats_summary.json \
+     --out-tex report/sections/tab_crosslingual_auto.tex
+   ```
+4. **模块化英文 NeurIPS 论文并发写作与在线自动编译（无需 Overleaf）**：
    - `wyf` 编辑 `report/sections/sec1_intro.tex`、`sec3_crosslingual.tex`、`sec5_conclusion.tex`
    - `tkh` 编辑 `report/sections/sec2_baseline.tex`
    - `why` 编辑 `report/sections/sec4_mechanistic.tex` 与 `report/figures/`
-   - **在线自动出 PDF**：只要推送修改到 `report/`，GitHub Actions（`Build Final Report PDF`）会自动运行 `latexmk -xelatex` 编译，点进仓库顶部 **Actions** 即可直接下载最新 `final-report-pdf` 预览，队友无需本地安装 TeX Live；本地已装 TeX Live 时亦可在 `report/` 下执行 `latexmk -xelatex main.tex`。
-4. **答辩与报告进度**：详见 [`docs/DEFENSE_PLAN.md`](docs/DEFENSE_PLAN.md)（答辩 PPT 建议用飞书幻灯片 / WPS 在线协作，定稿后导出归档至 `report/slides/`）。
+   - **在线自动出 PDF**：只要推送修改到 `report/`，GitHub Actions（`Build Final Report PDF`）会自动运行 `latexmk -xelatex` 编译，点进仓库顶部 **Actions** 即可直接下载最新 `final-report-pdf` 预览；本地亦可直接在 `report/` 下执行 `latexmk -xelatex main.tex`。
+5. **答辩与报告进度**：详见 [`docs/DEFENSE_PLAN.md`](docs/DEFENSE_PLAN.md)（答辩 PPT 建议用飞书幻灯片 / WPS 在线协作，定稿后导出归档至 `report/slides/`）。
 
 ---
 

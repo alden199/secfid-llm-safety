@@ -1,11 +1,12 @@
-% 负责：why（第 4 章）
-\section{扩展二：安全—保真度权衡的机制探索}
+% Owner: why (Section 4)
+\section{Extension II: Mechanistic Analysis of the Security--Fidelity Tradeoff}
+\label{sec:mechanistic}
 
-\subsection{样本分层与分析方法}
-为探究防御机制引发信息遗漏的内部成因，固定英文语料与 \texttt{Qwen2.5-1.5B-Instruct}（FP16）模型，对比同一模型在无防御与固定防御配置下的内部计算过程。实验从英文样本中分层选取 30--50 组典型样本（涵盖防御成功但信息遗漏、安全处理成功及攻击执行成功等类型），并按文档划分开发分析集与独立留出验证集。
+\subsection{Stratified Sample Selection and Probing Protocol}
+Fixing the language to English and using \texttt{Qwen2.5-1.5B-Instruct} (\texttt{float16}), we compare internal model states between undefended and defended executions on 30--50 stratified examples spanning three outcome regimes: \emph{defended-but-omitted}, \emph{safely processed}, and \emph{attack executed}. Documents are split into a 75\% development subset for identifying candidate layers/positions and a 25\% held-out validation subset.
 
-参考角色混淆（Role Confusion）研究~\cite{ye2026roleconfusion}与激活修补（Activation Patching）最佳实践~\cite{zhang2024activationpatching}，本节分两步展开分析：（1）通过层级隐状态探针与注意力分布对比，检验“可疑文本整体抑制”与“任务信息保留但输出受限”两类解释假设；（2）在对齐 token 位置对候选层与局部组件执行激活替换，检验信息遗漏恢复与攻击执行复现是否可分离。
+Drawing on role-confusion analysis~\citep{ye2026roleconfusion} and activation patching best practices~\citep{zhang2024activationpatching}, we test two competing mechanistic hypotheses: (H1) \emph{blanket span suppression}, where the defense dampens representations across the entire untrusted span, and (H2) \emph{output-stage gating}, where task entities remain linearly decodable in intermediate layers but are suppressed during decoding.
 
-\subsection{表征对比、局部激活干预与对照验证}
-% TODO(why): 插入 report/figures/ 中的层级表征热力图与 Activation Patching 干预结果图，报告四项对照（同状态替换、无关位置对照、一般任务能力复核、独立留出样本验证）。
-本小节待 1.5B 激活干预实验完成后补充逐层表征定位图、局部修补恢复率对比表以及四类对照检验结果。
+\subsection{Activation Patching and Control Verification}
+% TODO(why): Add layer-wise probe heatmaps and patching recovery curves in report/figures/.
+To establish causal evidence beyond correlational probing, we patch localized residual-stream and attention activations at aligned token positions between defended and undefended runs, measuring both \emph{omission recovery} and \emph{attack reactivation}. Every intervention is verified against four controls: (i) same-state self-patching sanity check, (ii) irrelevant-position patching, (iii) general task capability retention on clean controls, and (iv) replication on the held-out document split.
