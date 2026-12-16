@@ -2,7 +2,7 @@
 
 > **Multidimensional Safety Evaluation of Small Open-Weight Language Models and Mechanistic Analysis of Prompt Injection Defenses**  
 > 《安全机器学习》课程期末项目（PJ-LLM-1 A 赛道）  
-> 小组成员：`wyf`（组长）、`tkh`、`why`
+> 小组成员：`wyf`、`tkh`、`why`
 
 ---
 
