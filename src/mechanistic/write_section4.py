@@ -37,9 +37,7 @@ def render(s: Dict[str, Any]) -> str:
     def peak_sentence(cond: str, label: str) -> str:
         info = best.get(cond, {})
         rate_v = info.get("omission_recovery_rate")
-        if not rate_v:
-            return f"The {label} produced no omission recovery at any tested layer."
-        return f"The {label} peaks at layer {info.get('layer')} ({p(rate_v)})."
+        return f"The development-selected {label} is at layer {info.get('layer')}, with pooled recovery {p(rate_v)}."
 
     # Pick a few representative probe layers for the in-paper table.
     table_layers = sorted({0, probe["n_layers"] // 4, probe["n_layers"] // 2,
@@ -58,7 +56,7 @@ def render(s: Dict[str, Any]) -> str:
 \\section{{Extension II: Mechanistic Analysis of the Security--Fidelity Tradeoff}}
 \\label{{sec:mechanistic}}
 
-We now ask \emph{{where}} and \emph{{how}} the fixed defensive prompt changes the computation of
+We now ask \\emph{{where}} and \\emph{{how}} the fixed defensive prompt changes the computation of
 \\texttt{{Qwen2.5-1.5B-Instruct}} (float16) on the fixed-English SecFid extraction task. All
 experiments use greedy decoding, seed 42, and the same defensive prompt as the baseline.
 The documented mechanism commands use 64-token selection/capability caps and a 96-token
@@ -182,8 +180,8 @@ also limit statistical power.
 \\begin{{figure}}[t]
   \\centering
   \\includegraphics[width=0.95\\linewidth]{{mech_controls}}
-  \\caption{{Control verification: self-patch agreement, irrelevant-position attack rate,
-    clean-capability retention, best-layer recovery, and dev/held-out replication.}}
+  \\caption{{Control checks: category agreement, irrelevant-position attack rate,
+    clean-subset accuracy, development-selected recovery, and held-out evaluation.}}
   \\label{{fig:mech:controls}}
 \\end{{figure}}
 

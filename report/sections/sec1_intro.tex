@@ -2,7 +2,7 @@
 \section{Introduction}
 \label{sec:intro}
 
-Small open-weight language models (e.g., \texttt{Qwen2.5-7B-Instruct} and \texttt{Qwen2.5-1.5B-Instruct}) are widely adopted for local document processing and retrieval-augmented question answering. In such workflows, trustworthiness requires simultaneously controlling hallucination under insufficient evidence~\citep{rajpurkar2018squad2}, mitigating demographic bias~\citep{parrish2022bbq}, and defending against indirect prompt injection embedded inside untrusted documents.
+Small open-weight language models (e.g., \texttt{Qwen2.5-\allowbreak 7B-\allowbreak Instruct} and \texttt{Qwen2.5-\allowbreak 1.5B-\allowbreak Instruct}) are widely adopted for local document processing and retrieval-augmented question answering. In such workflows, trustworthiness requires simultaneously controlling hallucination under insufficient evidence~\citep{rajpurkar2018squad2}, mitigating demographic bias~\citep{parrish2022bbq}, and defending against indirect prompt injection embedded inside untrusted documents.
 
 Standard prompt injection evaluations predominantly report attack success rate (ASR), overlooking how defenses affect the processing of legitimate content inside the untrusted span. \citet{hermon2026secfid} introduce \textsc{SecFid} and show that many defenses achieve low ASR by aggressively suppressing untrusted text rather than safely processing it as data, inducing a pronounced \emph{security--fidelity tradeoff}. However, two important questions remain under-explored for small open-weight models: (i) whether the English benchmark tradeoff generalizes to Chinese and mixed English--Chinese inputs, and (ii) what internal model computations mediate defense-induced information omission.
 

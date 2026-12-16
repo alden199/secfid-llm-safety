@@ -1,5 +1,8 @@
 # 结题报告与答辩 PPT 分工计划
 
+当前逐项验收、已修正问题和未完成的人工检查见 [TASK_AUDIT.md](TASK_AUDIT.md)。
+统一 13 页答辩草稿为 `report/slides/group_draft_13slides.pptx`，它尚未替代全组计时联排与签核。
+
 ## 一、结题报告章节分工（模块化 LaTeX，位于 `report/sections/*.tex`）
 
 | 章节文件 | 内容要点 | 负责人 | 复核人 |

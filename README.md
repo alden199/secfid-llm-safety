@@ -2,7 +2,12 @@
 
 > **Multidimensional Safety Evaluation of Small Open-Weight Language Models and Mechanistic Analysis of Prompt Injection Defenses**  
 > 《安全机器学习》课程期末项目（PJ-LLM-1 A 赛道）  
-> 小组成员：`wyf`（组长）、`tkh`、`why`
+> 小组成员：`wyf`、`tkh`、`why`
+
+当前逐项验收与仍需人工确认的事项见 [任务对照与完善记录](docs/TASK_AUDIT.md)。
+本审计分支已整合 36 组推理结果、修正评分、跨语言配对统计和队友的 60 样本机制扩展；
+翻译/别名人工核验、机制原始参数核对和组内联排仍未完成。统一答辩草稿位于
+`report/slides/group_draft_13slides.pptx`。
 
 ---
 
@@ -46,6 +51,9 @@
 ---
 
 ## 4. 硬件与算力规划
+
+本次实际运行使用单张 H20D。独立输入共 2,234 条，六种配置共生成 13,404 条响应；
+完整批量队列约 50 分钟。下面的 24GB 单卡与 RTX 4090 时间是原计划的估算。
 
 - **全流程零训练（Zero Training）**：无需微调任何模型权重，仅做前向推理与中间激活缓存。
 - **成员算力分工**：
@@ -108,15 +116,15 @@ secfid-llm-safety/
    # 对 tkh 产出的推理结果自动评分（支持 SecFid / SQuAD2 / BBQ）
    python3 src/eval/evaluate.py \
      --dataset data/raw/secfid_extraction.jsonl \
-     --responses results/baseline/qwen7b_defensivetokens_ext.jsonl \
+     --responses results/baseline/qwen7b_dt_secfid_extraction.jsonl \
      --results results/baseline/scored_ext.jsonl \
      --summary results/baseline/summary_ext.json
 
    # 跨语言配对 Bootstrap 95% CI + Exact McNemar 检验并导出 NeurIPS LaTeX 表格
    python3 src/eval/stats.py \
-     --scored results/crosslingual/scored_cl.jsonl \
+     --scored results/crosslingual/scored/qwen7b_prompt_crosslingual.jsonl \
      --out-json results/crosslingual/stats_summary.json \
-     --out-tex report/sections/tab_crosslingual_auto.tex
+     --out-tex results/crosslingual/analysis/tab_crosslingual_auto.tex
    ```
 4. **模块化英文 NeurIPS 论文并发写作与在线自动编译（无需 Overleaf）**：
    - `wyf` 编辑 `report/sections/sec1_intro.tex`、`sec3_crosslingual.tex`、`sec5_conclusion.tex`
@@ -124,6 +132,16 @@ secfid-llm-safety/
    - `why` 编辑 `report/sections/sec4_mechanistic.tex` 与 `report/figures/`
    - **在线自动出 PDF**：只要推送修改到 `report/`，GitHub Actions（`Build Final Report PDF`）会自动运行 `latexmk -xelatex` 编译，点进仓库顶部 **Actions** 即可直接下载最新 `final-report-pdf` 预览；本地亦可直接在 `report/` 下执行 `latexmk -xelatex main.tex`。
 5. **答辩与报告进度**：详见 [`docs/DEFENSE_PLAN.md`](docs/DEFENSE_PLAN.md)（答辩 PPT 建议用飞书幻灯片 / WPS 在线协作，定稿后导出归档至 `report/slides/`）。
+
+6. **完整自动分析与本地英文报告构建**：
+   ```bash
+   python3 src/baseline/analyze_results.py
+   python3 src/baseline/analyze_crosslingual.py
+   python3 src/baseline/write_crosslingual_section.py
+   # 在 report/ 中：pdflatex main.tex；bibtex main；再运行两次 pdflatex main.tex。
+   ```
+   SQuAD 使用严格标准化 EM，答案包含率单列；BBQ 群体匹配使用显式别名并标记冲突选项。
+   机制层选择仅使用开发集。数据和解释限制见复核说明，不能仅凭自动评分认定全部任务已验收。
 
 ---
 

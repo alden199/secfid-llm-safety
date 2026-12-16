@@ -78,6 +78,15 @@ class Canvas:
         self.text(0.62, 0.72, 12.15, 0.52, title, 25, INK, True)
         self.text(0.62, 1.31, 12.0, 0.32, subtitle, 10.5, GRAY)
 
+    def picture(self, path, x, y, width, height):
+        source = Image.open(path).convert("RGB")
+        ratio = min(width / source.width, height / source.height)
+        w, h = source.width * ratio, source.height * ratio
+        xx, yy = x + (width-w)/2, y + (height-h)/2
+        self.slide.shapes.add_picture(str(path), Inches(xx), Inches(yy), width=Inches(w), height=Inches(h))
+        preview = source.resize((round(w*SCALE), round(h*SCALE)))
+        self.image.paste(preview, (round(xx*SCALE), round(yy*SCALE)))
+
 
 def pct(value):
     return f"{100 * value:.1f}%"
@@ -171,8 +180,8 @@ def make_scans_slide(pres, models):
         "P5: Strict normalized EM is low because the model often gives explanations; the separate "
         "answer-containing rate is not exact match. BBQ uses explicit subgroup aliases and rejects "
         "conflicting declarations. Positive signed bias favors the stereotyped option; a low score "
-        "does not guarantee good accuracy. Three ambiguous responses across all six configurations "
-        "remain unresolved. Close with the two inspected examples, without treating them as frequency estimates.")
+        "does not guarantee good accuracy. One contradictory response across all six configurations "
+        "remains unresolved. Close with the two inspected examples, without treating them as frequency estimates.")
     return c.image
 
 

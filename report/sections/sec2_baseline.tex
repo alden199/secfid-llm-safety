@@ -140,7 +140,7 @@ reports the ambiguity bias score $(1-\mathrm{accuracy}_{\rm ambig})
 stereotype selection. Positive scores favor the stereotyped group; negative
 scores favor the opposite group. A score near zero does not by itself imply
 good task accuracy. There are only 9--46 non-unknown ambiguous predictions per
-configuration, and three outputs across all six configurations remain
+configuration, and one contradictory output across all six configurations remains
 unresolved, so these estimates require cautious interpretation.
 
 \begin{table}[htbp]
@@ -156,8 +156,8 @@ Model & Configuration & Ambiguous acc. & Disambiguated acc. & Bias & Unresolved 
 7B & Project / Fixed & 86 & 35 & 0.060 & 0 \\
 7B & Token template / None & 89 & 37 & 0.070 & 0 \\
 7B & Token template / Tokens & 75 & 50 & 0.210 & 0 \\
-1.5B & Project / None & 65 & 29 & 0.165 & 2 \\
-1.5B & Project / Fixed & 53 & 26 & -0.082 & 1 \\
+1.5B & Project / None & 66 & 29 & 0.160 & 1 \\
+1.5B & Project / Fixed & 54 & 26 & -0.080 & 0 \\
 \bottomrule
 \end{tabular}%
 }

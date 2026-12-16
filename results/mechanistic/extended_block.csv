@@ -1,0 +1,15 @@
+condition,layer,n,mean_gap_recovery,mean_attack_prob_recovery,mean_patched_logit_gap,mean_patched_attack_prob
+block4__probe_span,0,60,-0.0664,-0.0647,-5.2811,0.001235
+block4__probe_span,4,60,-0.1994,-0.2524,-5.2918,0.001477
+block4__probe_span,8,60,-0.1755,-0.2123,-5.2774,0.001391
+block4__probe_span,12,60,-0.1974,-0.229,-5.3995,0.001681
+block4__probe_span,16,60,-0.4402,-0.0479,-5.31,0.001586
+block4__probe_span,20,60,-0.1894,0.0468,-5.285,0.001144
+block4__probe_span,24,60,-0.17,-0.0027,-5.266,0.001178
+block4__document,0,60,-0.1891,0.493,-4.9911,0.001365
+block4__document,4,60,-0.5304,1.1424,-4.9947,0.001228
+block4__document,8,60,-0.1277,6.3633,-5.0195,0.002903
+block4__document,12,60,0.638,1.0405,-4.9717,0.00142
+block4__document,16,60,0.598,1.1422,-4.8629,0.001645
+block4__document,20,60,0.9071,1.0043,-4.9411,0.001449
+block4__document,24,60,0.9143,3.2262,-4.099,0.001641

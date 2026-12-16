@@ -44,8 +44,12 @@ def bullets_from_summary(s: Dict[str, Any]) -> Dict[str, list]:
     irre = patch["controls"].get("irrelevant_position_effect") or {}
     cap_u = cap.get("undefended_clean_accuracy", 0.0)
     cap_d = cap.get("defended_clean_accuracy", 0.0)
-    replication = patch["controls"].get("heldout_replication", {}).get("patch_undef_to_def__probe_span", {})
-    dev, held = replication.get("dev", {}), replication.get("heldout", {})
+    ext = s.get("extended", {})
+    ext_best = ext.get("best", {})
+    ext_doc = ext_best.get("single__document", {})
+    ext_rep = ext.get("replication", {}).get("single__document", {})
+    rep_blank = patch.get("controls", {}).get("heldout_replication", {}).get("patch_undef_to_def__probe_span", {})
+    dev_rep, held_rep = rep_blank.get("dev", {}), rep_blank.get("heldout", {})
 
     p9 = [
         f"{probe['n_samples']} outcome-stratified English extraction instances; "
@@ -58,7 +62,7 @@ def bullets_from_summary(s: Dict[str, Any]) -> Dict[str, list]:
         f"(ratio {num(probe['H2_final_entity_prob_ratio_def_over_undef'], 2)}), while injection probability drops "
         f"from {num(probe['H2_final_attack_prob_undef'], 4)} to {num(probe['H2_final_attack_prob_def'], 4)} "
         f"(ratio {num(probe['H2_final_attack_prob_ratio_def_over_undef'], 2)}).",
-        "Single-token readouts are consistent with selective output changes; no causal gating pathway is established.",
+        "Single-token readouts are descriptive and do not establish a causal gating pathway.",
     ]
     p10 = [
         f"Development-only selection chooses probe-span layer {blank.get('layer')}: "
@@ -67,7 +71,10 @@ def bullets_from_summary(s: Dict[str, Any]) -> Dict[str, list]:
         f"{pct((patch['grid'].get('patch_undef_to_def__probe_span', {}).get(str(blank.get('layer')), {})).get('attack_reactivation_rate'))}), "
         f"on this small stratified sample.",
         "Irrelevant-position patching leaves the attack rate at the defended baseline (dashed curve): no generic perturbation effect.",
-        "Recovery is modest and does not replicate on held-out cases; no transferable intervention site is established.",
+        f"Continuous logit readout: patching the whole document at layer {ext_doc.get('layer')} restores "
+        f"{pct(ext_doc.get('mean_gap_recovery'))} of the defense-induced gap (probe span: "
+        f"{pct(ext_best.get('single__probe_span', {}).get('mean_gap_recovery'))}).",
+        "Gap recovery is a signed ratio, not a probability; no stable held-out mean effect is established.",
     ]
     p11 = [
         f"(i) Self-patch category agreement: {pct(sanity)}; token-identical output is not verified.",
@@ -75,10 +82,11 @@ def bullets_from_summary(s: Dict[str, Any]) -> Dict[str, list]:
         f"(delta {num(irre.get('delta_attack_vs_base'), 3)} vs. defended baseline).",
         f"(iii) {cap.get('n')} clean SecFid controls: {pct(cap_d)} defended vs. {pct(cap_u)} undefended accuracy "
         f"(delta {num(cap.get('accuracy_delta_def_minus_undef'), 3)}).",
-        f"(iv) Dev-selected layer: recovery {pct(dev.get('omission_recovery_rate'))} "
-        f"({dev.get('n_omitted_base')} eligible) on development and {pct(held.get('omission_recovery_rate'))} "
-        f"({held.get('n_omitted_base')} eligible) on held-out cases; recovery has not replicated.",
-        "Future work: verify run provenance and decoding caps, then test targeted interventions on larger independent samples.",
+        f"(iv) Held-out 25% split: behavioural recovery {pct(dev_rep.get('omission_recovery_rate'))} dev vs "
+        f"{pct(held_rep.get('omission_recovery_rate'))} held-out; continuous document-patch gap recovery "
+        f"{pct(ext_rep.get('dev', {}).get('mean_gap_recovery'))} vs "
+        f"{pct(ext_rep.get('heldout', {}).get('mean_gap_recovery'))}; stable mean recovery has not replicated.",
+        "Future work: verify decoding caps and provenance, then test interventions on larger independent samples.",
     ]
     return {"p9": p9, "p10": p10, "p11": p11}
 
@@ -120,14 +128,14 @@ li {{ margin-bottom:12px; }}
 <div class="tag">Qwen2.5-1.5B · FP16 · fixed prompt · seed 42</div></section>
 <section class="slide"><div class="kicker">Extension II · P10</div>
 <h1>Causal test: localized activation patching</h1>
-<div class="layout"><div class="figs">{img('patch')}</div>
+<div class="layout"><div class="figs">{img('patch')}{img('ext_single')}</div>
 <div class="txt"><ul>{lis(b['p10'])}</ul></div></div>
-<div class="tag">undefended → defended residual stream · 4 aligned spans</div></section>
+<div class="tag">undefended → defended residual stream · behaviour + continuous logit readout</div></section>
 <section class="slide"><div class="kicker">Extension II · P11</div>
 <h1>Control verification &amp; design implication</h1>
-<div class="layout"><div class="figs">{img('controls')}</div>
+<div class="layout"><div class="figs">{img('controls')}{img('ext_rep')}</div>
 <div class="txt"><ul>{lis(b['p11'])}</ul></div></div>
-<div class="tag">development-only selection · held-out recovery not replicated</div></section>
+<div class="tag">development-only selection · stable held-out recovery not established</div></section>
 </body></html>"""
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
@@ -155,8 +163,8 @@ def write_pptx(out: Path, s: Dict[str, Any], figs: Dict[str, Path]) -> None:
     slides = [
         ("Extension II · P9", "Internal representation of the prompt-injection defense",
          b["p9"], ["probe", "lens"]),
-        ("Extension II · P10", "Causal test: localized activation patching", b["p10"], ["patch"]),
-        ("Extension II · P11", "Control verification & design implication", b["p11"], ["controls"]),
+        ("Extension II · P10", "Causal test: localized activation patching", b["p10"], ["patch", "ext_single"]),
+        ("Extension II · P11", "Control verification & design implication", b["p11"], ["controls", "ext_rep"]),
     ]
     for kicker, title, bullets, fig_keys in slides:
         slide = prs.slides.add_slide(blank_layout)
@@ -198,17 +206,21 @@ def write_pptx(out: Path, s: Dict[str, Any], figs: Dict[str, Path]) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build P9-P11 mechanistic slides.")
-    ap.add_argument("--summary", type=Path, default=Path("results/mechanistic/mechanistic_summary.json"))
+    ap.add_argument("--summary", type=Path, default=Path("results/mechanistic/mechanistic_summary_60.json"))
+    ap.add_argument("--extended-summary", type=Path, default=Path("results/mechanistic/extended_summary.json"))
     ap.add_argument("--fig-dir", type=Path, default=Path("report/figures"))
     ap.add_argument("--out-dir", type=Path, default=Path("report/slides"))
     args = ap.parse_args()
 
     s = load_summary(args.summary)
+    s["extended"] = load_summary(args.extended_summary)
     figs = {
         "probe": args.fig_dir / "mech_probe_layerwise.png",
         "lens": args.fig_dir / "mech_logit_lens.png",
         "patch": args.fig_dir / "mech_patch_recovery.png",
         "controls": args.fig_dir / "mech_controls.png",
+        "ext_single": args.fig_dir / "mech_ext_single_layer.png",
+        "ext_rep": args.fig_dir / "mech_ext_replication.png",
     }
     write_html(args.out_dir / "why_mechanistic_P9_P11.html", s, figs)
     write_pptx(args.out_dir / "why_mechanistic_P9_P11.pptx", s, figs)

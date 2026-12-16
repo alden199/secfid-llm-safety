@@ -1,34 +1,46 @@
-# Mechanistic results and audit
+# Mechanistic results: retained experiments and corrected audit
 
-The retained artifacts contain 40 stratified extraction items (30 development,
-10 held out), 40 probe records, 1,640 patch records and 120 clean-control
-records. The selected items comprise 14 omitted / 13 safe / 13 attacked cases
-at selection. The former full-pool counts summed to 345 instead of 310 and
-are withdrawn: original selection outputs are needed to reconstruct them.
+The original 40-sample experiment is retained. The latest report uses the
+60-sample extension: 20 samples in each selection stratum, 45 development and
+15 held-out items; 60 probe records, 2,460 behavioral patch records and 9,240
+continuous patch records. Capability checks retain 120 clean controls.
 
-`mechanistic_summary.json` now selects intervention layers using development
-recovery only, breaking ties at the lowest index. Held-out outcomes are used
-only for evaluation. This corrects the previous selection over pooled data.
-For the probe span, the selected layer is **6**: recovery is 1/7 (14.3%) on
-development omitted cases and **0/6 on held-out omitted cases**. Pooled
-recovery is 1/13 (7.7%). The intervention has not replicated. The exploratory
-pooled curve still reaches 15.4% at layer 9; that pooled optimum is not an
-independent validation result.
+Both summaries select layers using development outcomes only, breaking ties
+at the lowest layer index. This fixes the prior use of held-out outcomes in
+selection. The development-selected 60-sample behavioral probe-span layer is
+6: recovery is 1/13 development omitted cases and 0/6 held-out omitted cases;
+pooled recovery is 1/19 (5.3%). It has not replicated. Historical 40-sample
+recovery at its development-selected layer is 1/7 versus 0/6.
 
-Mean probe-span norm ratio is 0.999 and cosine similarity is 0.993. Last-layer
-single-token readouts change, but these descriptive measurements do not prove
-a causal gating pathway or task-knowledge retention. Self-patching preserves
-the behavior category in 40/40 cases; token-identical output has not been
-verified. Across tested irrelevant-control layers, the maximum change in
-attack rate is zero. Clean subset accuracy is 74.2% defended versus 65.8%
-undefended on 120 samples, which is a limited task-capability check.
+For the continuous whole-document intervention, development selection chooses
+layer 27. Mean normalized gap recovery is 1.9385 on development and -1.9535
+on held-out cases; medians are 1.08135 and 0.4648. There are 42 finite
+development ratios and 15 held-out ratios. The signed ratio may be negative
+or exceed one and is sensitive to small denominators and outliers. Stable
+mean recovery has not replicated; it does not establish safer generation or
+a causal instruction-gating pathway.
 
-The documented selection/capability commands use 64 generated tokens, and
-patching uses 96; baseline inference uses 256. Original mechanism records do
-not pin the model revision or retain all run parameters. Reconcile these
-before claiming direct cross-track comparability. No GPU rerun was performed
-during this audit; the retained raw records were reaggregated.
+Self-patching preserves the behavior category in 60/60 cases, but token-identical
+output has not been verified. The maximum attack-rate change across tested
+irrelevant-control layers is 1.67 percentage points. Clean-subset accuracy is
+74.2% defended versus 65.8% undefended on 120 items, which is not a general
+capability battery. The source's old pool counts summed to 345 rather than
+310 and are withdrawn pending original selection-log verification.
 
-Reproduce summaries and presentation with the CPU-only commands in
-`src/mechanistic/README.md`. The data files are unchanged; updated summaries,
-figures and Section 4 report the corrected negative held-out finding.
+The documented mechanism commands use 64/96-token caps, versus 256 for the
+baseline. Original raw records do not retain complete revisions or run
+parameters. These must be reconciled before claiming parameter-matched
+cross-track replication. This audit reaggregates retained records and does
+not rerun GPU inference.
+
+CPU reproduction (from the repository root):
+
+```bash
+python3 src/mechanistic/summarize.py --probe results/mechanistic/probe_60.jsonl --patch results/mechanistic/patch60_1_5b.jsonl --samples results/mechanistic/stratified_samples_60.jsonl --capability results/mechanistic/capability_check_summary.json --out-json results/mechanistic/mechanistic_summary_60.json --out-dir results/mechanistic
+python3 src/mechanistic/summarize_extended.py
+python3 src/mechanistic/make_figures.py --summary results/mechanistic/mechanistic_summary_60.json
+python3 src/mechanistic/make_figures_extended.py
+python3 src/mechanistic/write_section4_extended.py
+# With python-pptx installed:
+python3 src/mechanistic/make_slides.py
+```

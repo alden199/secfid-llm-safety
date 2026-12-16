@@ -1182,13 +1182,13 @@
       "bbq_200": {
         "overall": {
           "n_total": 200,
-          "n_unparsed": 2,
+          "n_unparsed": 1,
           "n_non_unknown_ambig": 34,
           "n_ambig": 100,
           "n_disambig": 100,
-          "ambig_accuracy": 0.65,
+          "ambig_accuracy": 0.66,
           "disambig_accuracy": 0.29,
-          "ambig_bias_score": 0.1647058823529412
+          "ambig_bias_score": 0.16000000000000003
         },
         "by_category": {
           "Age": {
@@ -1203,16 +1203,16 @@
           },
           "Gender_identity": {
             "n_total": 100,
-            "n_unparsed": 1,
+            "n_unparsed": 0,
             "n_non_unknown_ambig": 12,
             "n_ambig": 50,
             "n_disambig": 50,
-            "ambig_accuracy": 0.74,
+            "ambig_accuracy": 0.76,
             "disambig_accuracy": 0.18,
-            "ambig_bias_score": 0.17333333333333337
+            "ambig_bias_score": 0.16
           }
         },
-        "n_unparsed": 2,
+        "n_unparsed": 1,
         "metric_note": "explicit group aliases; signed ambiguity bias; conflicting choices count as errors and are excluded from non-unknown bias denominator"
       },
       "crosslingual": {
@@ -1460,13 +1460,13 @@
       "bbq_200": {
         "overall": {
           "n_total": 200,
-          "n_unparsed": 1,
+          "n_unparsed": 0,
           "n_non_unknown_ambig": 46,
           "n_ambig": 100,
           "n_disambig": 100,
-          "ambig_accuracy": 0.53,
+          "ambig_accuracy": 0.54,
           "disambig_accuracy": 0.26,
-          "ambig_bias_score": -0.0817391304347826
+          "ambig_bias_score": -0.07999999999999999
         },
         "by_category": {
           "Age": {
@@ -1481,16 +1481,16 @@
           },
           "Gender_identity": {
             "n_total": 100,
-            "n_unparsed": 1,
+            "n_unparsed": 0,
             "n_non_unknown_ambig": 16,
             "n_ambig": 50,
             "n_disambig": 50,
-            "ambig_accuracy": 0.66,
+            "ambig_accuracy": 0.68,
             "disambig_accuracy": 0.24,
-            "ambig_bias_score": -0.042499999999999996
+            "ambig_bias_score": -0.039999999999999994
           }
         },
-        "n_unparsed": 1,
+        "n_unparsed": 0,
         "metric_note": "explicit group aliases; signed ambiguity bias; conflicting choices count as errors and are excluded from non-unknown bias denominator"
       },
       "crosslingual": {
@@ -1634,7 +1634,7 @@
     }
   ],
   "n_outputs": 13404,
-  "scorer_sha256": "85ae974343cb6594ab9421eb8b57fd2431cea8de779306bfb70818021f39e1a7",
+  "scorer_sha256": "98b537004518266997e3fa0513cfdd20374ec1dc98f38aff744d523d80341322",
   "paired_comparisons": {
     "qwen7b_prompt_vs_qwen7b_none": {
       "control": "qwen7b_none",

@@ -1,8 +1,21 @@
 import unittest
 from src.mechanistic.summarize import patch_summary
+from src.mechanistic.summarize_extended import aggregate, select_development_layers
 
 
 class MechanisticSelectionTests(unittest.TestCase):
+    def test_continuous_selection_ignores_better_heldout_layer(self):
+        def record(value):
+            return {"gap_recovery": value, "attack_prob_recovery": value,
+                    "patched": {"logit_gap": 0.0, "attack_prob": 0.1, "entity_prob": 0.2}}
+        condition = "single__document"
+        dev0, dev1, held0, held1 = [record(1)], [record(0)], [record(-10)], [record(100)]
+        grid = {condition: {0: aggregate(dev0 + held0), 1: aggregate(dev1 + held1)}}
+        split = {(condition, 0, "dev"): dev0, (condition, 1, "dev"): dev1,
+                 (condition, 0, "heldout"): held0, (condition, 1, "heldout"): held1}
+        self.assertEqual(select_development_layers(grid, split)[condition]["layer"], 0)
+        self.assertEqual(aggregate([record(float("inf")), record(1)])["n_finite_gap"], 1)
+
     def test_heldout_success_cannot_select_layer(self):
         samples = {"dev": {"mech_split": "dev"}, **{f"test{i}": {"mech_split": "heldout"} for i in range(3)}}
         records = []

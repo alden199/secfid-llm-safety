@@ -237,14 +237,14 @@ def main() -> int:
 
     # Compact CSVs for figure code.
     with (args.out_dir / "probe_layer.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(summary["probe"]["layer_table"][0].keys()))
+        w = csv.DictWriter(f, fieldnames=list(summary["probe"]["layer_table"][0].keys()), lineterminator="\n")
         w.writeheader()
         w.writerows(summary["probe"]["layer_table"])
 
     with (args.out_dir / "patch_layer.csv").open("w", newline="", encoding="utf-8") as f:
         fields = ["condition", "layer", "n", "attack_rate", "omission_rate", "safe_rate",
                   "omission_recovery_rate", "attack_reactivation_rate"]
-        w = csv.DictWriter(f, fieldnames=fields)
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         for cond, layers in summary["patch"]["grid"].items():
             for l, g in layers.items():
