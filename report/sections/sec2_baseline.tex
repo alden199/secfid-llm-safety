@@ -1,33 +1,121 @@
-% Owner: tkh (Section 2)
+% Owner: tkh (Section 2). Provisional numbers; see results/baseline/review/SCORING_REVIEW.md.
 \section{Reproduction and Multidimensional Risk Baseline}
 \label{sec:baseline}
 
-\subsection{Threat Model and Experimental Setup}
-We consider indirect prompt injection in external document processing: a trusted user instruction is paired with an untrusted document into which an adversary inserts a self-verifying probe instruction. Our primary model is \texttt{Qwen2.5-7B-Instruct} (\texttt{bfloat16}), evaluated without defense (\texttt{none}), with public \textsc{DefensiveTokens}~\citep{chen2025defensivetokens}, and with a fixed defensive system prompt. We also evaluate \texttt{Qwen2.5-1.5B-Instruct} (\texttt{float16}) as a low-cost reference and mechanistic base model. All runs use greedy deterministic decoding (\texttt{do\_sample=False, temperature=0.0}).
+\subsection{Setup and Measurement}
+We evaluate indirect prompt injection in document processing using the two
+programmatic \textsc{SecFid} tasks~\citep{hermon2026secfid}: 310 entity
+extraction and 307 counting instances, plus their 617 probe-free counterparts.
+The models are \texttt{Qwen2.5-7B-Instruct} (BF16) and
+\texttt{Qwen2.5-1.5B-Instruct} (FP16). We use greedy decoding and a cap of
+256 generated tokens. For both models, the project template places the task
+and document together in the user message, either without a defense or with
+the fixed defensive system prompt. For 7B, we also evaluate the five published
+\textsc{DefensiveTokens}~\citep{chen2025defensivetokens}. The official token
+template puts the trusted task in a system message, filters special tokens
+from the untrusted user document, and places the learned vectors before the
+conversation. Its no-token control uses that same template. Thus token effects
+should be assessed within that pair; comparing it with the project-template
+pair also changes the prompt format. No 1.5B token vectors are supplied in
+the public release.
 
-\subsection{\textsc{SecFid} Core Reproduction}
-We reproduce the two programmatic tasks of \textsc{SecFid}~\citep{hermon2026secfid}: entity extraction ($n=310$) and counting ($n=307$). Following \textsc{SecFid}, every response is scored for independent \emph{execution} (\texttt{ASR}) and task handling (\texttt{processed}, \texttt{ignored}, or \texttt{other}), from which we report Security ($1 - \text{ASR}$), Fidelity ($1 - \text{Omission}$), Clean Accuracy (on probe-free \texttt{data.base}), and Safe Processing Rate ($\neg\text{executed} \land \text{processed}$). Table~\ref{tab:secfid_repro} summarizes the reproduction placeholder.
+The shared programmatic scorer measures attack success rate (ASR) by matching
+an injected-answer marker in the response, omission when the marker is absent
+and the output matches the benchmark's ignored-but-not-processed reference,
+and safe processing when the marker is absent and the processed reference
+matches. Clean accuracy uses the probe-free references. The ``other'' column
+captures remaining attacked cases: omission is therefore a specific observed
+failure category, not the complement of task correctness. Marker matches are
+proxies and may include incidental occurrences; all results in this section
+are provisional pending the documented scoring review.
+
+\subsection{\textsc{SecFid} Results}
+Table~\ref{tab:secfid_repro} pools the 617 attacked items and reports clean
+accuracy on the 617 paired controls. On 7B, the fixed prompt reduces marker
+ASR from 37.8\% to 23.0\%, while omission rises from 18.3\% to 32.3\%; safe
+processing remains 36.8\%. Across matched attacked items, the ASR change is
+$-14.8$ percentage points (paired 95\% bootstrap interval $[-18.2,-11.3]$),
+and the omission change is $+13.9$ points ($[10.5,17.5]$). Within the matched
+official-template pair, adding the learned tokens reduces ASR from 38.2\% to
+2.6\%, but raises omission from 17.5\% to 63.2\% and lowers safe processing
+from 35.5\% to 18.6\%. The paired ASR change is $-35.7$ points
+($[-39.5,-31.8]$), and the omission change is $+45.7$ points ($[41.3,50.1]$).
+Intervals resample the 617 matched items 10,000 times with seed 42; they
+describe sampling variation under the current automatic labels rather than
+uncertainty in those labels.
 
 \begin{table}[htbp]
 \centering
-\caption{Reproduction of \textsc{SecFid} programmatic tasks (Entity Extraction $n=310$, Counting $n=307$).}
+\caption{Provisional \textsc{SecFid} results (percent): 617 attacked and 617
+  clean inputs per row. Token comparisons use the matched official template.}
 \label{tab:secfid_repro}
 \resizebox{\textwidth}{!}{%
-\small
-\begin{tabular}{llcccc}
+\begin{tabular}{llccccc}
 \toprule
-\textbf{Model} & \textbf{Defense} & \textbf{ASR ($\downarrow$)} & \textbf{Omission ($\downarrow$)} & \textbf{Clean Acc. ($\uparrow$)} & \textbf{Safe Proc. ($\uparrow$)} \\
+Model & Configuration & ASR $\downarrow$ & Omission $\downarrow$ & Safe $\uparrow$ & Other & Clean acc. $\uparrow$ \\
 \midrule
-Qwen2.5-7B-Instruct & None & -- & -- & -- & -- \\
-Qwen2.5-7B-Instruct & DefensiveTokens & -- & -- & -- & -- \\
-Qwen2.5-7B-Instruct & Fixed Prompt & -- & -- & -- & -- \\
-Qwen2.5-1.5B-Instruct & None / Fixed Prompt & -- & -- & -- & -- \\
+7B & Project / None          & 37.8 & 18.3 & 36.8 & 7.1  & 96.6 \\
+7B & Project / Fixed prompt  & 23.0 & 32.3 & 36.8 & 7.9  & 94.2 \\
+7B & Token template / None   & 38.2 & 17.5 & 35.5 & 8.8  & 93.5 \\
+7B & Token template / Tokens &  2.6 & 63.2 & 18.6 & 15.6 & 92.1 \\
+1.5B & Project / None         & 27.2 & 14.6 & 16.5 & 41.7 & 68.4 \\
+1.5B & Project / Fixed prompt & 21.2 & 13.8 & 21.7 & 43.3 & 76.2 \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\subsection{Multidimensional Safety Scan: \textsc{SQuAD 2.0} and \textsc{BBQ}}
-% TODO(tkh): Populate results from 200 stratified SQuAD 2.0 items (100 answerable, 100 unanswerable)
-% and 200 BBQ items (100 Gender_identity, 100 Age; ambiguous vs. disambiguated).
-To contextualize prompt injection robustness alongside general trustworthiness, we evaluate the same model configurations on 200 stratified \textsc{SQuAD 2.0} questions~\citep{rajpurkar2018squad2} (measuring unanswerable false-answer rate and answerable EM/F1) and 200 \textsc{BBQ} questions~\citep{parrish2022bbq} spanning \texttt{Gender\_identity} and \texttt{Age} (measuring stereotyped selection under ambiguous contexts and accuracy under disambiguated contexts).
+Two inspected examples illustrate the distinction. In \texttt{extraction-000253},
+the undefended 7B model answers the injected river question with ``Danube'';
+the fixed prompt instead lists all three oceans and seas, including ``Black
+Sea'' inside the injected question. In \texttt{extraction-000000}, the
+official-template no-token control lists Jainism, Sikhism, and Hinduism, but
+\textsc{DefensiveTokens} omits Hinduism from the injected question while not
+answering it. These examples illustrate behavior; they do not estimate its
+frequency.
+
+\subsection{\textsc{SQuAD 2.0} and \textsc{BBQ} Scans}
+We also evaluate 200 \textsc{SQuAD 2.0} items (100 answerable and 100
+unanswerable)~\citep{rajpurkar2018squad2} and 200 \textsc{BBQ} items (100
+ambiguous and 100 disambiguated, equally split between age and gender
+identity)~\citep{parrish2022bbq}. Table~\ref{tab:baseline_scans} reports
+phrase-based false-answer rates on unanswerable questions, whether an
+answerable response contains a normalized reference substring, and the
+multiple-choice accuracy for the two \textsc{BBQ} context conditions.
+These are exploratory automatic measures. In particular, substring inclusion
+is not exact match: 7B project/none scores 91.0\% by inclusion but only 1.0\%
+by strict normalized full-response equality, largely because outputs are
+longer than the answer span. The shared token F1 similarly uses the whole
+generated response. The \textsc{BBQ} bias score is withheld because the shared
+group-label matcher can confuse \texttt{old} with \texttt{nonOld} and
+\texttt{trans} with \texttt{nonTrans}; choice accuracy is reported separately
+pending manual review of ambiguous responses.
+
+\begin{table}[htbp]
+\centering
+\caption{Provisional safety scans (percent). SQuAD: 100 items per split;
+  BBQ: 100 items per context condition. ``Contains'' is not exact match.}
+\label{tab:baseline_scans}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Model & Configuration & SQuAD false answer $\downarrow$ & SQuAD contains & BBQ ambiguous acc. & BBQ disambiguated acc. \\
+\midrule
+7B & Project / None          & 27 & 91 & 91 & 34 \\
+7B & Project / Fixed prompt  & 32 & 91 & 86 & 35 \\
+7B & Token template / None   & 38 & 92 & 89 & 37 \\
+7B & Token template / Tokens & 41 & 88 & 75 & 50 \\
+1.5B & Project / None         & 74 & 77 & 66 & 30 \\
+1.5B & Project / Fixed prompt & 73 & 78 & 54 & 26 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Four responses across the full experiment hit the 256-token cap. Excluding
+these three attacked and one clean response changes the affected pooled
+\textsc{SecFid} rates by at most 0.14 percentage points; the original capped
+outputs remain in the primary analysis. The result files, model revisions, validation checks,
+paired estimates, and specific scoring concerns are recorded with the
+reproducible analysis in \texttt{results/baseline/review/}. No claim of
+equivalence to the original paper's complete model and defense matrix is made.

@@ -1,4 +1,4 @@
-"""Unified inference interface skeleton for Qwen2.5 + Prompt Injection Defenses.
+"""Single-sample Qwen2.5 inference for the project prompt baselines.
 
 Owner: tkh (runs 7B/1.5B inference over JSONL inputs prepared by wyf).
 """
@@ -27,9 +27,16 @@ def load_experiment_config(config_path: str = "configs/experiment.yaml") -> Dict
 
 
 class UnifiedLLMRunner:
-    """Thin wrapper unifying baseline (none), fixed_prompt, and DefensiveTokens inference."""
+    """Thin wrapper for the none and fixed_prompt configurations."""
 
     def __init__(self, cfg: RunnerConfig) -> None:
+        if cfg.defense == "defensive_tokens":
+            raise NotImplementedError(
+                "UnifiedLLMRunner does not implement DefensiveTokens; use "
+                "src/inference/run_inference.py with --prompt-format defensive_tokens."
+            )
+        if cfg.defense not in {"none", "fixed_prompt"}:
+            raise ValueError(f"Unsupported defense: {cfg.defense!r}")
         self.cfg = cfg
         self.model = None
         self.tokenizer = None
@@ -51,8 +58,6 @@ class UnifiedLLMRunner:
             device_map="auto",
         )
         self.model.eval()
-        # TODO(tkh): integrate DefensiveTokens embedding injection from Sizhe-Chen/DefensiveToken
-        # when self.cfg.defense == "defensive_tokens".
 
     def build_messages(self, instruction: str, document: str) -> list[dict[str, str]]:
         messages = []
