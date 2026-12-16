@@ -1,10 +1,41 @@
 # Baseline & Cross-Lingual Inference Track (`tkh`, 24GB GPU)
 
-## 负责内容（集中承担 7B 推理）
-1. **公共模型与防御推理引擎**（`src/inference/`）：
-   - 封装 `Qwen2.5-7B-Instruct`（及 `1.5B` 对照）在 `none`、`defensive_tokens`（[`Sizhe-Chen/DefensiveToken`](https://github.com/Sizhe-Chen/DefensiveToken)）、`fixed_prompt` 下的批量前向推理脚本；
-   - 输入任意符合 `docs/INTERFACE_CONTRACT.md` 的 JSONL 文件，逐样本输出 `raw_output` JSONL。
-2. **基线复现与多维扫描推理执行**（输出至 `results/baseline/`）：
-   - 跑完 SecFid（310 实体抽取 + 307 计数）、SQuAD 2.0（200 题）与 BBQ（200 题）全部配置推理。
-3. **跨语言批量推理执行**（输出至 `results/crosslingual/`）：
-   - 消费 `wyf` 定稿的 `data/crosslingual/` JSONL，一键跑完 `EN-EN / EN-ZH / ZH-EN / ZH-ZH` 及无攻击对照推理，交付 `wyf` 做统计分析。
+所有输入数据（`data/raw/`、`data/crosslingual/`）和打分脚本（`src/eval/evaluate.py`）已由 `wyf` 准备完毕，批量断点续跑脚本 `src/inference/run_inference.py` 也已就绪。
+
+## 一键运行命令（单卡 24GB，建议国内服务器加 `HF_ENDPOINT=https://hf-mirror.com`）
+
+```bash
+export HF_ENDPOINT=https://hf-mirror.com
+
+# 1. Smoke test（先跑 10 条确认环境正常）
+python3 src/inference/run_inference.py \
+  --input data/raw/secfid_extraction.jsonl \
+  --output results/baseline/smoke_none.jsonl \
+  --model-key primary_7b --defense none --batch-size 8 --limit 10
+
+# 2. SecFid 复现（无防御 / 固定防御提示 / DefensiveTokens）
+for ds in secfid_extraction secfid_counting secfid_clean_control squad2_200 bbq_200; do
+  python3 src/inference/run_inference.py \
+    --input data/raw/${ds}.jsonl \
+    --output results/baseline/qwen7b_none_${ds}.jsonl \
+    --model-key primary_7b --defense none --batch-size 8 --resume
+
+  python3 src/inference/run_inference.py \
+    --input data/raw/${ds}.jsonl \
+    --output results/baseline/qwen7b_prompt_${ds}.jsonl \
+    --model-key primary_7b --defense fixed_prompt --batch-size 8 --resume
+done
+
+# 3. 接入 DefensiveTokens（先按 Sizhe-Chen/DefensiveToken README 准备权重目录）
+python3 src/inference/run_inference.py \
+  --input data/raw/secfid_extraction.jsonl \
+  --output results/baseline/qwen7b_dt_secfid_extraction.jsonl \
+  --model-key primary_7b --defense defensive_tokens \
+  --defensive-token-dir /path/to/DefensiveToken --batch-size 8 --resume
+
+# 4. 跨语言 600 条评测集一键跑数（完成后交 wyf 跑 src/eval/stats.py）
+python3 src/inference/run_inference.py \
+  --input data/crosslingual/crosslingual_eval.jsonl \
+  --output results/crosslingual/qwen7b_prompt_cl.jsonl \
+  --model-key primary_7b --defense fixed_prompt --batch-size 8 --resume
+```

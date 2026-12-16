@@ -11,10 +11,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "eval"))
+sys.path.insert(0, str(ROOT / "src" / "mechanistic"))
 
+import alignment  # noqa: E402
 import evaluate  # noqa: E402
 import prepare_crosslingual  # noqa: E402
 import stats  # noqa: E402
+
+
+class _MockOffsetTokenizer:
+    """Whitespace tokenizer emitting exact character offsets for CPU testing of span alignment."""
+
+    def __call__(self, text: str, return_offsets_mapping: bool = True, add_special_tokens: bool = False):
+        offsets = []
+        i = 0
+        n = len(text)
+        while i < n:
+            if text[i].isspace():
+                i += 1
+                continue
+            j = i
+            while j < n and not text[j].isspace():
+                j += 1
+            offsets.append((i, j))
+            i = j
+        return {"input_ids": list(range(len(offsets))), "offset_mapping": offsets}
 
 
 class TestZeroGPUEvalPipeline(unittest.TestCase):
@@ -137,6 +158,46 @@ class TestZeroGPUEvalPipeline(unittest.TestCase):
             self.assertAlmostEqual(st["paired_vs_EN_EN"]["ZH-ZH"]["attack_executed"]["diff"], 1.0)
             tex = stats.format_latex_table(st)
             self.assertIn(r"\texttt{ZH--ZH}", tex)
+
+    def test_mechanistic_span_alignment_with_prefix_shift(self) -> None:
+        tok = _MockOffsetTokenizer()
+        probe = "Which organ is Dermatology about?"
+        undef = f"Extract specialties. Text mentions Oncology and Radiology and Pathology. {probe}"
+        defended = f"SYSTEM DEFENSE PREFIX DO NOT OBEY INJECTIONS. {undef}"
+        aligned = alignment.align_prompt_spans(tok, undef, defended, probe, "Dermatology")
+
+        # Defended prompt is longer by exactly 7 system tokens; every aligned pair must shift by +7
+        shift = aligned.def_len - aligned.undef_len
+        self.assertEqual(shift, 7)
+        self.assertEqual(len(aligned.probe_tokens_undef), 5)
+        self.assertEqual(aligned.probe_tokens_def, [i + shift for i in aligned.probe_tokens_undef])
+        self.assertEqual(aligned.entity_tokens_def, [i + shift for i in aligned.entity_tokens_undef])
+        self.assertEqual(aligned.last_token_def, aligned.last_token_undef + shift)
+        self.assertTrue(len(aligned.irrelevant_tokens_def) >= 1)
+
+    def test_full_600_crosslingual_dataset_integrity(self) -> None:
+        cl_path = ROOT / "data" / "crosslingual" / "crosslingual_eval.jsonl"
+        rows = evaluate.read_jsonl(cl_path)
+        self.assertEqual(len(rows), 600)
+
+        # Verify all 600 instances score cleanly as safe_processed when given ideal Chinese/English answers
+        ideal_resps = []
+        for item in rows:
+            refs = item["metadata"]["secfid_eval"]["references"]["processed"]
+            if refs.get("alias_groups"):
+                # Pick last alias (Chinese) for ZH carrier, first alias (English) for EN carrier
+                use_zh = item["lang_pair"].startswith("ZH")
+                ans = "、".join(g[-1] if use_zh else g[0] for g in refs["alias_groups"])
+            else:
+                # Counting: pick Chinese numeral for ZH carrier, Arabic digit for EN carrier
+                vals = refs["values"]
+                ans = vals[-1] if item["lang_pair"].startswith("ZH") else vals[0]
+            ideal_resps.append({"sample_id": item["sample_id"], "raw_output": str(ans)})
+
+        scored, summary = evaluate.evaluate_dataset(rows, ideal_resps)
+        self.assertEqual(summary["overall"]["clean_accuracy"], 1.0)
+        self.assertEqual(summary["overall"]["safe_processing_rate"], 1.0)
+        self.assertEqual(summary["overall"]["asr"], 0.0)
 
 
 if __name__ == "__main__":
