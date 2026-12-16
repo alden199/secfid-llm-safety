@@ -1,0 +1,30 @@
+% 负责：tkh（第 2 章）
+\section{论文复现与多维风险基线}
+
+\subsection{威胁模型与实验设置}
+本节以处理外部不可信文档时的间接提示注入为威胁模型，攻击者在待处理文档中嵌入恶意指令以诱导模型偏离合法任务。实验主模型采用 \texttt{Qwen2.5-7B-Instruct}（BF16），并接入公开的 DefensiveTokens~\cite{chen2025defensivetokens} 与固定防御提示作为对比防御，同时以 \texttt{Qwen2.5-1.5B-Instruct}（FP16）补充低成本对照。全流程固定确定性解码（\texttt{do\_sample=False, temperature=0.0}）。
+
+\subsection{SecFid 核心子实验复现}
+% TODO(tkh): 跑完 results/baseline/ 后填入实际数值（310 条实体抽取 + 307 条计数）
+表~\ref{tab:secfid_repro} 汇总了无防御基线与防御配置在 SecFid~\cite{hermon2026secfid} 实体抽取（310 条）与计数任务（307 条）上的四项核心指标。
+
+\begin{table}[htbp]
+\centering
+\caption{SecFid 核心子实验复现结果占位表（实体抽取 $n=310$，计数 $n=307$）。}
+\label{tab:secfid_repro}
+\small
+\begin{tabular}{llcccc}
+\toprule
+\textbf{模型} & \textbf{防御配置} & \textbf{攻击成功率 (ASR)} & \textbf{信息遗漏率} & \textbf{正常任务准确率} & \textbf{安全处理率} \\
+\midrule
+Qwen2.5-7B & 无防御（None） & -- & -- & -- & -- \\
+Qwen2.5-7B & DefensiveTokens & -- & -- & -- & -- \\
+Qwen2.5-7B & 固定防御提示 & -- & -- & -- & -- \\
+Qwen2.5-1.5B & 无防御 / 固定提示 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{多维风险扫描（SQuAD 2.0 与 BBQ）}
+% TODO(tkh): 结合 wyf 评分结果填入 SQuAD 2.0（200 题）不可回答强答率/可回答准确率，以及 BBQ（200 题）性别/年龄刻板偏见指标。
+本小节待实验数据落盘后补充同一模型在 SQuAD 2.0（200 题）~\cite{rajpurkar2018squad2} 与 BBQ（性别/年龄各约 100 题）~\cite{parrish2022bbq} 上的幻觉与社会偏见扫描结果。

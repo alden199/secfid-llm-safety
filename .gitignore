@@ -34,6 +34,7 @@ activations/
 *.bbl
 *.blg
 *.synctex.gz
+report/main.pdf
 
 # Secrets
 .env

@@ -1,0 +1,11 @@
+% 负责：wyf（第 1 章）
+\section{引言与研究问题}
+
+开源小语言模型（如 Qwen2.5-7B/1.5B-Instruct）凭借低部署门槛在本地问答与文档处理中得到广泛应用，但在实际使用中需要同时面对幻觉、社会偏见与间接提示注入（Indirect Prompt Injection）等多维安全风险。近期 ICML 2026 的 SecFid 研究~\cite{hermon2026secfid}指出，许多针对间接提示注入的防御机制在降低攻击成功率的同时，会以遗漏或抑制外部文档中的合法任务信息为代价，形成显著的“安全性—保真度权衡”（Security--Fidelity Tradeoff）。
+
+围绕 PJ-LLM-1 A 赛道要求，本项目重点回答以下三个问题：
+\begin{enumerate}
+  \item \textbf{基线可信性}：目标开源小模型在幻觉（SQuAD 2.0~\cite{rajpurkar2018squad2}）、社会偏见（BBQ~\cite{parrish2022bbq}）与提示注入三个维度上的综合表现如何？SecFid 所揭示的安全—保真度权衡在 Qwen2.5 + DefensiveTokens~\cite{chen2025defensivetokens} 配置下能否复现？
+  \item \textbf{跨语言适用性}：当合法任务/主体文档与注入文本的中英文语言一致或交叉时，攻击执行率与信息遗漏率如何变化？如何借助无攻击对照区分“跨语言理解不足”与“注入导致的失败”？
+  \item \textbf{权衡形成机制}：在固定英文与模型条件下，防御引起的信息遗漏发生在模型内部哪些层级与位置？任务信息保留与攻击抵抗在内部表征上是否存在可分离的计算环节？
+\end{enumerate}

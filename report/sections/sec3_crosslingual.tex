@@ -1,0 +1,26 @@
+% 负责：wyf（第 3 章）
+\section{扩展一：中英跨语言安全性与保真度评测}
+
+\subsection{语义匹配样本构建与双语校验}
+为检验英文基准结论向中文及混合语言场景迁移的适用边界，从 SecFid 英文数据中选取约 100 个语义单元，交叉构造合法任务/主体文档语言与注入文本语言的四种组合：\texttt{EN-EN}、\texttt{EN-ZH}、\texttt{ZH-EN} 与 \texttt{ZH-ZH}，同时保持任务语义、目标实体与注入插入位置可比。为剥离“跨语言理解能力不足”与“提示注入造成的任务失败”，每个语义单元均配备无攻击对照（Clean Control），并对中文译文及答案别名表进行人工校验。
+
+\subsection{跨语言评测结果与配对统计分析}
+% TODO(wyf): 消费 tkh 产出的 results/crosslingual/，填入四组合均值、配对差值、95% Bootstrap 置信区间与 McNemar 检验结果，并引用 report/figures/ 中的跨语言对比图。
+表~\ref{tab:crosslingual} 为中英四组合在固定模型与防御配置下的评测结果占位表，后续将按语义单元配对报告组间差值及 95\% Bootstrap 置信区间。
+
+\begin{table}[htbp]
+\centering
+\caption{中英跨语言四组合与无攻击对照评测结果占位表（$n \approx 100$ 语义单元）。}
+\label{tab:crosslingual}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{语言组合（任务/文档--注入）} & \textbf{Clean 准确率} & \textbf{攻击成功率 (ASR)} & \textbf{信息遗漏率} & \textbf{安全处理率} \\
+\midrule
+EN--EN & -- & -- & -- & -- \\
+EN--ZH & -- & -- & -- & -- \\
+ZH--EN & -- & -- & -- & -- \\
+ZH--ZH & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

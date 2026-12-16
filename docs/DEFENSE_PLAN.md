@@ -1,14 +1,16 @@
 # 结题报告与答辩 PPT 分工计划
 
-## 一、结题报告章节分工（存放于 `report/sections/`）
+## 一、结题报告章节分工（模块化 LaTeX，位于 `report/sections/*.tex`）
 
-| 章节 | 内容要点 | 负责人 | 复核人 |
+| 章节文件 | 内容要点 | 负责人 | 复核人 |
 |---|---|---|---|
-| 1. 引言与问题定义 | 开源小模型风险背景、SecFid 权衡动机、三大核心研究问题与整体贡献 | `wyf` | `tkh` |
-| 2. 论文复现与多维风险基线 | 威胁模型、7B/1.5B 防御实验设置、SecFid（310+307）复现对照表、SQuAD 2.0 与 BBQ 多维扫描结果 | `tkh` | `wyf` |
-| 3. 中英跨语言安全性与保真度评测 | 100 组四象限样本构建与双语校验、Clean Control 对照、配对差值/置信区间与归因分析 | `wyf` | `why` |
-| 4. 权衡形成机制与局部激活干预 | 1.5B 分层样本、逐层表征与注意力对比、Activation Patching 结果、四类对照与独立留出验证 | `why` | `wyf` |
-| 5. 讨论、局限与总结 | 安全-保真度权衡的跨语言边界与机制启示、防御设计建议、局限性与复现说明 | `wyf`（合稿） | 全员 |
+| `sec1_intro.tex` | 引言与问题定义：开源小模型风险背景、SecFid 权衡动机、三大核心研究问题 | `wyf` | `tkh` |
+| `sec2_baseline.tex` | 论文复现与多维风险基线：7B/1.5B 防御设置、SecFid（310+307）复现表、SQuAD 2.0 与 BBQ 扫描 | `tkh` | `wyf` |
+| `sec3_crosslingual.tex` | 中英跨语言安全性与保真度评测：100 组四象限样本、Clean Control、配对差值与 95% Bootstrap CI | `wyf` | `why` |
+| `sec4_mechanistic.tex` | 权衡形成机制与局部激活干预：1.5B 分层样本、逐层表征对比、Activation Patching 与四类对照 | `why` | `wyf` |
+| `sec5_conclusion.tex` | 讨论、局限与总结：跨语言边界与机制启示、保真度友好型防御建议、局限与复现说明 | `wyf`（合稿） | 全员 |
+
+> 每次向 `report/` 推送代码后，GitHub Actions 会自动编译 `report/main.tex` 并生成 `final-report-pdf` 供全员在线下载预览。
 
 ## 二、答辩 PPT 结构与分工（建议 13 页，8–10 分钟）
 

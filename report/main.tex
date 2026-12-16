@@ -1,0 +1,73 @@
+% !TEX program = xelatex
+\documentclass[zihao=5, a4paper]{ctexart}
+
+% ======================== 正式黑白学术排版配置 ========================
+\usepackage[left=2.3cm, right=2.3cm, top=2.3cm, bottom=2.2cm, headheight=18pt, headsep=10pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, multirow, array}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+\linespread{1.2}
+\setlength{\parskip}{0.25em}
+
+% ======================== 标题与页眉页脚 ========================
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.6em}{0.2em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 《安全机器学习》课程期末项目报告}
+\fancyhead[R]{\small 开源小语言模型多维安全评测与提示注入防御机制研究}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+\setlist[itemize]{leftmargin=1.5em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.7em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+
+\begin{document}
+
+% ======================== 正式题头 ========================
+\thispagestyle{plain}
+\begin{center}
+  {\small 《安全机器学习》课程期末项目结题报告（PJ-LLM-1 A 赛道）}\\[0.45em]
+  {\fontsize{14pt}{18pt}\selectfont\bfseries 开源小语言模型的多维安全评测与提示注入防御机制研究}\\[0.35em]
+  {\small \textit{Multidimensional Safety Evaluation of Small Open-Weight Language Models and Mechanistic Analysis of Prompt Injection Defenses}}\\[0.7em]
+  {\normalsize 小组成员：wyf（组长）、tkh、why \qquad 日期：\today}
+\end{center}
+\vspace{-0.3em}
+\noindent\rule{\textwidth}{0.6pt}
+\vspace{0.15em}
+
+\noindent{\small\textbf{摘要}：针对开源小语言模型在本地问答与文档处理场景下面临的幻觉、社会偏见及间接提示注入等安全风险，本文复现了 ICML 2026 SecFid 揭示的提示注入防御“安全性—保真度权衡”核心现象，并结合 SQuAD 2.0 与 BBQ 建立了同一开源小模型的多维风险基线。在此基础上，本文开展了两个方向的扩展研究：其一，构建中英四象限语义匹配测试集及无攻击对照，实证评估语言一致性对攻击执行与信息遗漏的影响边界；其二，在固定英文语料上基于层级表征分析与局部激活干预（Activation Patching），检验安全抵抗与任务信息保留在模型内部计算中的形成机制与可分离性。}
+\vspace{0.15em}
+\noindent\rule{\textwidth}{0.4pt}
+
+% ======================== 分模块章节引入（每人只编辑自己的 .tex 文件） ========================
+\input{sections/sec1_intro}
+\input{sections/sec2_baseline}
+\input{sections/sec3_crosslingual}
+\input{sections/sec4_mechanistic}
+\input{sections/sec5_conclusion}
+
+% ======================== 参考文献 ========================
+\begingroup
+\small
+\linespread{1.05}\selectfont
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\endgroup
+
+\end{document}

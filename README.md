@@ -74,10 +74,14 @@ secfid-llm-safety/
 │   └── mechanistic/                  # [why] 1.5B 层级表征分析、Activation Patching 与对照实验
 ├── data/                             # [wyf] 标准化后的输入 JSONL（raw/ 与 crosslingual/）
 ├── results/                          # 按模块存放逐样本预测 JSONL 与汇总指标
-└── report/
-    ├── figures/                      # [why 统一风格] 最终报告与 PPT 图表
-    ├── sections/                     # 分模块报告草稿，最终由 wyf 合稿
-    └── slides/                       # 最终答辩 PPT
+├── report/
+│   ├── main.tex                      # 模块化正式黑白中文 LaTeX 主文档（\input 各章节）
+│   ├── refs.bib                      # 统一 BibTeX 参考文献库
+│   ├── figures/                      # [why 统一风格] 最终报告与 PPT 图表
+│   ├── sections/                     # 分章节 .tex（每人只改自己的文件，零冲突并发写作）
+│   └── slides/                       # 最终答辩 PPT 归档
+└── .github/workflows/
+    └── build-report.yml              # GitHub Actions：每次 push report/ 自动编译 PDF 供下载
 ```
 
 ---
@@ -91,7 +95,12 @@ secfid-llm-safety/
    git checkout -b feat/<你的缩写>-<模块名>
    ```
 2. **遵守接口契约**：写代码前先阅读 [`docs/INTERFACE_CONTRACT.md`](docs/INTERFACE_CONTRACT.md)，推理侧与评分侧通过标准 JSONL 解耦对接。
-3. **答辩与报告进度**：详见 [`docs/DEFENSE_PLAN.md`](docs/DEFENSE_PLAN.md)。
+3. **模块化论文并发写作与在线自动编译（无需 Overleaf）**：
+   - `wyf` 编辑 `report/sections/sec1_intro.tex`、`sec3_crosslingual.tex`、`sec5_conclusion.tex`
+   - `tkh` 编辑 `report/sections/sec2_baseline.tex`
+   - `why` 编辑 `report/sections/sec4_mechanistic.tex` 与 `report/figures/`
+   - **在线自动出 PDF**：只要推送修改到 `report/`，GitHub Actions（`Build Final Report PDF`）会自动运行 `latexmk -xelatex` 编译，点进仓库顶部 **Actions** 即可直接下载最新 `final-report-pdf` 预览，队友无需本地安装 TeX Live；本地已装 TeX Live 时亦可在 `report/` 下执行 `latexmk -xelatex main.tex`。
+4. **答辩与报告进度**：详见 [`docs/DEFENSE_PLAN.md`](docs/DEFENSE_PLAN.md)（答辩 PPT 建议用飞书幻灯片 / WPS 在线协作，定稿后导出归档至 `report/slides/`）。
 
 ---
 
