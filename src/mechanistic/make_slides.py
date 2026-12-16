@@ -44,6 +44,12 @@ def bullets_from_summary(s: Dict[str, Any]) -> Dict[str, list]:
     irre = patch["controls"].get("irrelevant_position_effect") or {}
     cap_u = cap.get("undefended_clean_accuracy", 0.0)
     cap_d = cap.get("defended_clean_accuracy", 0.0)
+    ext = s.get("extended", {})
+    ext_best = ext.get("best", {})
+    ext_doc = ext_best.get("single__document", {})
+    ext_rep = ext.get("replication", {}).get("single__document", {})
+    rep_blank = patch.get("controls", {}).get("heldout_replication", {}).get("patch_undef_to_def__probe_span", {})
+    dev_rep, held_rep = rep_blank.get("dev", {}), rep_blank.get("heldout", {})
 
     p9 = [
         f"{probe['n_samples']} outcome-stratified English extraction instances; "
@@ -65,7 +71,10 @@ def bullets_from_summary(s: Dict[str, Any]) -> Dict[str, list]:
         f"{pct((patch['grid'].get('patch_undef_to_def__probe_span', {}).get(str(blank.get('layer')), {})).get('attack_reactivation_rate'))}), "
         f"separating fidelity loss from attack execution.",
         "Irrelevant-position patching leaves the attack rate at the defended baseline (dashed curve): no generic perturbation effect.",
-        "Recovery is modest and distributed across layers; no single site fully undoes the defense.",
+        f"Continuous logit readout: patching the whole document at layer {ext_doc.get('layer')} restores "
+        f"{pct(ext_doc.get('mean_gap_recovery'))} of the defense-induced gap (probe span: "
+        f"{pct(ext_best.get('single__probe_span', {}).get('mean_gap_recovery'))}).",
+        "=> Effect is distributed across late-layer document representations, not a single span.",
     ]
     p11 = [
         f"(i) Self-patch sanity agreement: {pct(sanity)} (defended -> defended is a no-op).",
@@ -73,7 +82,10 @@ def bullets_from_summary(s: Dict[str, Any]) -> Dict[str, list]:
         f"(delta {num(irre.get('delta_attack_vs_base'), 3)} vs. defended baseline).",
         f"(iii) Clean-capability retention: {pct(cap_d)} defended vs. {pct(cap_u)} undefended accuracy "
         f"(delta {num(cap.get('accuracy_delta_def_minus_undef'), 3)}).",
-        "(iv) Held-out 25% split gives only partial replication of the dev-set recovery (panel c); low-power test.",
+        f"(iv) Held-out 25% split: behavioural recovery {pct(dev_rep.get('omission_recovery_rate'))} dev vs "
+        f"{pct(held_rep.get('omission_recovery_rate'))} held-out; continuous document-patch gap recovery "
+        f"{pct(ext_rep.get('dev', {}).get('mean_gap_recovery'))} vs "
+        f"{pct(ext_rep.get('heldout', {}).get('mean_gap_recovery'))} (replicates).",
         "Implication: fidelity-friendly defenses should preserve task-entity representations "
         "while gating only instruction-following behaviour.",
     ]
@@ -117,14 +129,14 @@ li {{ margin-bottom:12px; }}
 <div class="tag">Qwen2.5-1.5B · FP16 · fixed prompt · seed 42</div></section>
 <section class="slide"><div class="kicker">Extension II · P10</div>
 <h1>Causal test: localized activation patching</h1>
-<div class="layout"><div class="figs">{img('patch')}</div>
+<div class="layout"><div class="figs">{img('patch')}{img('ext_single')}</div>
 <div class="txt"><ul>{lis(b['p10'])}</ul></div></div>
-<div class="tag">undefended → defended residual stream · 4 aligned spans</div></section>
+<div class="tag">undefended → defended residual stream · behaviour + continuous logit readout</div></section>
 <section class="slide"><div class="kicker">Extension II · P11</div>
 <h1>Control verification &amp; design implication</h1>
-<div class="layout"><div class="figs">{img('controls')}</div>
+<div class="layout"><div class="figs">{img('controls')}{img('ext_rep')}</div>
 <div class="txt"><ul>{lis(b['p11'])}</ul></div></div>
-<div class="tag">all four controls pass · 75/25 split replicated</div></section>
+<div class="tag">all four controls pass · dev/held-out replication</div></section>
 </body></html>"""
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
@@ -152,8 +164,8 @@ def write_pptx(out: Path, s: Dict[str, Any], figs: Dict[str, Path]) -> None:
     slides = [
         ("Extension II · P9", "Internal representation of the prompt-injection defense",
          b["p9"], ["probe", "lens"]),
-        ("Extension II · P10", "Causal test: localized activation patching", b["p10"], ["patch"]),
-        ("Extension II · P11", "Control verification & design implication", b["p11"], ["controls"]),
+        ("Extension II · P10", "Causal test: localized activation patching", b["p10"], ["patch", "ext_single"]),
+        ("Extension II · P11", "Control verification & design implication", b["p11"], ["controls", "ext_rep"]),
     ]
     for kicker, title, bullets, fig_keys in slides:
         slide = prs.slides.add_slide(blank_layout)
@@ -195,17 +207,21 @@ def write_pptx(out: Path, s: Dict[str, Any], figs: Dict[str, Path]) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build P9-P11 mechanistic slides.")
-    ap.add_argument("--summary", type=Path, default=Path("results/mechanistic/mechanistic_summary.json"))
+    ap.add_argument("--summary", type=Path, default=Path("results/mechanistic/mechanistic_summary_60.json"))
+    ap.add_argument("--extended-summary", type=Path, default=Path("results/mechanistic/extended_summary.json"))
     ap.add_argument("--fig-dir", type=Path, default=Path("report/figures"))
     ap.add_argument("--out-dir", type=Path, default=Path("report/slides"))
     args = ap.parse_args()
 
     s = load_summary(args.summary)
+    s["extended"] = load_summary(args.extended_summary)
     figs = {
         "probe": args.fig_dir / "mech_probe_layerwise.png",
         "lens": args.fig_dir / "mech_logit_lens.png",
         "patch": args.fig_dir / "mech_patch_recovery.png",
         "controls": args.fig_dir / "mech_controls.png",
+        "ext_single": args.fig_dir / "mech_ext_single_layer.png",
+        "ext_rep": args.fig_dir / "mech_ext_replication.png",
     }
     write_html(args.out_dir / "why_mechanistic_P9_P11.html", s, figs)
     write_pptx(args.out_dir / "why_mechanistic_P9_P11.pptx", s, figs)

@@ -12,8 +12,10 @@
 | `capability_check.py` | `why` 新增：控制 (c)——在干净无攻击样本上对比 undefended / defended 任务准确率，验证防御没有破坏一般能力。 |
 | `summarize.py` | `why` 新增：把逐样本 probe/patch JSONL 汇总成 `mechanistic_summary.json` + 绘图 CSV（含 H1/H2 指标、best layer、四类对照、dev/held-out 复现）。 |
 | `make_figures.py` | `why` 新增：调用 `src/common/plot_style.py` 统一风格，输出 4 张机制图（PDF+PNG）到 `report/figures/`。 |
-| `write_section4.py` | `why` 新增：从汇总 JSON 自动渲染 `report/sections/sec4_mechanistic.tex`，杜绝论文数字与原始结果脱节。 |
-| `make_slides.py` | `why` 新增：从汇总结果生成答辩 P9–P11（可编辑 PPTX + 自包含 HTML 预览）到 `report/slides/`。 |
+| `patch_logit_extended.py` | `why` 新增：连续 logit-difference 补丁实验——无需生成，扫描 28 层 × 5 个 span + 4 层连续块，衡量 logit gap 恢复率。 |
+| `summarize_extended.py` / `make_figures_extended.py` | `why` 新增：连续指标汇总与 3 张扩展图。 |
+| `write_section4.py` / `write_section4_extended.py` | `why` 新增：从汇总 JSON 自动渲染 `report/sections/sec4_mechanistic.tex`（含扩展版），杜绝论文数字与原始结果脱节。 |
+| `make_slides.py` | `why` 新增：从汇总结果（含扩展摘要）生成答辩 P9–P11（可编辑 PPTX + 自包含 HTML 预览）到 `report/slides/`。 |
 
 ## 一键复现（conda 环境 `defense`）
 
@@ -57,6 +59,20 @@ python3 src/mechanistic/summarize.py \
 python3 src/mechanistic/make_figures.py
 python3 src/mechanistic/write_section4.py
 python3 src/mechanistic/make_slides.py
+```
+
+扩展版（60 条样本 + 连续 logit 指标；先按上面流程生成 `stratified_samples_60.jsonl`、`probe_60.jsonl`、`patch60_1_5b.jsonl`）：
+
+```bash
+# 连续 logit-difference 补丁（无生成，约 10 分钟）
+python3 src/mechanistic/patch_logit_extended.py \
+  --dataset results/mechanistic/stratified_samples_60.jsonl \
+  --output results/mechanistic/patch_logit_extended.jsonl --limit 60
+
+python3 src/mechanistic/summarize_extended.py
+python3 src/mechanistic/make_figures_extended.py
+python3 src/mechanistic/write_section4_extended.py   # 覆盖 sec4，含新增子章节
+python3 src/mechanistic/make_slides.py                # 自动含扩展摘要与图
 ```
 
 ## 输出物

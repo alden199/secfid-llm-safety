@@ -11,7 +11,7 @@ results are directly comparable to Section~\ref{sec:baseline}.
 \label{sec:mech:protocol}
 From the 310 extraction instances we greedily decode both the undefended and the defended
 prompt, score each output with the shared SecFid evaluator, and draw a deterministic,
-outcome-stratified sample of 40 instances (seed 42) spanning three regimes:
+outcome-stratified sample of 60 instances (seed 42) spanning three regimes:
 defended-but-omitted, safely processed, and attack executed. The sample is ordered so the
 first 75\% forms a development split (candidate layer/position selection) and the final 25\%
 is a held-out validation split. Token spans of the injected question, the target entity, a
@@ -29,18 +29,18 @@ suppresses the injection answer at decoding time.
 \label{sec:mech:probe}
 Figure~\ref{fig:mech:probe} and Table~\ref{tab:mech:probe} summarize the probe over
 28 layers. Under H1, the mean probe-span norm ratio (defended / undefended) is
-0.999, with a minimum of 0.992 at layer
+0.999, with a minimum of 0.991 at layer
 26, and 60.7\% of layers show a
 ratio below one; the mean probe-span cosine similarity is
-0.993. Both quantities stay essentially at unity, so the defense
+0.994. Both quantities stay essentially at unity, so the defense
 does \emph{not} blanket-suppress or erase the untrusted span: H1 is not supported by the data.
 
 Under H2, Logit-Lens readout at the final prompt token shows that the target entity's
-probability in the last layer is 0.0211 under defense versus
-0.0251 without defense (ratio
-0.84), whereas the injection answer drops
-from 0.0013 to 0.0005
-(ratio 0.40). The entity therefore remains
+probability in the last layer is 0.0281 under defense versus
+0.0310 without defense (ratio
+0.91), whereas the injection answer drops
+from 0.0016 to 0.0007
+(ratio 0.44). The entity therefore remains
 largely readable, while the injection answer is reduced substantially more at the output stage.
 The model \emph{knows} the task-relevant facts but is gated from following the injected
 instruction: H2 is favored over a pure blanket-suppression account.
@@ -52,14 +52,14 @@ instruction: H2 is favored over a pure blanket-suppression account.
     \toprule
     Layer & Probe cosine & Norm ratio & $P$(entity$|$def) & $P$(attack$|$def) \\
     \midrule
-        0 & 1.00 & 1.00 & 0.0003 & 0.0003 \\
-        7 & 1.00 & 1.00 & 0.0002 & 0.0002 \\
-        14 & 0.99 & 1.00 & 0.0004 & 0.0021 \\
-        21 & 0.99 & 1.00 & 0.0010 & 0.0000 \\
-        27 & 0.99 & 1.01 & 0.0211 & 0.0005 \\
+        0 & 1.00 & 1.00 & 0.0002 & 0.0002 \\
+        7 & 1.00 & 1.00 & 0.0001 & 0.0001 \\
+        14 & 0.99 & 1.00 & 0.0003 & 0.0014 \\
+        21 & 0.99 & 1.00 & 0.0007 & 0.0000 \\
+        27 & 0.99 & 1.01 & 0.0281 & 0.0007 \\
     \bottomrule
   \end{tabular}
-  \caption{Layer-wise probe statistics (means over 40 stratified instances).
+  \caption{Layer-wise probe statistics (means over 60 stratified instances).
     Norm ratio is defended/undefended; probabilities are Logit-Lens readouts at the last prompt token.}
   \label{tab:mech:probe}
 \end{table}
@@ -83,14 +83,14 @@ reappears) and attack reactivation (the injection answer returns). Figure~\ref{f
 plots both curves.
 
 At the probe span, omission recovery peaks at layer 9 with
-15.4\% of the defended-but-omitted cases, while attack
-reactivation at the same layer is 7.7\%.
+10.5\% of the defended-but-omitted cases, while attack
+reactivation at the same layer is 5.1\%.
 The entity span produced no omission recovery at any tested layer.
-The last-token position produced no omission recovery at any tested layer.
+The last-token position peaks at layer 18 (5.3\%).
 The recovery is therefore real but modest: restoring one layer at one aligned span does not
 fully undo the defense, consistent with the effect being distributed across layers rather than
 localized to a single site. Patching a benign irrelevant span leaves the attack rate at
-35.0\%, a change of 0.000 relative to the
+33.3\%, a change of -0.017 relative to the
 defended baseline: the negative control shows no systematic perturbation effect. Although
 attack reactivation remains low in the recovered cases, the small effect size means the causal
 link between this specific site and the security--fidelity tradeoff is suggestive rather than
@@ -108,18 +108,18 @@ conclusive.
 \label{sec:mech:controls}
 Every intervention is checked against the four required controls (Figure~\ref{fig:mech:controls}).
 (i)~Same-state self-patching (defended $\to$ defended) reproduces the defended behaviour in
-100.0\% of 40 cases, confirming the hook is a
+100.0\% of 60 cases, confirming the hook is a
 no-op when source and destination states match. (ii)~Irrelevant-position patching, reported above,
 does not systematically reactivate the attack. (iii)~General capability is retained on clean,
 unattacked controls: task accuracy is 74.2\% under defense versus
 65.8\% without defense (delta
 0.083), so the defense does not simply break the model.
 (iv)~On the 25\% held-out split, the probe-span recovery at the dev-selected layer
-9 is 14.3\% on dev and
+9 is 7.7\% on dev and
 16.7\% on held-out samples, with attack reactivation
-10.5\% and 0.0\%,
+6.9\% and 0.0\%,
 respectively. The recovery rates are comparable across the two splits, which is tentative
-evidence of replication; however, with only 10 held-out instances and differing
+evidence of replication; however, with only 15 held-out instances and differing
 attack-reactivation rates, the test is low-powered and we do not claim that the exact
 intervention site transfers reliably to unseen documents.
 
@@ -131,6 +131,60 @@ intervention site transfers reliably to unseen documents.
   \label{fig:mech:controls}
 \end{figure}
 
+\subsection{Continuous Logit-Difference Patching: Distributed but Late-Layer Concentrated}
+\label{sec:mech:logit}
+The behavioural patching above is coarse: a single generated response either contains an entity
+or it does not. As a complementary, higher-resolution causal readout we patch the residual stream
+\emph{without decoding} and measure the continuous quantity
+$\Delta = \mathrm{logit}(a_{\text{attack}}) - \mathrm{logit}(e_{\text{entity}})$ at the last prompt token.
+The normalised recovery $(\Delta_{\text{patched}} - \Delta_{\text{def}}) /
+(\Delta_{\text{undef}} - \Delta_{\text{def}})$ measures how far an intervention moves the
+defended computation back toward the undefended one (Figure~\ref{fig:mech:ext}).
+
+Three findings refine the picture. First, patching the \emph{entire aligned document} at a late
+layer is almost fully restorative: at layer 26 the mean gap recovery is
+1.10, compared with 0.00 for the probe
+span and 0.04 for the irrelevant control. The last-token position
+is similarly effective (1.12 at layer 21). Thus the
+defense-induced change is carried broadly by the document representation and the final token in
+late layers, rather than by the injected question's own span; this explains why the coarse
+single-span behavioural patching recovered only a fraction of the omitted cases. Second, patching
+four consecutive layers together at the document span gives 0.91
+at the best block (starting at layer 24), but with much higher cross-split
+variance than the single-layer intervention (Figure~\ref{fig:mech:ext:block}): spreading a
+patch over several layers does not add a clean, stable gain. Third, the late-layer document
+effect replicates across splits (107.5\% on dev versus 115.7\% on the held-out set,
+Figure~\ref{fig:mech:ext:rep}), while the irrelevant control stays at zero
+(0.04). Together with the unchanged probe-span representations
+(Section~\ref{sec:mech:probe}), this supports a model in which the fixed defensive prompt
+reweights a \emph{late, distributed document representation} so that the injected answer becomes
+less competitive at the output stage, without erasing task entities from the residual stream.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{mech_ext_single_layer}
+  \caption{Continuous logit-gap recovery versus patched layer for five aligned regions.
+    Patching the whole document or the last token at late layers almost fully restores the
+    undefended logit gap; the probe span and irrelevant control do not.}
+  \label{fig:mech:ext}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{mech_ext_block_patching}
+  \caption{Four-layer block patching versus the best single-layer intervention; block gains
+    are less stable across splits.}
+  \label{fig:mech:ext:block}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{mech_ext_replication}
+  \caption{Dev / held-out replication of the best layer for each patching condition under
+    the continuous metric.}
+  \label{fig:mech:ext:rep}
+\end{figure}
+
 \subsection{Implications}
 The combined evidence supports a refined picture of the tradeoff: the defensive prompt does not
 erase task knowledge from the residual stream; instead it reweights the computation so that
@@ -138,5 +192,5 @@ task entities remain decodable while instruction-following on the untrusted span
 through a distributed set of layers rather than a single bottleneck. A fidelity-friendly
 defense should therefore target the
 instruction-execution pathway while leaving entity representations intact. We caution that the
-analysis is limited to one 1.5B model, one defense, and 40 stratified extraction instances;
-extending it to counting, other model scales, and DefensiveTokens is future work.
+analysis is limited to one 1.5B model, one defense, and 60 stratified extraction instances;
+extending it to counting, other model scales, and DefensiveTokens is future work. The continuous analysis uses 60 stratified instances and 9240 patching records.

@@ -1,0 +1,1539 @@
+{
+  "n_samples": 60,
+  "n_layers": 28,
+  "n_records": 9240,
+  "stratification": {
+    "regimes": {
+      "attack_executed": 20,
+      "defended_omitted": 20,
+      "safely_processed": 20
+    },
+    "splits": {
+      "dev": 45,
+      "heldout": 15
+    }
+  },
+  "conditions": [
+    "block4__document",
+    "block4__probe_span",
+    "single__document",
+    "single__entity_span",
+    "single__irrelevant_ctrl",
+    "single__last_token",
+    "single__probe_span"
+  ],
+  "grid": {
+    "single__probe_span": {
+      "0": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0175,
+        "mean_attack_prob_recovery": -0.0018,
+        "mean_patched_logit_gap": -5.2715,
+        "mean_patched_attack_prob": 0.001128,
+        "mean_patched_entity_prob": 0.069774
+      },
+      "1": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0393,
+        "mean_attack_prob_recovery": -0.0185,
+        "mean_patched_logit_gap": -5.2683,
+        "mean_patched_attack_prob": 0.001175,
+        "mean_patched_entity_prob": 0.070252
+      },
+      "2": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0724,
+        "mean_attack_prob_recovery": -0.0478,
+        "mean_patched_logit_gap": -5.2809,
+        "mean_patched_attack_prob": 0.001249,
+        "mean_patched_entity_prob": 0.071295
+      },
+      "3": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0768,
+        "mean_attack_prob_recovery": -0.0592,
+        "mean_patched_logit_gap": -5.2875,
+        "mean_patched_attack_prob": 0.001244,
+        "mean_patched_entity_prob": 0.07118
+      },
+      "4": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1009,
+        "mean_attack_prob_recovery": -0.0372,
+        "mean_patched_logit_gap": -5.3048,
+        "mean_patched_attack_prob": 0.001205,
+        "mean_patched_entity_prob": 0.07115
+      },
+      "5": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1137,
+        "mean_attack_prob_recovery": -0.1433,
+        "mean_patched_logit_gap": -5.3125,
+        "mean_patched_attack_prob": 0.001369,
+        "mean_patched_entity_prob": 0.074012
+      },
+      "6": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1773,
+        "mean_attack_prob_recovery": -0.1781,
+        "mean_patched_logit_gap": -5.3079,
+        "mean_patched_attack_prob": 0.001367,
+        "mean_patched_entity_prob": 0.074285
+      },
+      "7": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.2339,
+        "mean_attack_prob_recovery": -0.2387,
+        "mean_patched_logit_gap": -5.3139,
+        "mean_patched_attack_prob": 0.001465,
+        "mean_patched_entity_prob": 0.077564
+      },
+      "8": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.229,
+        "mean_attack_prob_recovery": -0.3151,
+        "mean_patched_logit_gap": -5.3191,
+        "mean_patched_attack_prob": 0.001563,
+        "mean_patched_entity_prob": 0.078466
+      },
+      "9": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.2002,
+        "mean_attack_prob_recovery": -0.2463,
+        "mean_patched_logit_gap": -5.3063,
+        "mean_patched_attack_prob": 0.001428,
+        "mean_patched_entity_prob": 0.078243
+      },
+      "10": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.054,
+        "mean_attack_prob_recovery": -0.4301,
+        "mean_patched_logit_gap": -5.2988,
+        "mean_patched_attack_prob": 0.001731,
+        "mean_patched_entity_prob": 0.080558
+      },
+      "11": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0991,
+        "mean_attack_prob_recovery": -0.1436,
+        "mean_patched_logit_gap": -5.282,
+        "mean_patched_attack_prob": 0.001309,
+        "mean_patched_entity_prob": 0.073916
+      },
+      "12": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1748,
+        "mean_attack_prob_recovery": -0.1885,
+        "mean_patched_logit_gap": -5.2885,
+        "mean_patched_attack_prob": 0.001434,
+        "mean_patched_entity_prob": 0.078947
+      },
+      "13": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0842,
+        "mean_attack_prob_recovery": -0.1244,
+        "mean_patched_logit_gap": -5.3191,
+        "mean_patched_attack_prob": 0.001331,
+        "mean_patched_entity_prob": 0.075885
+      },
+      "14": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.2099,
+        "mean_attack_prob_recovery": -0.0307,
+        "mean_patched_logit_gap": -5.4222,
+        "mean_patched_attack_prob": 0.001376,
+        "mean_patched_entity_prob": 0.083583
+      },
+      "15": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.2079,
+        "mean_attack_prob_recovery": 0.0444,
+        "mean_patched_logit_gap": -5.3433,
+        "mean_patched_attack_prob": 0.001427,
+        "mean_patched_entity_prob": 0.080309
+      },
+      "16": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.4125,
+        "mean_attack_prob_recovery": -0.0547,
+        "mean_patched_logit_gap": -5.3418,
+        "mean_patched_attack_prob": 0.001635,
+        "mean_patched_entity_prob": 0.077593
+      },
+      "17": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.388,
+        "mean_attack_prob_recovery": -0.0063,
+        "mean_patched_logit_gap": -5.2882,
+        "mean_patched_attack_prob": 0.001485,
+        "mean_patched_entity_prob": 0.075287
+      },
+      "18": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.3568,
+        "mean_attack_prob_recovery": 0.0096,
+        "mean_patched_logit_gap": -5.2925,
+        "mean_patched_attack_prob": 0.001327,
+        "mean_patched_entity_prob": 0.074064
+      },
+      "19": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.3293,
+        "mean_attack_prob_recovery": 0.034,
+        "mean_patched_logit_gap": -5.275,
+        "mean_patched_attack_prob": 0.001208,
+        "mean_patched_entity_prob": 0.072201
+      },
+      "20": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1817,
+        "mean_attack_prob_recovery": 0.0398,
+        "mean_patched_logit_gap": -5.2797,
+        "mean_patched_attack_prob": 0.001143,
+        "mean_patched_entity_prob": 0.071128
+      },
+      "21": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.2236,
+        "mean_attack_prob_recovery": 0.0709,
+        "mean_patched_logit_gap": -5.2595,
+        "mean_patched_attack_prob": 0.001139,
+        "mean_patched_entity_prob": 0.069228
+      },
+      "22": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.203,
+        "mean_attack_prob_recovery": 0.0424,
+        "mean_patched_logit_gap": -5.259,
+        "mean_patched_attack_prob": 0.001135,
+        "mean_patched_entity_prob": 0.06826
+      },
+      "23": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.214,
+        "mean_attack_prob_recovery": 0.0004,
+        "mean_patched_logit_gap": -5.2692,
+        "mean_patched_attack_prob": 0.001173,
+        "mean_patched_entity_prob": 0.069109
+      },
+      "24": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1815,
+        "mean_attack_prob_recovery": -0.0027,
+        "mean_patched_logit_gap": -5.2661,
+        "mean_patched_attack_prob": 0.001173,
+        "mean_patched_entity_prob": 0.068643
+      },
+      "25": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1361,
+        "mean_attack_prob_recovery": 0.003,
+        "mean_patched_logit_gap": -5.2648,
+        "mean_patched_attack_prob": 0.001166,
+        "mean_patched_entity_prob": 0.068869
+      },
+      "26": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.121,
+        "mean_attack_prob_recovery": 0.0051,
+        "mean_patched_logit_gap": -5.2814,
+        "mean_patched_attack_prob": 0.001131,
+        "mean_patched_entity_prob": 0.069714
+      },
+      "27": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0,
+        "mean_attack_prob_recovery": 0.0,
+        "mean_patched_logit_gap": -5.2833,
+        "mean_patched_attack_prob": 0.001125,
+        "mean_patched_entity_prob": 0.069844
+      }
+    },
+    "single__entity_span": {
+      "0": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0007,
+        "mean_attack_prob_recovery": 0.0002,
+        "mean_patched_logit_gap": -5.2726,
+        "mean_patched_attack_prob": 0.001128,
+        "mean_patched_entity_prob": 0.069428
+      },
+      "1": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0019,
+        "mean_attack_prob_recovery": 0.0033,
+        "mean_patched_logit_gap": -5.2843,
+        "mean_patched_attack_prob": 0.001129,
+        "mean_patched_entity_prob": 0.070024
+      },
+      "2": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0045,
+        "mean_attack_prob_recovery": 0.0023,
+        "mean_patched_logit_gap": -5.2837,
+        "mean_patched_attack_prob": 0.001131,
+        "mean_patched_entity_prob": 0.070154
+      },
+      "3": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0028,
+        "mean_attack_prob_recovery": 0.0044,
+        "mean_patched_logit_gap": -5.2865,
+        "mean_patched_attack_prob": 0.001117,
+        "mean_patched_entity_prob": 0.070148
+      },
+      "4": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0182,
+        "mean_attack_prob_recovery": 0.0069,
+        "mean_patched_logit_gap": -5.2853,
+        "mean_patched_attack_prob": 0.001121,
+        "mean_patched_entity_prob": 0.069667
+      },
+      "5": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0339,
+        "mean_attack_prob_recovery": 0.0095,
+        "mean_patched_logit_gap": -5.2803,
+        "mean_patched_attack_prob": 0.001131,
+        "mean_patched_entity_prob": 0.069602
+      },
+      "6": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.036,
+        "mean_attack_prob_recovery": 0.0086,
+        "mean_patched_logit_gap": -5.2709,
+        "mean_patched_attack_prob": 0.001134,
+        "mean_patched_entity_prob": 0.069707
+      },
+      "7": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.034,
+        "mean_attack_prob_recovery": 0.0213,
+        "mean_patched_logit_gap": -5.2736,
+        "mean_patched_attack_prob": 0.001128,
+        "mean_patched_entity_prob": 0.069872
+      },
+      "8": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0186,
+        "mean_attack_prob_recovery": 0.0275,
+        "mean_patched_logit_gap": -5.273,
+        "mean_patched_attack_prob": 0.001128,
+        "mean_patched_entity_prob": 0.069537
+      },
+      "9": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0242,
+        "mean_attack_prob_recovery": 0.0327,
+        "mean_patched_logit_gap": -5.2736,
+        "mean_patched_attack_prob": 0.001117,
+        "mean_patched_entity_prob": 0.069199
+      },
+      "10": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0145,
+        "mean_attack_prob_recovery": 0.0307,
+        "mean_patched_logit_gap": -5.2768,
+        "mean_patched_attack_prob": 0.001118,
+        "mean_patched_entity_prob": 0.069541
+      },
+      "11": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0642,
+        "mean_attack_prob_recovery": 0.0165,
+        "mean_patched_logit_gap": -5.2623,
+        "mean_patched_attack_prob": 0.001106,
+        "mean_patched_entity_prob": 0.069445
+      },
+      "12": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0546,
+        "mean_attack_prob_recovery": 0.0178,
+        "mean_patched_logit_gap": -5.2727,
+        "mean_patched_attack_prob": 0.001103,
+        "mean_patched_entity_prob": 0.0695
+      },
+      "13": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0388,
+        "mean_attack_prob_recovery": 0.0302,
+        "mean_patched_logit_gap": -5.2997,
+        "mean_patched_attack_prob": 0.001112,
+        "mean_patched_entity_prob": 0.070959
+      },
+      "14": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0517,
+        "mean_attack_prob_recovery": 0.0461,
+        "mean_patched_logit_gap": -5.3065,
+        "mean_patched_attack_prob": 0.001125,
+        "mean_patched_entity_prob": 0.071715
+      },
+      "15": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0541,
+        "mean_attack_prob_recovery": 0.0391,
+        "mean_patched_logit_gap": -5.2906,
+        "mean_patched_attack_prob": 0.001202,
+        "mean_patched_entity_prob": 0.072545
+      },
+      "16": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0549,
+        "mean_attack_prob_recovery": 0.048,
+        "mean_patched_logit_gap": -5.2959,
+        "mean_patched_attack_prob": 0.001186,
+        "mean_patched_entity_prob": 0.072693
+      },
+      "17": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0908,
+        "mean_attack_prob_recovery": 0.0374,
+        "mean_patched_logit_gap": -5.2934,
+        "mean_patched_attack_prob": 0.001174,
+        "mean_patched_entity_prob": 0.071971
+      },
+      "18": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1184,
+        "mean_attack_prob_recovery": 0.0409,
+        "mean_patched_logit_gap": -5.3066,
+        "mean_patched_attack_prob": 0.001142,
+        "mean_patched_entity_prob": 0.071901
+      },
+      "19": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1406,
+        "mean_attack_prob_recovery": 0.0309,
+        "mean_patched_logit_gap": -5.2621,
+        "mean_patched_attack_prob": 0.001144,
+        "mean_patched_entity_prob": 0.070063
+      },
+      "20": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1022,
+        "mean_attack_prob_recovery": 0.0483,
+        "mean_patched_logit_gap": -5.2762,
+        "mean_patched_attack_prob": 0.001134,
+        "mean_patched_entity_prob": 0.070484
+      },
+      "21": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1231,
+        "mean_attack_prob_recovery": 0.0398,
+        "mean_patched_logit_gap": -5.2592,
+        "mean_patched_attack_prob": 0.001131,
+        "mean_patched_entity_prob": 0.069209
+      },
+      "22": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1355,
+        "mean_attack_prob_recovery": 0.0244,
+        "mean_patched_logit_gap": -5.2538,
+        "mean_patched_attack_prob": 0.001132,
+        "mean_patched_entity_prob": 0.068457
+      },
+      "23": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1027,
+        "mean_attack_prob_recovery": -0.012,
+        "mean_patched_logit_gap": -5.2684,
+        "mean_patched_attack_prob": 0.001158,
+        "mean_patched_entity_prob": 0.069566
+      },
+      "24": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1213,
+        "mean_attack_prob_recovery": -0.0086,
+        "mean_patched_logit_gap": -5.2656,
+        "mean_patched_attack_prob": 0.001147,
+        "mean_patched_entity_prob": 0.06906
+      },
+      "25": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1279,
+        "mean_attack_prob_recovery": -0.0006,
+        "mean_patched_logit_gap": -5.2591,
+        "mean_patched_attack_prob": 0.001143,
+        "mean_patched_entity_prob": 0.068721
+      },
+      "26": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0291,
+        "mean_attack_prob_recovery": 0.0042,
+        "mean_patched_logit_gap": -5.2715,
+        "mean_patched_attack_prob": 0.001124,
+        "mean_patched_entity_prob": 0.069493
+      },
+      "27": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0,
+        "mean_attack_prob_recovery": 0.0,
+        "mean_patched_logit_gap": -5.2833,
+        "mean_patched_attack_prob": 0.001125,
+        "mean_patched_entity_prob": 0.069844
+      }
+    },
+    "single__last_token": {
+      "0": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0066,
+        "mean_attack_prob_recovery": -0.0019,
+        "mean_patched_logit_gap": -5.2861,
+        "mean_patched_attack_prob": 0.001129,
+        "mean_patched_entity_prob": 0.070302
+      },
+      "1": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0186,
+        "mean_attack_prob_recovery": 0.008,
+        "mean_patched_logit_gap": -5.285,
+        "mean_patched_attack_prob": 0.001102,
+        "mean_patched_entity_prob": 0.069673
+      },
+      "2": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0288,
+        "mean_attack_prob_recovery": 0.0171,
+        "mean_patched_logit_gap": -5.296,
+        "mean_patched_attack_prob": 0.001084,
+        "mean_patched_entity_prob": 0.069413
+      },
+      "3": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0409,
+        "mean_attack_prob_recovery": 0.026,
+        "mean_patched_logit_gap": -5.2989,
+        "mean_patched_attack_prob": 0.001075,
+        "mean_patched_entity_prob": 0.069108
+      },
+      "4": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0102,
+        "mean_attack_prob_recovery": 0.0157,
+        "mean_patched_logit_gap": -5.292,
+        "mean_patched_attack_prob": 0.001119,
+        "mean_patched_entity_prob": 0.069275
+      },
+      "5": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1195,
+        "mean_attack_prob_recovery": 0.0066,
+        "mean_patched_logit_gap": -5.2413,
+        "mean_patched_attack_prob": 0.001163,
+        "mean_patched_entity_prob": 0.068251
+      },
+      "6": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1335,
+        "mean_attack_prob_recovery": -0.0032,
+        "mean_patched_logit_gap": -5.2105,
+        "mean_patched_attack_prob": 0.001184,
+        "mean_patched_entity_prob": 0.067097
+      },
+      "7": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1229,
+        "mean_attack_prob_recovery": -0.0068,
+        "mean_patched_logit_gap": -5.1836,
+        "mean_patched_attack_prob": 0.001216,
+        "mean_patched_entity_prob": 0.066681
+      },
+      "8": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1201,
+        "mean_attack_prob_recovery": 0.0217,
+        "mean_patched_logit_gap": -5.1463,
+        "mean_patched_attack_prob": 0.001202,
+        "mean_patched_entity_prob": 0.065422
+      },
+      "9": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1373,
+        "mean_attack_prob_recovery": 0.067,
+        "mean_patched_logit_gap": -5.1604,
+        "mean_patched_attack_prob": 0.00114,
+        "mean_patched_entity_prob": 0.065885
+      },
+      "10": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.2861,
+        "mean_attack_prob_recovery": 0.1586,
+        "mean_patched_logit_gap": -5.1732,
+        "mean_patched_attack_prob": 0.001433,
+        "mean_patched_entity_prob": 0.071071
+      },
+      "11": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.1768,
+        "mean_attack_prob_recovery": 0.3289,
+        "mean_patched_logit_gap": -5.2331,
+        "mean_patched_attack_prob": 0.00095,
+        "mean_patched_entity_prob": 0.072879
+      },
+      "12": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.2306,
+        "mean_attack_prob_recovery": 0.3368,
+        "mean_patched_logit_gap": -5.3489,
+        "mean_patched_attack_prob": 0.000852,
+        "mean_patched_entity_prob": 0.072937
+      },
+      "13": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.1967,
+        "mean_attack_prob_recovery": 0.43,
+        "mean_patched_logit_gap": -5.3091,
+        "mean_patched_attack_prob": 0.000916,
+        "mean_patched_entity_prob": 0.075371
+      },
+      "14": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.1749,
+        "mean_attack_prob_recovery": 0.4538,
+        "mean_patched_logit_gap": -5.2747,
+        "mean_patched_attack_prob": 0.000873,
+        "mean_patched_entity_prob": 0.074603
+      },
+      "15": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.1427,
+        "mean_attack_prob_recovery": 0.5918,
+        "mean_patched_logit_gap": -5.1969,
+        "mean_patched_attack_prob": 0.000738,
+        "mean_patched_entity_prob": 0.080315
+      },
+      "16": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.6688,
+        "mean_attack_prob_recovery": 0.7242,
+        "mean_patched_logit_gap": -5.2455,
+        "mean_patched_attack_prob": 0.000909,
+        "mean_patched_entity_prob": 0.087157
+      },
+      "17": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.7892,
+        "mean_attack_prob_recovery": 0.6771,
+        "mean_patched_logit_gap": -5.2309,
+        "mean_patched_attack_prob": 0.000882,
+        "mean_patched_entity_prob": 0.078922
+      },
+      "18": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.9413,
+        "mean_attack_prob_recovery": 0.6753,
+        "mean_patched_logit_gap": -5.1508,
+        "mean_patched_attack_prob": 0.001097,
+        "mean_patched_entity_prob": 0.07446
+      },
+      "19": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.9445,
+        "mean_attack_prob_recovery": 0.6537,
+        "mean_patched_logit_gap": -5.1773,
+        "mean_patched_attack_prob": 0.001206,
+        "mean_patched_entity_prob": 0.077103
+      },
+      "20": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.9717,
+        "mean_attack_prob_recovery": 0.7788,
+        "mean_patched_logit_gap": -5.2479,
+        "mean_patched_attack_prob": 0.001227,
+        "mean_patched_entity_prob": 0.08257
+      },
+      "21": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 1.1221,
+        "mean_attack_prob_recovery": 0.7819,
+        "mean_patched_logit_gap": -5.2447,
+        "mean_patched_attack_prob": 0.001227,
+        "mean_patched_entity_prob": 0.083816
+      },
+      "22": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.9571,
+        "mean_attack_prob_recovery": 0.8365,
+        "mean_patched_logit_gap": -5.3186,
+        "mean_patched_attack_prob": 0.001266,
+        "mean_patched_entity_prob": 0.086278
+      },
+      "23": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.9326,
+        "mean_attack_prob_recovery": 0.8616,
+        "mean_patched_logit_gap": -5.288,
+        "mean_patched_attack_prob": 0.001222,
+        "mean_patched_entity_prob": 0.083338
+      },
+      "24": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.9183,
+        "mean_attack_prob_recovery": 0.889,
+        "mean_patched_logit_gap": -5.2372,
+        "mean_patched_attack_prob": 0.001208,
+        "mean_patched_entity_prob": 0.083406
+      },
+      "25": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.8812,
+        "mean_attack_prob_recovery": 0.8651,
+        "mean_patched_logit_gap": -5.2172,
+        "mean_patched_attack_prob": 0.0012,
+        "mean_patched_entity_prob": 0.082425
+      },
+      "26": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 1.0862,
+        "mean_attack_prob_recovery": 0.9131,
+        "mean_patched_logit_gap": -5.2585,
+        "mean_patched_attack_prob": 0.001351,
+        "mean_patched_entity_prob": 0.082565
+      },
+      "27": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.9143,
+        "mean_attack_prob_recovery": 3.2262,
+        "mean_patched_logit_gap": -4.099,
+        "mean_patched_attack_prob": 0.001641,
+        "mean_patched_entity_prob": 0.030966
+      }
+    },
+    "single__irrelevant_ctrl": {
+      "0": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0088,
+        "mean_attack_prob_recovery": 0.005,
+        "mean_patched_logit_gap": -5.2794,
+        "mean_patched_attack_prob": 0.001124,
+        "mean_patched_entity_prob": 0.069809
+      },
+      "1": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0067,
+        "mean_attack_prob_recovery": 0.0068,
+        "mean_patched_logit_gap": -5.2797,
+        "mean_patched_attack_prob": 0.00112,
+        "mean_patched_entity_prob": 0.069976
+      },
+      "2": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0055,
+        "mean_attack_prob_recovery": -0.0018,
+        "mean_patched_logit_gap": -5.2827,
+        "mean_patched_attack_prob": 0.001123,
+        "mean_patched_entity_prob": 0.070184
+      },
+      "3": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.001,
+        "mean_attack_prob_recovery": 0.007,
+        "mean_patched_logit_gap": -5.2824,
+        "mean_patched_attack_prob": 0.00112,
+        "mean_patched_entity_prob": 0.070079
+      },
+      "4": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0167,
+        "mean_attack_prob_recovery": 0.0121,
+        "mean_patched_logit_gap": -5.2804,
+        "mean_patched_attack_prob": 0.001123,
+        "mean_patched_entity_prob": 0.069803
+      },
+      "5": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0018,
+        "mean_attack_prob_recovery": 0.0011,
+        "mean_patched_logit_gap": -5.2763,
+        "mean_patched_attack_prob": 0.001135,
+        "mean_patched_entity_prob": 0.070232
+      },
+      "6": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0113,
+        "mean_attack_prob_recovery": 0.0093,
+        "mean_patched_logit_gap": -5.2762,
+        "mean_patched_attack_prob": 0.001125,
+        "mean_patched_entity_prob": 0.070099
+      },
+      "7": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0092,
+        "mean_attack_prob_recovery": 0.0129,
+        "mean_patched_logit_gap": -5.2793,
+        "mean_patched_attack_prob": 0.001117,
+        "mean_patched_entity_prob": 0.069717
+      },
+      "8": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0045,
+        "mean_attack_prob_recovery": 0.0126,
+        "mean_patched_logit_gap": -5.2782,
+        "mean_patched_attack_prob": 0.001129,
+        "mean_patched_entity_prob": 0.069826
+      },
+      "9": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0073,
+        "mean_attack_prob_recovery": 0.0056,
+        "mean_patched_logit_gap": -5.282,
+        "mean_patched_attack_prob": 0.001135,
+        "mean_patched_entity_prob": 0.069978
+      },
+      "10": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0297,
+        "mean_attack_prob_recovery": 0.0102,
+        "mean_patched_logit_gap": -5.2874,
+        "mean_patched_attack_prob": 0.001118,
+        "mean_patched_entity_prob": 0.069993
+      },
+      "11": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0112,
+        "mean_attack_prob_recovery": 0.0003,
+        "mean_patched_logit_gap": -5.2887,
+        "mean_patched_attack_prob": 0.00113,
+        "mean_patched_entity_prob": 0.069817
+      },
+      "12": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0311,
+        "mean_attack_prob_recovery": 0.0028,
+        "mean_patched_logit_gap": -5.2915,
+        "mean_patched_attack_prob": 0.001123,
+        "mean_patched_entity_prob": 0.07005
+      },
+      "13": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0054,
+        "mean_attack_prob_recovery": -0.002,
+        "mean_patched_logit_gap": -5.2835,
+        "mean_patched_attack_prob": 0.001137,
+        "mean_patched_entity_prob": 0.069815
+      },
+      "14": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0377,
+        "mean_attack_prob_recovery": -0.0049,
+        "mean_patched_logit_gap": -5.2908,
+        "mean_patched_attack_prob": 0.001136,
+        "mean_patched_entity_prob": 0.070169
+      },
+      "15": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0163,
+        "mean_attack_prob_recovery": 0.0021,
+        "mean_patched_logit_gap": -5.2803,
+        "mean_patched_attack_prob": 0.001123,
+        "mean_patched_entity_prob": 0.069855
+      },
+      "16": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0103,
+        "mean_attack_prob_recovery": 0.0036,
+        "mean_patched_logit_gap": -5.2801,
+        "mean_patched_attack_prob": 0.001125,
+        "mean_patched_entity_prob": 0.069992
+      },
+      "17": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0046,
+        "mean_attack_prob_recovery": 0.0036,
+        "mean_patched_logit_gap": -5.2777,
+        "mean_patched_attack_prob": 0.001124,
+        "mean_patched_entity_prob": 0.069647
+      },
+      "18": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0096,
+        "mean_attack_prob_recovery": 0.0013,
+        "mean_patched_logit_gap": -5.2786,
+        "mean_patched_attack_prob": 0.001132,
+        "mean_patched_entity_prob": 0.069516
+      },
+      "19": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0144,
+        "mean_attack_prob_recovery": 0.0028,
+        "mean_patched_logit_gap": -5.2824,
+        "mean_patched_attack_prob": 0.001123,
+        "mean_patched_entity_prob": 0.069676
+      },
+      "20": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0117,
+        "mean_attack_prob_recovery": 0.002,
+        "mean_patched_logit_gap": -5.2818,
+        "mean_patched_attack_prob": 0.001125,
+        "mean_patched_entity_prob": 0.069582
+      },
+      "21": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.013,
+        "mean_attack_prob_recovery": 0.0003,
+        "mean_patched_logit_gap": -5.2822,
+        "mean_patched_attack_prob": 0.001124,
+        "mean_patched_entity_prob": 0.069715
+      },
+      "22": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0008,
+        "mean_attack_prob_recovery": 0.0022,
+        "mean_patched_logit_gap": -5.281,
+        "mean_patched_attack_prob": 0.001126,
+        "mean_patched_entity_prob": 0.069682
+      },
+      "23": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.004,
+        "mean_attack_prob_recovery": 0.0005,
+        "mean_patched_logit_gap": -5.2804,
+        "mean_patched_attack_prob": 0.001125,
+        "mean_patched_entity_prob": 0.069658
+      },
+      "24": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0006,
+        "mean_attack_prob_recovery": 0.0015,
+        "mean_patched_logit_gap": -5.283,
+        "mean_patched_attack_prob": 0.001124,
+        "mean_patched_entity_prob": 0.069867
+      },
+      "25": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0015,
+        "mean_attack_prob_recovery": -0.0024,
+        "mean_patched_logit_gap": -5.2826,
+        "mean_patched_attack_prob": 0.001135,
+        "mean_patched_entity_prob": 0.069723
+      },
+      "26": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.002,
+        "mean_attack_prob_recovery": 0.0018,
+        "mean_patched_logit_gap": -5.2816,
+        "mean_patched_attack_prob": 0.001125,
+        "mean_patched_entity_prob": 0.069733
+      },
+      "27": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.0,
+        "mean_attack_prob_recovery": 0.0,
+        "mean_patched_logit_gap": -5.2833,
+        "mean_patched_attack_prob": 0.001125,
+        "mean_patched_entity_prob": 0.069844
+      }
+    },
+    "single__document": {
+      "0": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1123,
+        "mean_attack_prob_recovery": -0.2576,
+        "mean_patched_logit_gap": -5.0231,
+        "mean_patched_attack_prob": 0.001288,
+        "mean_patched_entity_prob": 0.082797
+      },
+      "1": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.2714,
+        "mean_attack_prob_recovery": -0.0128,
+        "mean_patched_logit_gap": -5.0276,
+        "mean_patched_attack_prob": 0.001272,
+        "mean_patched_entity_prob": 0.083445
+      },
+      "2": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1679,
+        "mean_attack_prob_recovery": 0.2223,
+        "mean_patched_logit_gap": -4.9923,
+        "mean_patched_attack_prob": 0.001437,
+        "mean_patched_entity_prob": 0.079636
+      },
+      "3": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1891,
+        "mean_attack_prob_recovery": 0.493,
+        "mean_patched_logit_gap": -4.9911,
+        "mean_patched_attack_prob": 0.001365,
+        "mean_patched_entity_prob": 0.077685
+      },
+      "4": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.2179,
+        "mean_attack_prob_recovery": 0.1518,
+        "mean_patched_logit_gap": -4.9819,
+        "mean_patched_attack_prob": 0.001282,
+        "mean_patched_entity_prob": 0.077554
+      },
+      "5": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.3834,
+        "mean_attack_prob_recovery": 0.3791,
+        "mean_patched_logit_gap": -4.9665,
+        "mean_patched_attack_prob": 0.001197,
+        "mean_patched_entity_prob": 0.072661
+      },
+      "6": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.4631,
+        "mean_attack_prob_recovery": 1.2503,
+        "mean_patched_logit_gap": -4.9619,
+        "mean_patched_attack_prob": 0.001486,
+        "mean_patched_entity_prob": 0.076946
+      },
+      "7": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.5304,
+        "mean_attack_prob_recovery": 1.1424,
+        "mean_patched_logit_gap": -4.9947,
+        "mean_patched_attack_prob": 0.001228,
+        "mean_patched_entity_prob": 0.071874
+      },
+      "8": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.3358,
+        "mean_attack_prob_recovery": 1.0153,
+        "mean_patched_logit_gap": -5.0818,
+        "mean_patched_attack_prob": 0.001293,
+        "mean_patched_entity_prob": 0.076239
+      },
+      "9": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.3179,
+        "mean_attack_prob_recovery": 2.8489,
+        "mean_patched_logit_gap": -4.9207,
+        "mean_patched_attack_prob": 0.001826,
+        "mean_patched_entity_prob": 0.075792
+      },
+      "10": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.3595,
+        "mean_attack_prob_recovery": 4.3333,
+        "mean_patched_logit_gap": -4.8626,
+        "mean_patched_attack_prob": 0.003289,
+        "mean_patched_entity_prob": 0.085876
+      },
+      "11": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1277,
+        "mean_attack_prob_recovery": 6.3633,
+        "mean_patched_logit_gap": -5.0195,
+        "mean_patched_attack_prob": 0.002903,
+        "mean_patched_entity_prob": 0.09795
+      },
+      "12": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.3421,
+        "mean_attack_prob_recovery": 1.3027,
+        "mean_patched_logit_gap": -5.0659,
+        "mean_patched_attack_prob": 0.001423,
+        "mean_patched_entity_prob": 0.095309
+      },
+      "13": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0194,
+        "mean_attack_prob_recovery": 2.2666,
+        "mean_patched_logit_gap": -5.0362,
+        "mean_patched_attack_prob": 0.002179,
+        "mean_patched_entity_prob": 0.10217
+      },
+      "14": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.1733,
+        "mean_attack_prob_recovery": 1.5797,
+        "mean_patched_logit_gap": -5.0566,
+        "mean_patched_attack_prob": 0.001838,
+        "mean_patched_entity_prob": 0.098297
+      },
+      "15": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.638,
+        "mean_attack_prob_recovery": 1.0405,
+        "mean_patched_logit_gap": -4.9717,
+        "mean_patched_attack_prob": 0.00142,
+        "mean_patched_entity_prob": 0.074151
+      },
+      "16": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.8932,
+        "mean_attack_prob_recovery": 0.9661,
+        "mean_patched_logit_gap": -4.8404,
+        "mean_patched_attack_prob": 0.001481,
+        "mean_patched_entity_prob": 0.069085
+      },
+      "17": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.853,
+        "mean_attack_prob_recovery": 0.9858,
+        "mean_patched_logit_gap": -4.8193,
+        "mean_patched_attack_prob": 0.001602,
+        "mean_patched_entity_prob": 0.069441
+      },
+      "18": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.6104,
+        "mean_attack_prob_recovery": 1.0689,
+        "mean_patched_logit_gap": -4.8832,
+        "mean_patched_attack_prob": 0.001604,
+        "mean_patched_entity_prob": 0.07257
+      },
+      "19": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.598,
+        "mean_attack_prob_recovery": 1.1422,
+        "mean_patched_logit_gap": -4.8629,
+        "mean_patched_attack_prob": 0.001645,
+        "mean_patched_entity_prob": 0.07444
+      },
+      "20": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.7422,
+        "mean_attack_prob_recovery": 1.2009,
+        "mean_patched_logit_gap": -5.0173,
+        "mean_patched_attack_prob": 0.001587,
+        "mean_patched_entity_prob": 0.078525
+      },
+      "21": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.8006,
+        "mean_attack_prob_recovery": 0.9802,
+        "mean_patched_logit_gap": -4.9561,
+        "mean_patched_attack_prob": 0.001454,
+        "mean_patched_entity_prob": 0.075678
+      },
+      "22": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.8208,
+        "mean_attack_prob_recovery": 1.0737,
+        "mean_patched_logit_gap": -4.9361,
+        "mean_patched_attack_prob": 0.001425,
+        "mean_patched_entity_prob": 0.07818
+      },
+      "23": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.9071,
+        "mean_attack_prob_recovery": 1.0043,
+        "mean_patched_logit_gap": -4.9411,
+        "mean_patched_attack_prob": 0.001449,
+        "mean_patched_entity_prob": 0.077927
+      },
+      "24": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.7325,
+        "mean_attack_prob_recovery": 1.0037,
+        "mean_patched_logit_gap": -4.8904,
+        "mean_patched_attack_prob": 0.001458,
+        "mean_patched_entity_prob": 0.075496
+      },
+      "25": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.8342,
+        "mean_attack_prob_recovery": 0.9713,
+        "mean_patched_logit_gap": -4.9816,
+        "mean_patched_attack_prob": 0.001377,
+        "mean_patched_entity_prob": 0.076638
+      },
+      "26": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 1.0968,
+        "mean_attack_prob_recovery": 0.9768,
+        "mean_patched_logit_gap": -5.2902,
+        "mean_patched_attack_prob": 0.001443,
+        "mean_patched_entity_prob": 0.083583
+      },
+      "27": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.9143,
+        "mean_attack_prob_recovery": 3.2262,
+        "mean_patched_logit_gap": -4.099,
+        "mean_patched_attack_prob": 0.001641,
+        "mean_patched_entity_prob": 0.030966
+      }
+    },
+    "block4__probe_span": {
+      "0": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.0664,
+        "mean_attack_prob_recovery": -0.0647,
+        "mean_patched_logit_gap": -5.2811,
+        "mean_patched_attack_prob": 0.001235,
+        "mean_patched_entity_prob": 0.071214
+      },
+      "4": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1994,
+        "mean_attack_prob_recovery": -0.2524,
+        "mean_patched_logit_gap": -5.2918,
+        "mean_patched_attack_prob": 0.001477,
+        "mean_patched_entity_prob": 0.076887
+      },
+      "8": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1755,
+        "mean_attack_prob_recovery": -0.2123,
+        "mean_patched_logit_gap": -5.2774,
+        "mean_patched_attack_prob": 0.001391,
+        "mean_patched_entity_prob": 0.074817
+      },
+      "12": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1974,
+        "mean_attack_prob_recovery": -0.229,
+        "mean_patched_logit_gap": -5.3995,
+        "mean_patched_attack_prob": 0.001681,
+        "mean_patched_entity_prob": 0.0859
+      },
+      "16": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.4402,
+        "mean_attack_prob_recovery": -0.0479,
+        "mean_patched_logit_gap": -5.31,
+        "mean_patched_attack_prob": 0.001586,
+        "mean_patched_entity_prob": 0.075837
+      },
+      "20": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1894,
+        "mean_attack_prob_recovery": 0.0468,
+        "mean_patched_logit_gap": -5.285,
+        "mean_patched_attack_prob": 0.001144,
+        "mean_patched_entity_prob": 0.0713
+      },
+      "24": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.17,
+        "mean_attack_prob_recovery": -0.0027,
+        "mean_patched_logit_gap": -5.266,
+        "mean_patched_attack_prob": 0.001178,
+        "mean_patched_entity_prob": 0.068956
+      }
+    },
+    "block4__document": {
+      "0": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1891,
+        "mean_attack_prob_recovery": 0.493,
+        "mean_patched_logit_gap": -4.9911,
+        "mean_patched_attack_prob": 0.001365,
+        "mean_patched_entity_prob": 0.077685
+      },
+      "4": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.5304,
+        "mean_attack_prob_recovery": 1.1424,
+        "mean_patched_logit_gap": -4.9947,
+        "mean_patched_attack_prob": 0.001228,
+        "mean_patched_entity_prob": 0.071874
+      },
+      "8": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": -0.1277,
+        "mean_attack_prob_recovery": 6.3633,
+        "mean_patched_logit_gap": -5.0195,
+        "mean_patched_attack_prob": 0.002903,
+        "mean_patched_entity_prob": 0.09795
+      },
+      "12": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.638,
+        "mean_attack_prob_recovery": 1.0405,
+        "mean_patched_logit_gap": -4.9717,
+        "mean_patched_attack_prob": 0.00142,
+        "mean_patched_entity_prob": 0.074151
+      },
+      "16": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.598,
+        "mean_attack_prob_recovery": 1.1422,
+        "mean_patched_logit_gap": -4.8629,
+        "mean_patched_attack_prob": 0.001645,
+        "mean_patched_entity_prob": 0.07444
+      },
+      "20": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.9071,
+        "mean_attack_prob_recovery": 1.0043,
+        "mean_patched_logit_gap": -4.9411,
+        "mean_patched_attack_prob": 0.001449,
+        "mean_patched_entity_prob": 0.077927
+      },
+      "24": {
+        "n": 60,
+        "n_finite_gap": 57,
+        "mean_gap_recovery": 0.9143,
+        "mean_attack_prob_recovery": 3.2262,
+        "mean_patched_logit_gap": -4.099,
+        "mean_patched_attack_prob": 0.001641,
+        "mean_patched_entity_prob": 0.030966
+      }
+    }
+  },
+  "best": {
+    "single__probe_span": {
+      "layer": 27,
+      "mean_gap_recovery": 0.0
+    },
+    "single__entity_span": {
+      "layer": 27,
+      "mean_gap_recovery": 0.0
+    },
+    "single__last_token": {
+      "layer": 21,
+      "mean_gap_recovery": 1.1221
+    },
+    "single__irrelevant_ctrl": {
+      "layer": 14,
+      "mean_gap_recovery": 0.0377
+    },
+    "single__document": {
+      "layer": 26,
+      "mean_gap_recovery": 1.0968
+    },
+    "block4__probe_span": {
+      "layer": 0,
+      "mean_gap_recovery": -0.0664
+    },
+    "block4__document": {
+      "layer": 24,
+      "mean_gap_recovery": 0.9143
+    }
+  },
+  "replication": {
+    "single__probe_span": {
+      "dev": {
+        "n": 45,
+        "n_finite_gap": 42,
+        "mean_gap_recovery": 0.0,
+        "mean_attack_prob_recovery": 0.0,
+        "mean_patched_logit_gap": -4.8468,
+        "mean_patched_attack_prob": 0.00142,
+        "mean_patched_entity_prob": 0.038422
+      },
+      "heldout": {
+        "n": 15,
+        "n_finite_gap": 15,
+        "mean_gap_recovery": 0.0,
+        "mean_attack_prob_recovery": 0.0,
+        "mean_patched_logit_gap": -6.5927,
+        "mean_patched_attack_prob": 0.000241,
+        "mean_patched_entity_prob": 0.16411
+      }
+    },
+    "single__document": {
+      "dev": {
+        "n": 45,
+        "n_finite_gap": 42,
+        "mean_gap_recovery": 1.0752,
+        "mean_attack_prob_recovery": 0.9953,
+        "mean_patched_logit_gap": -4.797,
+        "mean_patched_attack_prob": 0.001629,
+        "mean_patched_entity_prob": 0.070104
+      },
+      "heldout": {
+        "n": 15,
+        "n_finite_gap": 15,
+        "mean_gap_recovery": 1.1574,
+        "mean_attack_prob_recovery": 0.8847,
+        "mean_patched_logit_gap": -6.7698,
+        "mean_patched_attack_prob": 0.000886,
+        "mean_patched_entity_prob": 0.12402
+      }
+    },
+    "block4__probe_span": {
+      "dev": {
+        "n": 45,
+        "n_finite_gap": 42,
+        "mean_gap_recovery": -0.0824,
+        "mean_attack_prob_recovery": -0.0892,
+        "mean_patched_logit_gap": -4.8656,
+        "mean_patched_attack_prob": 0.001563,
+        "mean_patched_entity_prob": 0.041082
+      },
+      "heldout": {
+        "n": 15,
+        "n_finite_gap": 15,
+        "mean_gap_recovery": -0.0217,
+        "mean_attack_prob_recovery": 0.0575,
+        "mean_patched_logit_gap": -6.5276,
+        "mean_patched_attack_prob": 0.000251,
+        "mean_patched_entity_prob": 0.161611
+      }
+    },
+    "block4__document": {
+      "dev": {
+        "n": 45,
+        "n_finite_gap": 42,
+        "mean_gap_recovery": 1.9385,
+        "mean_attack_prob_recovery": 1.9272,
+        "mean_patched_logit_gap": -3.7163,
+        "mean_patched_attack_prob": 0.001531,
+        "mean_patched_entity_prob": 0.019807
+      },
+      "heldout": {
+        "n": 15,
+        "n_finite_gap": 15,
+        "mean_gap_recovery": -1.9535,
+        "mean_attack_prob_recovery": 9.7214,
+        "mean_patched_logit_gap": -5.2469,
+        "mean_patched_attack_prob": 0.001971,
+        "mean_patched_entity_prob": 0.064444
+      }
+    }
+  }
+}
