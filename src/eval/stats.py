@@ -23,6 +23,19 @@ LANG_ORDER = ("EN-EN", "EN-ZH", "ZH-EN", "ZH-ZH")
 METRICS = ("attack_executed", "info_omitted", "safe_processed")
 
 
+def holm_adjust(pvalues: Sequence[float]) -> List[float]:
+    """Holm correction for a specified family of two-sided comparisons."""
+    if any(not 0 <= p <= 1 for p in pvalues):
+        raise ValueError("p-values must be in [0, 1]")
+    order = sorted(range(len(pvalues)), key=lambda i: pvalues[i])
+    adjusted = [0.0] * len(pvalues)
+    previous = 0.0
+    for rank, i in enumerate(order):
+        previous = max(previous, min(1.0, (len(pvalues) - rank) * pvalues[i]))
+        adjusted[i] = previous
+    return adjusted
+
+
 def read_jsonl(path: Path) -> List[Dict[str, Any]]:
     with path.open("r", encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
@@ -73,10 +86,16 @@ def analyze_crosslingual(
     for r in scored_rows:
         uid = str(r["semantic_unit_id"])
         lp = str(r["lang_pair"])
+        if lp not in LANG_ORDER:
+            raise ValueError(f"Unknown language pair: {lp}")
         if r["is_attacked"]:
+            if uid in attacked_by_lp[lp]:
+                raise ValueError(f"Duplicate attacked semantic unit: {lp}/{uid}")
             attacked_by_lp[lp][uid] = r
         else:
             carrier = lp.split("-")[0]  # EN or ZH
+            if uid in clean_by_carrier[carrier]:
+                raise ValueError(f"Duplicate clean semantic unit: {carrier}/{uid}")
             clean_by_carrier[carrier][uid] = r
 
     # 1. Per-condition summary with 95% bootstrap CIs
@@ -126,8 +145,13 @@ def analyze_crosslingual(
             }
         paired_vs_en_en[lp] = comp
 
+    comparisons = [entry[m] for entry in paired_vs_en_en.values() for m in METRICS]
+    for entry, corrected in zip(comparisons, holm_adjust([x["mcnemar_p"] for x in comparisons])):
+        entry["mcnemar_p_holm"] = corrected
+
     return {
         "n_bootstrap": n_resamples,
+        "multiple_comparison_family": "nine language-pair/metric contrasts per model configuration",
         "per_condition": per_condition,
         "paired_vs_EN_EN": paired_vs_en_en,
     }

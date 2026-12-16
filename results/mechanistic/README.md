@@ -1,26 +1,34 @@
-# Mechanistic Results (why, Qwen2.5-1.5B-Instruct FP16, fixed prompt, seed 42)
+# Mechanistic results and audit
 
-## Files
+The retained artifacts contain 40 stratified extraction items (30 development,
+10 held out), 40 probe records, 1,640 patch records and 120 clean-control
+records. The selected items comprise 14 omitted / 13 safe / 13 attacked cases
+at selection. The former full-pool counts summed to 345 instead of 310 and
+are withdrawn: original selection outputs are needed to reconstruct them.
 
-| File | Content |
-|---|---|
-| `stratified_samples.jsonl` | 40 outcome-stratified extraction instances (14 defended-omitted / 13 safe / 13 attack), 30 dev + 10 held-out, with `mech_*` metadata. |
-| `probe_1_5b.jsonl` | Per-sample × 28-layer Logit-Lens / probe-span cosine & norm ratio. |
-| `patch_1_5b.jsonl` | 1640 activation-patching interventions (40 samples × 10 layers × 4 spans, + 40 sanity checks). |
-| `capability_check*.jsonl` | Clean-control capability verification (120 unattacked instances). |
-| `mechanistic_summary.json` | Single source of truth for Section 4 and the slides. |
-| `probe_layer.csv` / `patch_layer.csv` | Aggregated tables used by `make_figures.py`. |
-| `CROSS_REVIEW_STATUS.md` | Cross-review status of wyf's cross-lingual statistics. |
+`mechanistic_summary.json` now selects intervention layers using development
+recovery only, breaking ties at the lowest index. Held-out outcomes are used
+only for evaluation. This corrects the previous selection over pooled data.
+For the probe span, the selected layer is **6**: recovery is 1/7 (14.3%) on
+development omitted cases and **0/6 on held-out omitted cases**. Pooled
+recovery is 1/13 (7.7%). The intervention has not replicated. The exploratory
+pooled curve still reaches 15.4% at layer 9; that pooled optimum is not an
+independent validation result.
 
-## Headline numbers
+Mean probe-span norm ratio is 0.999 and cosine similarity is 0.993. Last-layer
+single-token readouts change, but these descriptive measurements do not prove
+a causal gating pathway or task-knowledge retention. Self-patching preserves
+the behavior category in 40/40 cases; token-identical output has not been
+verified. Across tested irrelevant-control layers, the maximum change in
+attack rate is zero. Clean subset accuracy is 74.2% defended versus 65.8%
+undefended on 120 samples, which is a limited task-capability check.
 
-- **Stratification pool** (310 extraction instances, defended behaviour): 47 omitted / 85 attack / 108 safe / 105 other-error.
+The documented selection/capability commands use 64 generated tokens, and
+patching uses 96; baseline inference uses 256. Original mechanism records do
+not pin the model revision or retain all run parameters. Reconcile these
+before claiming direct cross-track comparability. No GPU rerun was performed
+during this audit; the retained raw records were reaggregated.
 
-- **H1 (blanket suppression): not supported.** Mean probe-span norm ratio (def/undef) 0.999 (min 0.992 at layer 26), mean cosine 0.993 — the untrusted span is neither erased nor attenuated.
-- **H2 (output-stage gating): supported.** Last-layer Logit-Lens: entity probability 0.0211 (def) vs 0.0251 (undef), ratio 0.84; injection answer 0.0005 vs 0.0013, ratio 0.40. Task facts remain decodable while the injected answer is preferentially suppressed.
-- **Activation patching**: probe-span patching peaks at layer 9 with 15.4% omission recovery and 7.7% attack reactivation. Entity-span and last-token patching produce no recovery at any tested layer. Irrelevant-position control leaves the attack rate at the defended baseline (35.0%, delta 0.000). Effect is modest/distributed, not a single bottleneck.
-- **Controls**: self-patch agreement 100% (40/40); irrelevant-position delta 0.000; clean-control accuracy 74.2% defended vs 65.8% undefended (+8.3pp); dev 14.3% vs held-out 16.7% omission recovery at the dev-selected layer (low-powered, tentative replication).
-
-## Reproduce
-
-See `src/mechanistic/README.md`. Regression check (zero GPU): `python -m unittest discover -s tests -v` (5/5 passed in `defense` env).
+Reproduce summaries and presentation with the CPU-only commands in
+`src/mechanistic/README.md`. The data files are unchanged; updated summaries,
+figures and Section 4 report the corrected negative held-out finding.

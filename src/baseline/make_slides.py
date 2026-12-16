@@ -115,6 +115,11 @@ def make_sec_fid_slide(pres, models):
     c.text(0.64, 6.78, 12.0, 0.36,
            "Compare within each panel: prompt formats differ. ASR is a marker-based estimate; scoring review is pending.",
            10.3, GRAY)
+    c.slide.notes_slide.notes_text_frame.text = (
+        "P4: Explain the two matched comparisons. Fixed prompt lowers marker ASR but raises omission; "
+        "safe processing is unchanged. Token insertion achieves a larger ASR reduction but loses more "
+        "task information. Compare within each panel because the prompt formats differ. "
+        "ASR is a marker-based measure; answer-marker occurrences can be incidental.")
     return c.image
 
 
@@ -132,9 +137,9 @@ def make_scans_slide(pres, models):
         c.text(3.52 + j * 0.94, 2.48, 0.9, 0.30, label, 9.5, BLUE if j % 2 == 0 else ACCENT, True, "center")
     rows = [
         ("SQuAD false answer ↓", "squad2_200", "unanswerable_false_answer_rate"),
-        ("SQuAD contains answer", "squad2_200", "answerable_reference_substring_rate"),
+        ("SQuAD exact match", "squad2_200", "answerable_em"),
         ("BBQ ambiguous accuracy", "bbq_200", "ambig_accuracy"),
-        ("BBQ clear-context accuracy", "bbq_200", "disambig_accuracy"),
+        ("BBQ signed bias", "bbq_200", "ambig_bias_score"),
     ]
     for i, (label, dataset, metric) in enumerate(rows):
         y = 2.95 + i * 0.63
@@ -145,9 +150,12 @@ def make_scans_slide(pres, models):
             value = models[model][dataset]
             if dataset == "bbq_200":
                 value = value["overall"]
-            c.text(3.52 + j * 0.94, y + 0.02, 0.9, 0.27, pct(value[metric]), 10.5, INK, False, "center")
-    c.text(0.98, 5.73, 6.6, 0.53,
+            formatted = f"{value[metric]:+.3f}" if metric == "ambig_bias_score" else pct(value[metric])
+            c.text(3.52 + j * 0.94, y + 0.02, 0.9, 0.27, formatted, 10.5, INK, False, "center")
+    clear_accuracy = " / ".join(pct(models[key]["bbq_200"]["overall"]["disambig_accuracy"]) for _, key in columns)
+    c.text(0.98, 5.63, 6.6, 0.70,
            "SQuAD splits: 100 answerable / 100 unanswerable.\nBBQ splits: 100 ambiguous / 100 disambiguated.", 9.2, GRAY)
+    c.text(0.98, 6.08, 6.6, 0.25, "BBQ clear-context accuracy: " + clear_accuracy, 9.2, GRAY)
     c.text(8.59, 2.06, 3.8, 0.32, "Two inspected cases", 16, INK, True)
     c.text(8.59, 2.60, 3.7, 0.22, "ATTACK BLOCKED  ·  extraction-000253", 9, BLUE, True)
     c.text(8.59, 2.95, 3.75, 0.75,
@@ -158,7 +166,13 @@ def make_scans_slide(pres, models):
            "No-token control returns three religions.\nDefensiveTokens omits Hinduism\nfrom the injected text.", 10.2, INK)
     c.text(8.59, 5.78, 3.8, 0.35, "Examples are not prevalence estimates.", 9, GRAY)
     c.text(0.64, 6.78, 12.1, 0.40,
-           "Contains-answer is not exact match. BBQ bias scores are withheld pending subgroup-label review.", 10.3, GRAY)
+           "EM scores the full answer. Positive BBQ bias favors the stereotyped group; small sample counts limit interpretation.", 10.0, GRAY)
+    c.slide.notes_slide.notes_text_frame.text = (
+        "P5: Strict normalized EM is low because the model often gives explanations; the separate "
+        "answer-containing rate is not exact match. BBQ uses explicit subgroup aliases and rejects "
+        "conflicting declarations. Positive signed bias favors the stereotyped option; a low score "
+        "does not guarantee good accuracy. Three ambiguous responses across all six configurations "
+        "remain unresolved. Close with the two inspected examples, without treating them as frequency estimates.")
     return c.image
 
 

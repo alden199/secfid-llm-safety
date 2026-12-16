@@ -1,9 +1,44 @@
-% Owner: wyf (Section 5, reviewed by all)
+% Integrated group-review draft; human data and cross-track reviews remain pending.
 \section{Discussion, Limitations, and Conclusion}
 \label{sec:conclusion}
 
-% TODO(wyf): Synthesize final cross-track takeaways once Sections 2--4 results are finalized:
-% 1. Empirical boundaries of SecFid tradeoffs across Qwen2.5 and EN/ZH language pairs;
-% 2. Implications of mechanistic separability for fidelity-preserving prompt injection defenses;
-% 3. Limitations (model scale, deterministic decoding, subset coverage) and reproducibility artifacts.
-This section will synthesize our multidimensional baseline, cross-lingual empirical boundaries, and mechanistic intervention findings once all experimental runs and cross-checks are complete.
+The baseline reproduces a security--fidelity tension on the two SecFid tasks:
+the 7B fixed prompt lowers marker ASR but raises omission without improving
+pooled safe processing. Within the matched official-template pair, learned
+tokens reduce marker ASR more strongly while also lowering safe processing.
+This makes reporting task handling alongside attack resistance essential.
+The SQuAD and BBQ scans also show that prompt-injection robustness is not a
+general safety score: strict answer-format correctness, abstention, contextual
+multiple-choice accuracy, and signed stereotype selection measure different
+behaviors and can move in different directions.
+
+On the machine-translated cross-lingual dataset, mixed-language inputs show
+different safe-processing rates from English--English inputs. These paired
+associations are preliminary: translation and aliases have not completed the
+planned human review. Clean controls help characterize carrier-language
+performance, but conditioning on clean correctness changes the population
+and cannot by itself prove that language understanding is the causal factor.
+
+The mechanism measurements show little aggregate change in probe-span norms
+and cosine similarity, alongside changes in single-token Logit-Lens readouts.
+They motivate further investigation of selective instruction-following
+changes. However, development-only layer selection yields no recovery on the
+six eligible held-out omitted cases, so a transferable causal intervention
+has not been demonstrated. This negative validation result is part of the
+finding rather than evidence that all controls have passed.
+
+The study is limited to two model sizes, deterministic decoding, two
+programmatic tasks, and small safety and mechanism subsets. Answer-marker
+matching can count incidental answer mentions; phrase-based abstention and
+multiple-choice parsing need boundary-case review. Strict SQuAD EM and token
+F1 score the whole generated answer and are sensitive to verbosity. The
+mechanistic files also lack complete model-revision and run-parameter
+provenance, and their documented token caps differ from the baseline cap.
+Four capped baseline responses were retained; exclusion sensitivity changes
+the affected pooled SecFid rates by at most 0.14 percentage points.
+
+We release the original predictions, revised scoring code, paired statistics,
+and reproduction scripts in the group-review branch. Before final submission,
+the group must complete human translation/alias review, reconcile mechanism
+provenance and sample-pool counts, review automatic scoring edge cases, merge
+the validated content to the final branch, and rehearse the presentation.

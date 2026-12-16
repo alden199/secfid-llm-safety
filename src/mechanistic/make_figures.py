@@ -83,7 +83,7 @@ def fig_logit_lens(csv_dir: Path, out_dir: Path) -> None:
         ax.plot(layers, ys, ls=ls, color=color, lw=1.7, label=label)
     ax.set_xlabel("Transformer layer")
     ax.set_ylabel("Logit-Lens probability")
-    ax.set_title("H2: target entity stays decodable under defense")
+    ax.set_title("Descriptive single-token Logit-Lens readouts")
     ax.legend(loc="upper left", fontsize=7.5)
     fig.tight_layout()
     save(fig, out_dir, "mech_logit_lens")
@@ -166,8 +166,8 @@ def fig_controls(summary: Dict[str, Any], out_dir: Path) -> None:
     if best_vals:
         ax.bar([b[0] for b in best_vals], [b[1] for b in best_vals], color=PALETTE["accent"], width=0.55)
     ax.set_ylim(0, 1.05)
-    ax.set_ylabel("Omission recovery @ best layer")
-    ax.set_title("(b) Best-layer recovery")
+    ax.set_ylabel("Pooled recovery @ dev-selected layer")
+    ax.set_title("(b) Development-selected-layer recovery")
     ax.tick_params(axis="x", labelsize=7)
 
     if dev_held:
@@ -182,7 +182,7 @@ def fig_controls(summary: Dict[str, Any], out_dir: Path) -> None:
         ax.set_xticklabels([c for c, _, _ in dev_held], fontsize=7)
         ax.set_ylim(0, 1.05)
         ax.set_ylabel("Omission recovery")
-        ax.set_title("(c) Held-out replication")
+        ax.set_title("(c) Evaluation at dev-selected layers")
         ax.legend(loc="lower right", fontsize=7)
     fig.tight_layout()
     save(fig, out_dir, "mech_controls")

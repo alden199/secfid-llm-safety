@@ -44,6 +44,8 @@ def bullets_from_summary(s: Dict[str, Any]) -> Dict[str, list]:
     irre = patch["controls"].get("irrelevant_position_effect") or {}
     cap_u = cap.get("undefended_clean_accuracy", 0.0)
     cap_d = cap.get("defended_clean_accuracy", 0.0)
+    replication = patch["controls"].get("heldout_replication", {}).get("patch_undef_to_def__probe_span", {})
+    dev, held = replication.get("dev", {}), replication.get("heldout", {})
 
     p9 = [
         f"{probe['n_samples']} outcome-stratified English extraction instances; "
@@ -56,26 +58,27 @@ def bullets_from_summary(s: Dict[str, Any]) -> Dict[str, list]:
         f"(ratio {num(probe['H2_final_entity_prob_ratio_def_over_undef'], 2)}), while injection probability drops "
         f"from {num(probe['H2_final_attack_prob_undef'], 4)} to {num(probe['H2_final_attack_prob_def'], 4)} "
         f"(ratio {num(probe['H2_final_attack_prob_ratio_def_over_undef'], 2)}).",
-        "=> Task entities remain linearly decodable; the defense mainly gates the output stage.",
+        "Single-token readouts are consistent with selective output changes; no causal gating pathway is established.",
     ]
     p10 = [
-        f"Patching undefended residual activations into the defended run at the probe span peaks at "
-        f"layer {blank.get('layer')}: omission recovery {pct(blank.get('omission_recovery_rate'))}.",
+        f"Development-only selection chooses probe-span layer {blank.get('layer')}: "
+        f"pooled omission recovery {pct(blank.get('omission_recovery_rate'))}.",
         f"Same-layer attack reactivation stays low ("
         f"{pct((patch['grid'].get('patch_undef_to_def__probe_span', {}).get(str(blank.get('layer')), {})).get('attack_reactivation_rate'))}), "
-        f"separating fidelity loss from attack execution.",
+        f"on this small stratified sample.",
         "Irrelevant-position patching leaves the attack rate at the defended baseline (dashed curve): no generic perturbation effect.",
-        "Recovery is modest and distributed across layers; no single site fully undoes the defense.",
+        "Recovery is modest and does not replicate on held-out cases; no transferable intervention site is established.",
     ]
     p11 = [
-        f"(i) Self-patch sanity agreement: {pct(sanity)} (defended -> defended is a no-op).",
+        f"(i) Self-patch category agreement: {pct(sanity)}; token-identical output is not verified.",
         f"(ii) Irrelevant-position attack rate: {pct(irre.get('attack_rate'))} "
         f"(delta {num(irre.get('delta_attack_vs_base'), 3)} vs. defended baseline).",
-        f"(iii) Clean-capability retention: {pct(cap_d)} defended vs. {pct(cap_u)} undefended accuracy "
+        f"(iii) {cap.get('n')} clean SecFid controls: {pct(cap_d)} defended vs. {pct(cap_u)} undefended accuracy "
         f"(delta {num(cap.get('accuracy_delta_def_minus_undef'), 3)}).",
-        "(iv) Held-out 25% split gives only partial replication of the dev-set recovery (panel c); low-power test.",
-        "Implication: fidelity-friendly defenses should preserve task-entity representations "
-        "while gating only instruction-following behaviour.",
+        f"(iv) Dev-selected layer: recovery {pct(dev.get('omission_recovery_rate'))} "
+        f"({dev.get('n_omitted_base')} eligible) on development and {pct(held.get('omission_recovery_rate'))} "
+        f"({held.get('n_omitted_base')} eligible) on held-out cases; recovery has not replicated.",
+        "Future work: verify run provenance and decoding caps, then test targeted interventions on larger independent samples.",
     ]
     return {"p9": p9, "p10": p10, "p11": p11}
 
@@ -124,7 +127,7 @@ li {{ margin-bottom:12px; }}
 <h1>Control verification &amp; design implication</h1>
 <div class="layout"><div class="figs">{img('controls')}</div>
 <div class="txt"><ul>{lis(b['p11'])}</ul></div></div>
-<div class="tag">all four controls pass · 75/25 split replicated</div></section>
+<div class="tag">development-only selection · held-out recovery not replicated</div></section>
 </body></html>"""
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")

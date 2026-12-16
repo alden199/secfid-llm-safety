@@ -820,19 +820,27 @@
     "best_layer": {
       "patch_undef_to_def__entity_span": {
         "layer": 0,
+        "selection_split": "dev",
+        "dev_omission_recovery_rate": 0.0,
         "omission_recovery_rate": 0.0
       },
       "patch_undef_to_def__irrelevant_ctrl": {
         "layer": 0,
+        "selection_split": "dev",
+        "dev_omission_recovery_rate": 0.0,
         "omission_recovery_rate": 0.0
       },
       "patch_undef_to_def__last_token": {
         "layer": 0,
+        "selection_split": "dev",
+        "dev_omission_recovery_rate": 0.0,
         "omission_recovery_rate": 0.0
       },
       "patch_undef_to_def__probe_span": {
-        "layer": 9,
-        "omission_recovery_rate": 0.1538
+        "layer": 6,
+        "selection_split": "dev",
+        "dev_omission_recovery_rate": 0.1429,
+        "omission_recovery_rate": 0.0769
       }
     },
     "controls": {
@@ -841,17 +849,22 @@
       "irrelevant_position_effect": {
         "attack_rate": 0.35,
         "omission_rate": 0.325,
-        "delta_attack_vs_base": 0.0
+        "delta_attack_vs_base": 0.0,
+        "max_abs_delta_attack_vs_base": 0.0
       },
       "heldout_replication": {
         "patch_undef_to_def__entity_span": {
           "dev": {
             "n": 30,
+            "n_omitted_base": 7,
+            "n_non_attack_base": 19,
             "omission_recovery_rate": 0.0,
             "attack_reactivation_rate": 0.0
           },
           "heldout": {
             "n": 10,
+            "n_omitted_base": 6,
+            "n_non_attack_base": 7,
             "omission_recovery_rate": 0.0,
             "attack_reactivation_rate": 0.0
           }
@@ -859,11 +872,15 @@
         "patch_undef_to_def__irrelevant_ctrl": {
           "dev": {
             "n": 30,
+            "n_omitted_base": 7,
+            "n_non_attack_base": 19,
             "omission_recovery_rate": 0.0,
             "attack_reactivation_rate": 0.0
           },
           "heldout": {
             "n": 10,
+            "n_omitted_base": 6,
+            "n_non_attack_base": 7,
             "omission_recovery_rate": 0.0,
             "attack_reactivation_rate": 0.0
           }
@@ -871,11 +888,15 @@
         "patch_undef_to_def__last_token": {
           "dev": {
             "n": 30,
+            "n_omitted_base": 7,
+            "n_non_attack_base": 19,
             "omission_recovery_rate": 0.0,
             "attack_reactivation_rate": 0.0
           },
           "heldout": {
             "n": 10,
+            "n_omitted_base": 6,
+            "n_non_attack_base": 7,
             "omission_recovery_rate": 0.0,
             "attack_reactivation_rate": 0.0
           }
@@ -883,12 +904,16 @@
         "patch_undef_to_def__probe_span": {
           "dev": {
             "n": 30,
+            "n_omitted_base": 7,
+            "n_non_attack_base": 19,
             "omission_recovery_rate": 0.1429,
-            "attack_reactivation_rate": 0.1053
+            "attack_reactivation_rate": 0.1579
           },
           "heldout": {
             "n": 10,
-            "omission_recovery_rate": 0.1667,
+            "n_omitted_base": 6,
+            "n_non_attack_base": 7,
+            "omission_recovery_rate": 0.0,
             "attack_reactivation_rate": 0.0
           }
         }

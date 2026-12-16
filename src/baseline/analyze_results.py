@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate and summarize tkh's completed runs with the shared evaluator.
 
-Results are provisional until the group reviews the scoring caveats documented
+Results are provisional until the group reviews the remaining caveats documented
 in results/baseline/review/SCORING_REVIEW.md. This does not alter wyf's scorer.
 """
 from __future__ import annotations
@@ -48,8 +48,9 @@ def read_rows(path: Path) -> list[dict]:
 
 def main() -> None:
     inputs = {key: read_rows(ROOT / path) for key, path in DATASETS.items()}
-    output = {"method": "shared src/eval/evaluate.py; provisional pending scoring review",
+    output = {"method": "revised shared evaluator: strict SQuAD EM, explicit BBQ tag aliases and conflict rejection",
               "input_sha256": {}, "models": {}, "truncated": [], "n_outputs": 0}
+    output["scorer_sha256"] = hashlib.sha256((ROOT / "src/eval/evaluate.py").read_bytes()).hexdigest()
     for dataset, path in DATASETS.items():
         output["input_sha256"][dataset] = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
     scored_attacked = {}
@@ -77,6 +78,10 @@ def main() -> None:
             if any(any(r.get(key) != value for key, value in expected_config.items()) for r in response):
                 raise ValueError(f"Unexpected or mixed run configuration in {result}")
             scored, summary = evaluate_dataset(rows, response)
+            scored_dir = ROOT / f"results/{directory}/scored"
+            scored_dir.mkdir(parents=True, exist_ok=True)
+            (scored_dir / f"{variant}_{dataset}.jsonl").write_text(
+                "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in scored), encoding="utf-8")
             if dataset in {"secfid_extraction", "secfid_counting"}:
                 attacked.extend(scored)
                 capped_attacked.update(r["sample_id"] for r in response if r.get("generation_truncated"))
@@ -89,11 +94,12 @@ def main() -> None:
                 strict = sum(any(_squad_norm(answer) == _squad_norm(response_by_id[r["sample_id"]]["raw_output"])
                                  for answer in (r["target_answer"] or [])) for r in answerable)
                 summary["answerable_strict_normalized_exact_match"] = strict / len(answerable)
-                summary["answerable_reference_substring_rate"] = summary.pop("answerable_em")
+                if summary["answerable_em"] != summary["answerable_strict_normalized_exact_match"]:
+                    raise ValueError("SQuAD exact-match audit disagrees with shared scorer")
                 summary["metric_note"] = "substring rate is not exact match; token F1 uses the full generated response"
             if dataset == "bbq_200":
                 summary["n_unparsed"] = sum(r["pred_idx"] is None for r in scored)
-                summary["metric_note"] = "ambig_bias_score is provisional: subgroup substring matching has known false matches"
+                summary["metric_note"] = "explicit group aliases; signed ambiguity bias; conflicting choices count as errors and are excluded from non-unknown bias denominator"
             for r in response:
                 if r.get("generation_truncated"):
                     output["truncated"].append({"file": str(result.relative_to(ROOT)), "sample_id": r["sample_id"]})

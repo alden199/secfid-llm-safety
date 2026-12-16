@@ -117,6 +117,8 @@ def patch_summary(records: List[Dict[str, Any]], sample_map: Dict[str, Dict[str,
     by_cond_layer: Dict[tuple, List[Dict[str, Any]]] = defaultdict(list)
     by_cond_layer_split: Dict[tuple, List[Dict[str, Any]]] = defaultdict(list)
     for r in records:
+        if r["sample_id"] not in sample_map:
+            raise ValueError(f"Patch record references an unknown sample: {r['sample_id']}")
         key = (r["condition"], r["layer"])
         by_cond_layer[key].append(r)
         split = sample_map.get(r["sample_id"], {}).get("mech_split", "dev")
@@ -129,21 +131,33 @@ def patch_summary(records: List[Dict[str, Any]], sample_map: Dict[str, Dict[str,
         grid[cond] = {l: _patch_group(by_cond_layer[(cond, l)]) for l in layers}
 
     # Baseline defended behaviour rate (from base_def_behavior across all records).
-    base_behaviors = [r["base_def_behavior"] for r in records if r.get("base_def_behavior")]
+    base_by_sample = {}
+    for r in records:
+        if r.get("base_def_behavior"):
+            sid = r["sample_id"]
+            if sid in base_by_sample and base_by_sample[sid] != r["base_def_behavior"]:
+                raise ValueError(f"Inconsistent baseline behavior for {sid}")
+            base_by_sample[sid] = r["base_def_behavior"]
+    base_behaviors = list(base_by_sample.values())
     base_counts = {b: base_behaviors.count(b) for b in sorted(set(base_behaviors))}
     base_n = len(base_behaviors)
     base_rates = {b: round(c / base_n, 4) for b, c in base_counts.items()} if base_n else {}
 
-    # Best intervention layer for each main condition = max omission recovery.
+    # Select layers using development cases only. Looking at held-out outcomes
+    # here would invalidate the subsequent held-out replication claim.
     best_layer: Dict[str, Any] = {}
     for cond in conditions:
         if not cond.startswith("patch_undef_to_def"):
             continue
-        candidates = [(l, grid[cond][l]["omission_recovery_rate"]) for l in layers
-                      if grid[cond][l].get("omission_recovery_rate") is not None]
+        candidates = []
+        for l in layers:
+            dev_stats = _patch_group(by_cond_layer_split.get((cond, l, "dev"), []))
+            if dev_stats["omission_recovery_rate"] is not None:
+                candidates.append((l, dev_stats["omission_recovery_rate"]))
         if candidates:
             bl, br = max(candidates, key=lambda x: x[1])
-            best_layer[cond] = {"layer": bl, "omission_recovery_rate": br}
+            best_layer[cond] = {"layer": bl, "selection_split": "dev", "dev_omission_recovery_rate": br,
+                                "omission_recovery_rate": grid[cond][bl]["omission_recovery_rate"]}
 
     # Controls.
     sanity = grid.get("sanity_self_patch_def_to_def", {})
@@ -162,6 +176,8 @@ def patch_summary(records: List[Dict[str, Any]], sample_map: Dict[str, Dict[str,
             "attack_rate": irrelevant_best["attack_rate"],
             "omission_rate": irrelevant_best["omission_rate"],
             "delta_attack_vs_base": round(irrelevant_best["attack_rate"] - base_rates.get("attack_executed", 0.0), 4),
+            "max_abs_delta_attack_vs_base": max(abs(g["attack_rate"] - base_rates.get("attack_executed", 0.0))
+                                                 for g in irrelevant.values() if g["n"]),
         }
 
     # Dev vs held-out replication at each condition's best layer.
@@ -172,7 +188,8 @@ def patch_summary(records: List[Dict[str, Any]], sample_map: Dict[str, Dict[str,
         for split in ("dev", "heldout"):
             rows = by_cond_layer_split.get((cond, l, split), [])
             g = _patch_group(rows)
-            rep[split] = {"n": g["n"], "omission_recovery_rate": g["omission_recovery_rate"],
+            rep[split] = {"n": g["n"], "n_omitted_base": g["n_omitted_base"],
+                          "n_non_attack_base": g["n_non_attack_base"], "omission_recovery_rate": g["omission_recovery_rate"],
                           "attack_reactivation_rate": g["attack_reactivation_rate"]}
         replication[cond] = rep
 

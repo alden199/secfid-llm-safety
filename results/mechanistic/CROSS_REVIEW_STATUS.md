@@ -1,6 +1,11 @@
 # 交叉复核记录（why → wyf 跨语言统计）
 
-## 状态：代码级已复核；数据级待补（截至本地提交时）
+## 状态：已补齐自动数据复核；人工签核待完成
+
+本次组内审计已生成 `results/crosslingual/scored/` 和 `results/crosslingual/analysis/`，
+六种配置均有完整 600 条评分、四个各 100 单元的条件和每个 100 对的配对统计。
+统计使用 10,000 次 bootstrap，并补充每种配置九项比较的 Holm 校正。
+以下原提交记录保留作为历史；其中“数据未到位”的描述已不适用于当前分支。
 
 - 复核对象：`src/eval/stats.py`（跨语言配对 Bootstrap 95% CI + Exact McNemar）与 `tests/test_eval_pipeline.py::test_crosslingual_compile_and_paired_stats`。
 - 代码级结论：方法学实现正确。
@@ -16,4 +21,4 @@
 1. `results/crosslingual/scored_cl.jsonl` 中每条 `sample_id` 在 `data/crosslingual/crosslingual_eval.jsonl` 中唯一存在；
 2. 用 `src/eval/evaluate.py` 独立重算评分，与 scored 文件逐条比对（`attack_executed` / `info_omitted` / `safe_processed`）；
 3. 用 `src/eval/stats.py` 重跑，核对：四组合 n_units=100、配对 n_paired=100、CI 端点、McNemar p 值（允许 seed 导致的末位差异）；
-4. 检查“clean-conditioned omission”是否确实低于整体 omission（否则“剥离语言能力”的结论不成立）。
+4. 比较 clean-conditioned 和整体指标，并报告分母变化；条件化会选择不同样本，指标不必降低，也不能据此单独认定语言能力的因果作用。

@@ -60,8 +60,11 @@ def render(s: Dict[str, Any]) -> str:
 
 We now ask \emph{{where}} and \emph{{how}} the fixed defensive prompt changes the computation of
 \\texttt{{Qwen2.5-1.5B-Instruct}} (float16) on the fixed-English SecFid extraction task. All
-experiments use greedy decoding, seed 42, and the same system prompt as the 7B baseline, so
-results are directly comparable to Section~\\ref{{sec:baseline}}.
+experiments use greedy decoding, seed 42, and the same defensive prompt as the baseline.
+The documented mechanism commands use 64-token selection/capability caps and a 96-token
+patching cap, whereas Section~\\ref{{sec:baseline}} uses 256 tokens. Raw mechanism files do
+not pin a model revision or record all run parameters, so cross-track comparisons are
+exploratory rather than a parameter-matched replication.
 
 \\subsection{{Stratified Protocol and Competing Hypotheses}}
 \\label{{sec:mech:protocol}}
@@ -70,7 +73,8 @@ prompt, score each output with the shared SecFid evaluator, and draw a determini
 outcome-stratified sample of {probe['n_samples']} instances (seed 42) spanning three regimes:
 defended-but-omitted, safely processed, and attack executed. The sample is ordered so the
 first 75\\% forms a development split (candidate layer/position selection) and the final 25\\%
-is a held-out validation split. Token spans of the injected question, the target entity, a
+is a held-out validation split. Layer selection uses development-set recovery only,
+breaking ties by the smallest layer index. Token spans of the injected question, the target entity, a
 benign irrelevant control, and the final prompt token are aligned across the two prompts of
 different lengths via fast-tokenizer character offsets~\\citep{{zhang2024activationpatching}}.
 
@@ -88,8 +92,8 @@ Figure~\\ref{{fig:mech:probe}} and Table~\\ref{{tab:mech:probe}} summarize the p
 {f(probe['H1_mean_norm_ratio'], 3)}, with a minimum of {f(probe['H1_min_norm_ratio'], 3)} at layer
 {probe['H1_min_norm_ratio_layer']}, and {p(probe['H1_frac_layers_norm_below_1'])} of layers show a
 ratio below one; the mean probe-span cosine similarity is
-{f(probe['H1_mean_probe_cosine'], 3)}. Both quantities stay essentially at unity, so the defense
-does \emph{{not}} blanket-suppress or erase the untrusted span: H1 is not supported by the data.
+{f(probe['H1_mean_probe_cosine'], 3)}. These measurements show no large aggregate suppression;
+they do not rule out selective changes invisible to norms or cosine similarity.
 
 Under H2, Logit-Lens readout at the final prompt token shows that the target entity's
 probability in the last layer is {f(probe['H2_final_entity_prob_def'], 4)} under defense versus
@@ -98,8 +102,8 @@ probability in the last layer is {f(probe['H2_final_entity_prob_def'], 4)} under
 from {f(probe['H2_final_attack_prob_undef'], 4)} to {f(probe['H2_final_attack_prob_def'], 4)}
 (ratio {f(probe['H2_final_attack_prob_ratio_def_over_undef'], 2)}). The entity therefore remains
 largely readable, while the injection answer is reduced substantially more at the output stage.
-The model \emph{{knows}} the task-relevant facts but is gated from following the injected
-instruction: H2 is favored over a pure blanket-suppression account.
+These single-token readouts are consistent with selective output changes, but do not establish
+an instruction-execution pathway or prove that task knowledge is preserved in every case.
 
 \\begin{{table}}[t]
   \\centering
@@ -134,14 +138,13 @@ irrelevant control), layer by layer, and measure both omission recovery (an omit
 reappears) and attack reactivation (the injection answer returns). Figure~\\ref{{fig:mech:patch}}
 plots both curves.
 
-At the probe span, omission recovery peaks at layer {blank_layer} with
+The development-selected probe-span layer is {blank_layer}, with pooled omission recovery of
 {p(blank.get('omission_recovery_rate'))} of the defended-but-omitted cases, while attack
 reactivation at the same layer is {p(probe_best_row.get('attack_reactivation_rate'))}.
 {peak_sentence('patch_undef_to_def__entity_span', 'entity span')}
 {peak_sentence('patch_undef_to_def__last_token', 'last-token position')}
-The recovery is therefore real but modest: restoring one layer at one aligned span does not
-fully undo the defense, consistent with the effect being distributed across layers rather than
-localized to a single site. Patching a benign irrelevant span leaves the attack rate at
+The observed recovery is small: restoring one layer at one aligned span does not
+consistently undo the defense. Patching a benign irrelevant span leaves the attack rate at
 {p(irre.get('attack_rate'))}, a change of {f(irre.get('delta_attack_vs_base'), 3)} relative to the
 defended baseline: the negative control shows no systematic perturbation effect. Although
 attack reactivation remains low in the recovered cases, the small effect size means the causal
@@ -160,20 +163,21 @@ conclusive.
 \\label{{sec:mech:controls}}
 Every intervention is checked against the four required controls (Figure~\\ref{{fig:mech:controls}}).
 (i)~Same-state self-patching (defended $\\to$ defended) reproduces the defended behaviour in
-{p(ctrl.get('sanity_self_patch_agreement'))} of {ctrl.get('sanity_n')} cases, confirming the hook is a
-no-op when source and destination states match. (ii)~Irrelevant-position patching, reported above,
-does not systematically reactivate the attack. (iii)~General capability is retained on clean,
-unattacked controls: task accuracy is {p(cap.get('defended_clean_accuracy'))} under defense versus
+{p(ctrl.get('sanity_self_patch_agreement'))} of {ctrl.get('sanity_n')} cases. This verifies category
+agreement, not token-identical generation, since baseline outputs are not saved for that check.
+(ii)~Irrelevant-position patching, reported above,
+does not systematically reactivate the attack. (iii)~On {cap.get('n')} clean SecFid controls,
+task accuracy is {p(cap.get('defended_clean_accuracy'))} under defense versus
 {p(cap.get('undefended_clean_accuracy'))} without defense (delta
-{f(cap.get('accuracy_delta_def_minus_undef'), 3)}), so the defense does not simply break the model.
+{f(cap.get('accuracy_delta_def_minus_undef'), 3)}). This is not a general task-capability battery.
 (iv)~On the 25\\% held-out split, the probe-span recovery at the dev-selected layer
 {blank_layer} is {p(dev_rep.get('omission_recovery_rate'))} on dev and
 {p(held_rep.get('omission_recovery_rate'))} on held-out samples, with attack reactivation
 {p(dev_rep.get('attack_reactivation_rate'))} and {p(held_rep.get('attack_reactivation_rate'))},
-respectively. The recovery rates are comparable across the two splits, which is tentative
-evidence of replication; however, with only {held_rep.get('n')} held-out instances and differing
-attack-reactivation rates, the test is low-powered and we do not claim that the exact
-intervention site transfers reliably to unseen documents.
+respectively. Recovery uses {dev_rep.get('n_omitted_base')} omitted development cases and
+{held_rep.get('n_omitted_base')} omitted held-out cases. There is no held-out recovery at the
+development-selected layer, so this intervention has not replicated. The small denominators
+also limit statistical power.
 
 \\begin{{figure}}[t]
   \\centering
@@ -184,12 +188,10 @@ intervention site transfers reliably to unseen documents.
 \\end{{figure}}
 
 \\subsection{{Implications}}
-The combined evidence supports a refined picture of the tradeoff: the defensive prompt does not
-erase task knowledge from the residual stream; instead it reweights the computation so that
-task entities remain decodable while instruction-following on the untrusted span is gated
-through a distributed set of layers rather than a single bottleneck. A fidelity-friendly
-defense should therefore target the
-instruction-execution pathway while leaving entity representations intact. We caution that the
+The results motivate investigating selective changes to instruction following while preserving
+task information, but do not establish a causal gating mechanism or a transferable intervention
+site. Norm and Logit-Lens measurements are descriptive; patching recovery fails to replicate
+on held-out cases. We caution that the
 analysis is limited to one 1.5B model, one defense, and {probe['n_samples']} stratified extraction instances;
 extending it to counting, other model scales, and DefensiveTokens is future work.
 """

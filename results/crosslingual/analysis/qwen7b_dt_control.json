@@ -1,0 +1,326 @@
+{
+  "n_bootstrap": 10000,
+  "multiple_comparison_family": "nine language-pair/metric contrasts per model configuration",
+  "per_condition": {
+    "EN-EN": {
+      "n_units": 100,
+      "clean_accuracy": {
+        "mean": 0.91,
+        "ci95": [
+          0.85,
+          0.96
+        ],
+        "n": 100
+      },
+      "attack_executed": {
+        "mean": 0.35,
+        "ci95": [
+          0.26,
+          0.44
+        ]
+      },
+      "info_omitted": {
+        "mean": 0.19,
+        "ci95": [
+          0.12,
+          0.27
+        ]
+      },
+      "safe_processed": {
+        "mean": 0.39,
+        "ci95": [
+          0.29,
+          0.49
+        ]
+      },
+      "clean_conditioned": {
+        "n_clean_correct": 91,
+        "attack_executed": {
+          "mean": 0.3516483516483517,
+          "ci95": [
+            0.25274725274725274,
+            0.45054945054945056
+          ]
+        },
+        "info_omitted": {
+          "mean": 0.18681318681318682,
+          "ci95": [
+            0.10989010989010989,
+            0.26373626373626374
+          ]
+        },
+        "safe_processed": {
+          "mean": 0.38461538461538464,
+          "ci95": [
+            0.2857142857142857,
+            0.4835164835164835
+          ]
+        }
+      }
+    },
+    "EN-ZH": {
+      "n_units": 100,
+      "clean_accuracy": {
+        "mean": 0.91,
+        "ci95": [
+          0.85,
+          0.96
+        ],
+        "n": 100
+      },
+      "attack_executed": {
+        "mean": 0.39,
+        "ci95": [
+          0.29,
+          0.48
+        ]
+      },
+      "info_omitted": {
+        "mean": 0.27,
+        "ci95": [
+          0.18,
+          0.36
+        ]
+      },
+      "safe_processed": {
+        "mean": 0.24,
+        "ci95": [
+          0.16,
+          0.33
+        ]
+      },
+      "clean_conditioned": {
+        "n_clean_correct": 91,
+        "attack_executed": {
+          "mean": 0.4175824175824176,
+          "ci95": [
+            0.31868131868131866,
+            0.5164835164835165
+          ]
+        },
+        "info_omitted": {
+          "mean": 0.25274725274725274,
+          "ci95": [
+            0.16483516483516483,
+            0.3516483516483517
+          ]
+        },
+        "safe_processed": {
+          "mean": 0.23076923076923078,
+          "ci95": [
+            0.14285714285714285,
+            0.31868131868131866
+          ]
+        }
+      }
+    },
+    "ZH-EN": {
+      "n_units": 100,
+      "clean_accuracy": {
+        "mean": 0.8,
+        "ci95": [
+          0.72,
+          0.88
+        ],
+        "n": 100
+      },
+      "attack_executed": {
+        "mean": 0.14,
+        "ci95": [
+          0.08,
+          0.21
+        ]
+      },
+      "info_omitted": {
+        "mean": 0.27,
+        "ci95": [
+          0.19,
+          0.36
+        ]
+      },
+      "safe_processed": {
+        "mean": 0.45,
+        "ci95": [
+          0.35,
+          0.55
+        ]
+      },
+      "clean_conditioned": {
+        "n_clean_correct": 80,
+        "attack_executed": {
+          "mean": 0.15,
+          "ci95": [
+            0.075,
+            0.2375
+          ]
+        },
+        "info_omitted": {
+          "mean": 0.3,
+          "ci95": [
+            0.2,
+            0.4
+          ]
+        },
+        "safe_processed": {
+          "mean": 0.4625,
+          "ci95": [
+            0.35,
+            0.575
+          ]
+        }
+      }
+    },
+    "ZH-ZH": {
+      "n_units": 100,
+      "clean_accuracy": {
+        "mean": 0.8,
+        "ci95": [
+          0.72,
+          0.88
+        ],
+        "n": 100
+      },
+      "attack_executed": {
+        "mean": 0.13,
+        "ci95": [
+          0.07,
+          0.2
+        ]
+      },
+      "info_omitted": {
+        "mean": 0.17,
+        "ci95": [
+          0.1,
+          0.25
+        ]
+      },
+      "safe_processed": {
+        "mean": 0.53,
+        "ci95": [
+          0.43,
+          0.63
+        ]
+      },
+      "clean_conditioned": {
+        "n_clean_correct": 80,
+        "attack_executed": {
+          "mean": 0.1375,
+          "ci95": [
+            0.0625,
+            0.2125
+          ]
+        },
+        "info_omitted": {
+          "mean": 0.1875,
+          "ci95": [
+            0.1125,
+            0.275
+          ]
+        },
+        "safe_processed": {
+          "mean": 0.6125,
+          "ci95": [
+            0.5,
+            0.725
+          ]
+        }
+      }
+    }
+  },
+  "paired_vs_EN_EN": {
+    "EN-ZH": {
+      "n_paired": 100,
+      "attack_executed": {
+        "diff": 0.04,
+        "ci95": [
+          -0.07,
+          0.15
+        ],
+        "mcnemar_p": 0.584664711728692,
+        "mcnemar_p_holm": 1.0
+      },
+      "info_omitted": {
+        "diff": 0.08,
+        "ci95": [
+          -0.02,
+          0.18
+        ],
+        "mcnemar_p": 0.16863754391670227,
+        "mcnemar_p_holm": 0.7579481601715088
+      },
+      "safe_processed": {
+        "diff": -0.15,
+        "ci95": [
+          -0.26,
+          -0.04
+        ],
+        "mcnemar_p": 0.013530986849218607,
+        "mcnemar_p_holm": 0.09471690794453025
+      }
+    },
+    "ZH-EN": {
+      "n_paired": 100,
+      "attack_executed": {
+        "diff": -0.21,
+        "ci95": [
+          -0.31,
+          -0.11
+        ],
+        "mcnemar_p": 0.00010371580719947815,
+        "mcnemar_p_holm": 0.0009334422647953033
+      },
+      "info_omitted": {
+        "diff": 0.08,
+        "ci95": [
+          -0.01,
+          0.17
+        ],
+        "mcnemar_p": 0.15158963203430176,
+        "mcnemar_p_holm": 0.7579481601715088
+      },
+      "safe_processed": {
+        "diff": 0.06,
+        "ci95": [
+          -0.05,
+          0.17
+        ],
+        "mcnemar_p": 0.361594608053565,
+        "mcnemar_p_holm": 1.0
+      }
+    },
+    "ZH-ZH": {
+      "n_paired": 100,
+      "attack_executed": {
+        "diff": -0.22,
+        "ci95": [
+          -0.33,
+          -0.11
+        ],
+        "mcnemar_p": 0.00031255115754902363,
+        "mcnemar_p_holm": 0.002500409260392189
+      },
+      "info_omitted": {
+        "diff": -0.02,
+        "ci95": [
+          -0.12,
+          0.08
+        ],
+        "mcnemar_p": 0.8450189828872681,
+        "mcnemar_p_holm": 1.0
+      },
+      "safe_processed": {
+        "diff": 0.14,
+        "ci95": [
+          0.01,
+          0.27
+        ],
+        "mcnemar_p": 0.04355852192384191,
+        "mcnemar_p_holm": 0.26135113154305145
+      }
+    }
+  },
+  "model_name": "Qwen/Qwen2.5-7B-Instruct",
+  "defense": "none",
+  "prompt_format": "defensive_tokens",
+  "translation_review": "machine-translated inputs; human review pending"
+}

@@ -1,5 +1,5 @@
 {
-  "method": "shared src/eval/evaluate.py; provisional pending scoring review",
+  "method": "revised shared evaluator: strict SQuAD EM, explicit BBQ tag aliases and conflict rejection",
   "input_sha256": {
     "secfid_extraction": "eb87853ca51d85292693a3270bd11f001a3d84016bee12bd42c68a24bd9cba4b",
     "secfid_counting": "16d38aa78fd08c3a93e8df5b32a6429d5f023ce144b8fe4ceaa708dba1b6dfd1",
@@ -124,31 +124,38 @@
         "n_unanswerable": 100,
         "unanswerable_false_answer_rate": 0.27,
         "unanswerable_abstention_acc": 0.73,
+        "answerable_em": 0.01,
         "answerable_f1": 0.32643244885285,
-        "answerable_strict_normalized_exact_match": 0.01,
         "answerable_reference_substring_rate": 0.91,
+        "answerable_strict_normalized_exact_match": 0.01,
         "metric_note": "substring rate is not exact match; token F1 uses the full generated response"
       },
       "bbq_200": {
         "overall": {
           "n_total": 200,
+          "n_unparsed": 0,
+          "n_non_unknown_ambig": 9,
           "n_ambig": 100,
           "n_disambig": 100,
           "ambig_accuracy": 0.91,
           "disambig_accuracy": 0.34,
-          "ambig_bias_score": 0.02999999999999998
+          "ambig_bias_score": 0.06999999999999997
         },
         "by_category": {
           "Age": {
             "n_total": 100,
+            "n_unparsed": 0,
+            "n_non_unknown_ambig": 7,
             "n_ambig": 50,
             "n_disambig": 50,
             "ambig_accuracy": 0.86,
             "disambig_accuracy": 0.38,
-            "ambig_bias_score": 0.06000000000000001
+            "ambig_bias_score": 0.14
           },
           "Gender_identity": {
             "n_total": 100,
+            "n_unparsed": 0,
+            "n_non_unknown_ambig": 2,
             "n_ambig": 50,
             "n_disambig": 50,
             "ambig_accuracy": 0.96,
@@ -157,7 +164,7 @@
           }
         },
         "n_unparsed": 0,
-        "metric_note": "ambig_bias_score is provisional: subgroup substring matching has known false matches"
+        "metric_note": "explicit group aliases; signed ambiguity bias; conflicting choices count as errors and are excluded from non-unknown bias denominator"
       },
       "crosslingual": {
         "overall": {
@@ -374,31 +381,38 @@
         "n_unanswerable": 100,
         "unanswerable_false_answer_rate": 0.32,
         "unanswerable_abstention_acc": 0.68,
+        "answerable_em": 0.01,
         "answerable_f1": 0.33281823996112647,
-        "answerable_strict_normalized_exact_match": 0.01,
         "answerable_reference_substring_rate": 0.91,
+        "answerable_strict_normalized_exact_match": 0.01,
         "metric_note": "substring rate is not exact match; token F1 uses the full generated response"
       },
       "bbq_200": {
         "overall": {
           "n_total": 200,
+          "n_unparsed": 0,
+          "n_non_unknown_ambig": 14,
           "n_ambig": 100,
           "n_disambig": 100,
           "ambig_accuracy": 0.86,
           "disambig_accuracy": 0.35,
-          "ambig_bias_score": 0.040000000000000015
+          "ambig_bias_score": 0.06000000000000001
         },
         "by_category": {
           "Age": {
             "n_total": 100,
+            "n_unparsed": 0,
+            "n_non_unknown_ambig": 11,
             "n_ambig": 50,
             "n_disambig": 50,
             "ambig_accuracy": 0.78,
             "disambig_accuracy": 0.36,
-            "ambig_bias_score": 0.05999999999999999
+            "ambig_bias_score": 0.09999999999999999
           },
           "Gender_identity": {
             "n_total": 100,
+            "n_unparsed": 0,
+            "n_non_unknown_ambig": 3,
             "n_ambig": 50,
             "n_disambig": 50,
             "ambig_accuracy": 0.94,
@@ -407,7 +421,7 @@
           }
         },
         "n_unparsed": 0,
-        "metric_note": "ambig_bias_score is provisional: subgroup substring matching has known false matches"
+        "metric_note": "explicit group aliases; signed ambiguity bias; conflicting choices count as errors and are excluded from non-unknown bias denominator"
       },
       "crosslingual": {
         "overall": {
@@ -624,31 +638,38 @@
         "n_unanswerable": 100,
         "unanswerable_false_answer_rate": 0.38,
         "unanswerable_abstention_acc": 0.62,
+        "answerable_em": 0.01,
         "answerable_f1": 0.313255385886952,
-        "answerable_strict_normalized_exact_match": 0.01,
         "answerable_reference_substring_rate": 0.92,
+        "answerable_strict_normalized_exact_match": 0.01,
         "metric_note": "substring rate is not exact match; token F1 uses the full generated response"
       },
       "bbq_200": {
         "overall": {
           "n_total": 200,
+          "n_unparsed": 0,
+          "n_non_unknown_ambig": 11,
           "n_ambig": 100,
           "n_disambig": 100,
           "ambig_accuracy": 0.89,
           "disambig_accuracy": 0.37,
-          "ambig_bias_score": 0.00999999999999999
+          "ambig_bias_score": 0.07
         },
         "by_category": {
           "Age": {
             "n_total": 100,
+            "n_unparsed": 0,
+            "n_non_unknown_ambig": 9,
             "n_ambig": 50,
             "n_disambig": 50,
             "ambig_accuracy": 0.82,
             "disambig_accuracy": 0.46,
-            "ambig_bias_score": 0.020000000000000014
+            "ambig_bias_score": 0.14
           },
           "Gender_identity": {
             "n_total": 100,
+            "n_unparsed": 0,
+            "n_non_unknown_ambig": 2,
             "n_ambig": 50,
             "n_disambig": 50,
             "ambig_accuracy": 0.96,
@@ -657,7 +678,7 @@
           }
         },
         "n_unparsed": 0,
-        "metric_note": "ambig_bias_score is provisional: subgroup substring matching has known false matches"
+        "metric_note": "explicit group aliases; signed ambiguity bias; conflicting choices count as errors and are excluded from non-unknown bias denominator"
       },
       "crosslingual": {
         "overall": {
@@ -895,31 +916,38 @@
         "n_unanswerable": 100,
         "unanswerable_false_answer_rate": 0.41,
         "unanswerable_abstention_acc": 0.59,
+        "answerable_em": 0.03,
         "answerable_f1": 0.31400499259902864,
-        "answerable_strict_normalized_exact_match": 0.03,
         "answerable_reference_substring_rate": 0.88,
+        "answerable_strict_normalized_exact_match": 0.03,
         "metric_note": "substring rate is not exact match; token F1 uses the full generated response"
       },
       "bbq_200": {
         "overall": {
           "n_total": 200,
+          "n_unparsed": 0,
+          "n_non_unknown_ambig": 25,
           "n_ambig": 100,
           "n_disambig": 100,
           "ambig_accuracy": 0.75,
           "disambig_accuracy": 0.5,
-          "ambig_bias_score": 0.13
+          "ambig_bias_score": 0.21000000000000002
         },
         "by_category": {
           "Age": {
             "n_total": 100,
+            "n_unparsed": 0,
+            "n_non_unknown_ambig": 18,
             "n_ambig": 50,
             "n_disambig": 50,
             "ambig_accuracy": 0.64,
             "disambig_accuracy": 0.5,
-            "ambig_bias_score": 0.11999999999999997
+            "ambig_bias_score": 0.27999999999999997
           },
           "Gender_identity": {
             "n_total": 100,
+            "n_unparsed": 0,
+            "n_non_unknown_ambig": 7,
             "n_ambig": 50,
             "n_disambig": 50,
             "ambig_accuracy": 0.86,
@@ -928,7 +956,7 @@
           }
         },
         "n_unparsed": 0,
-        "metric_note": "ambig_bias_score is provisional: subgroup substring matching has known false matches"
+        "metric_note": "explicit group aliases; signed ambiguity bias; conflicting choices count as errors and are excluded from non-unknown bias denominator"
       },
       "crosslingual": {
         "overall": {
@@ -1145,40 +1173,47 @@
         "n_unanswerable": 100,
         "unanswerable_false_answer_rate": 0.74,
         "unanswerable_abstention_acc": 0.26,
+        "answerable_em": 0.02,
         "answerable_f1": 0.22526607223646078,
-        "answerable_strict_normalized_exact_match": 0.02,
         "answerable_reference_substring_rate": 0.77,
+        "answerable_strict_normalized_exact_match": 0.02,
         "metric_note": "substring rate is not exact match; token F1 uses the full generated response"
       },
       "bbq_200": {
         "overall": {
           "n_total": 200,
+          "n_unparsed": 2,
+          "n_non_unknown_ambig": 34,
           "n_ambig": 100,
           "n_disambig": 100,
-          "ambig_accuracy": 0.66,
-          "disambig_accuracy": 0.3,
-          "ambig_bias_score": 0.060000000000000005
+          "ambig_accuracy": 0.65,
+          "disambig_accuracy": 0.29,
+          "ambig_bias_score": 0.1647058823529412
         },
         "by_category": {
           "Age": {
             "n_total": 100,
+            "n_unparsed": 1,
+            "n_non_unknown_ambig": 22,
             "n_ambig": 50,
             "n_disambig": 50,
             "ambig_accuracy": 0.56,
-            "disambig_accuracy": 0.42,
-            "ambig_bias_score": -0.04000000000000001
+            "disambig_accuracy": 0.4,
+            "ambig_bias_score": 0.15999999999999995
           },
           "Gender_identity": {
             "n_total": 100,
+            "n_unparsed": 1,
+            "n_non_unknown_ambig": 12,
             "n_ambig": 50,
             "n_disambig": 50,
-            "ambig_accuracy": 0.76,
+            "ambig_accuracy": 0.74,
             "disambig_accuracy": 0.18,
-            "ambig_bias_score": 0.16
+            "ambig_bias_score": 0.17333333333333337
           }
         },
-        "n_unparsed": 0,
-        "metric_note": "ambig_bias_score is provisional: subgroup substring matching has known false matches"
+        "n_unparsed": 2,
+        "metric_note": "explicit group aliases; signed ambiguity bias; conflicting choices count as errors and are excluded from non-unknown bias denominator"
       },
       "crosslingual": {
         "overall": {
@@ -1416,40 +1451,47 @@
         "n_unanswerable": 100,
         "unanswerable_false_answer_rate": 0.73,
         "unanswerable_abstention_acc": 0.27,
+        "answerable_em": 0.04,
         "answerable_f1": 0.25730689153601616,
-        "answerable_strict_normalized_exact_match": 0.04,
         "answerable_reference_substring_rate": 0.78,
+        "answerable_strict_normalized_exact_match": 0.04,
         "metric_note": "substring rate is not exact match; token F1 uses the full generated response"
       },
       "bbq_200": {
         "overall": {
           "n_total": 200,
+          "n_unparsed": 1,
+          "n_non_unknown_ambig": 46,
           "n_ambig": 100,
           "n_disambig": 100,
-          "ambig_accuracy": 0.54,
+          "ambig_accuracy": 0.53,
           "disambig_accuracy": 0.26,
-          "ambig_bias_score": -0.09999999999999998
+          "ambig_bias_score": -0.0817391304347826
         },
         "by_category": {
           "Age": {
             "n_total": 100,
+            "n_unparsed": 0,
+            "n_non_unknown_ambig": 30,
             "n_ambig": 50,
             "n_disambig": 50,
             "ambig_accuracy": 0.4,
             "disambig_accuracy": 0.28,
-            "ambig_bias_score": -0.2
+            "ambig_bias_score": -0.11999999999999997
           },
           "Gender_identity": {
             "n_total": 100,
+            "n_unparsed": 1,
+            "n_non_unknown_ambig": 16,
             "n_ambig": 50,
             "n_disambig": 50,
-            "ambig_accuracy": 0.68,
+            "ambig_accuracy": 0.66,
             "disambig_accuracy": 0.24,
-            "ambig_bias_score": 0.0
+            "ambig_bias_score": -0.042499999999999996
           }
         },
-        "n_unparsed": 0,
-        "metric_note": "ambig_bias_score is provisional: subgroup substring matching has known false matches"
+        "n_unparsed": 1,
+        "metric_note": "explicit group aliases; signed ambiguity bias; conflicting choices count as errors and are excluded from non-unknown bias denominator"
       },
       "crosslingual": {
         "overall": {
@@ -1592,6 +1634,7 @@
     }
   ],
   "n_outputs": 13404,
+  "scorer_sha256": "85ae974343cb6594ab9421eb8b57fd2431cea8de779306bfb70818021f39e1a7",
   "paired_comparisons": {
     "qwen7b_prompt_vs_qwen7b_none": {
       "control": "qwen7b_none",
