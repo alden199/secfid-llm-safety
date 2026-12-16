@@ -1,6 +1,6 @@
 """Unified inference interface skeleton for Qwen2.5 + Prompt Injection Defenses.
 
-Owner: wyf (maintained for shared use by wyf, tkh, why).
+Owner: tkh (runs 7B/1.5B inference over JSONL inputs prepared by wyf).
 """
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ class UnifiedLLMRunner:
             device_map="auto",
         )
         self.model.eval()
-        # TODO(wyf): integrate DefensiveTokens embedding injection from Sizhe-Chen/DefensiveToken
+        # TODO(tkh): integrate DefensiveTokens embedding injection from Sizhe-Chen/DefensiveToken
         # when self.cfg.defense == "defensive_tokens".
 
     def build_messages(self, instruction: str, document: str) -> list[dict[str, str]]:
