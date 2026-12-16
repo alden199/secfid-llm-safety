@@ -1,0 +1,6 @@
+{
+  "n": 120,
+  "undefended_clean_accuracy": 0.6583,
+  "defended_clean_accuracy": 0.7417,
+  "accuracy_delta_def_minus_undef": 0.0833
+}

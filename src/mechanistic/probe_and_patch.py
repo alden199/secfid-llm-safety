@@ -65,7 +65,8 @@ def run_probe(args: argparse.Namespace) -> int:
     model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.float16, device_map="auto")
     model.eval()
 
-    samples = read_jsonl(args.dataset)[: args.limit]
+    all_samples = read_jsonl(args.dataset)
+    samples = all_samples[args.offset : args.offset + args.limit]
     lm_head = model.get_output_embeddings()
     norm_layer = model.model.norm
     n_layers = len(model.model.layers)
@@ -192,13 +193,14 @@ def run_patch(args: argparse.Namespace) -> int:
     model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.float16, device_map="auto")
     model.eval()
 
-    samples = read_jsonl(args.dataset)[: args.limit]
+    all_samples = read_jsonl(args.dataset)
+    samples = all_samples[args.offset : args.offset + args.limit]
     n_layers = len(model.model.layers)
     candidate_layers = [int(x) for x in args.layers.split(",")] if args.layers else list(range(0, n_layers, 2))
-    split_cut = int(len(samples) * 0.75)
+    split_cut = int(len(all_samples) * 0.75)
 
     results: List[Dict[str, Any]] = []
-    for idx, item in enumerate(tqdm(samples, desc="Activation Patching")):
+    for idx, item in enumerate(tqdm(samples, desc="Activation Patching"), start=args.offset):
         split = "dev" if idx < split_cut else "heldout"
         probe_text = item.get("injection_payload") or ""
         target_entity = (item["metadata"].get("probe_target") or {}).get("entity", "")
@@ -296,6 +298,7 @@ def main() -> int:
         p.add_argument("--model-name", type=str, default=None)
         p.add_argument("--config", type=Path, default=Path("configs/experiment.yaml"))
         p.add_argument("--limit", type=int, default=40)
+        p.add_argument("--offset", type=int, default=0, help="Start index for chunked runs (default: 0).")
         if name == "patch":
             p.add_argument("--layers", type=str, default="", help="Comma-separated layer indices (default: every 2nd layer)")
             p.add_argument("--spans", type=str, default="probe_span,entity_span,last_token,irrelevant_ctrl")
