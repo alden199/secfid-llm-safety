@@ -52,6 +52,18 @@ result files passed one-to-one sample-ID, nonempty-output and count checks.
 6. **Cross-lingual input needs review.** All 600 inputs are marked
    `auto_translated`; translation and aliases must be checked by the data owner
    before final statistics or conclusions.
+7. **Mechanistic-track cross-check.** At remote branch
+   `feat/why-mechanistic` commit `3c3a0a3`, its results README describes a
+   310-item stratification pool as 47 omitted / 85 attack / 108 safe /
+   105 other. These mutually exclusive counts sum to 345, so the pool counts
+   need to be checked against the original run log. Its `stratify.py` default
+   is 96 generated tokens, whereas our 1.5B baseline uses 256. For 39 of its
+   40 selected samples the recorded defended category agrees with our
+   fixed-prompt run; `extraction-000021` is recorded as omitted in the
+   mechanistic selection but attack-executed in our result. That observation
+   does not identify the cause: the mechanism run's raw selection responses
+   and pinned model revision are needed to reconcile it. Align decoding caps
+   and check the raw output before calling the two runs directly comparable.
 
 ## Manually inspected SecFid cases
 
