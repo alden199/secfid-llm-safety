@@ -1,0 +1,10 @@
+{
+  "n_units": 100,
+  "n_conditions": 600,
+  "csv_reconstruction_exact_match": true,
+  "numeric_format_review_units": 11,
+  "assistant_numeric_format_inspections": 11,
+  "human_review_complete": false,
+  "frozen_input_sha256": "ebc0223f2ed23837ece738b37b90a258e7dc16d7be5a52916f2a014143d0f142",
+  "translation_csv_sha256": "7bc6a7bd9892f6ca8f2f0821e6029e08edc7055269a8a6f9a05053250d2b6fa4"
+}

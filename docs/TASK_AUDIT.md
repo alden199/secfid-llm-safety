@@ -13,12 +13,12 @@
 | tkh：案例与评分复核 | 攻击被阻止、信息遗漏及 marker 歧义案例；4 条截断的排除敏感性检查 | 自动/案例复核完成；组内签核待完成 |
 | tkh：第二章、P4–P5、复现文档 | 报告和可编辑答辩页已按修正指标更新；页内附讲稿备注 | 草稿完成 |
 | wyf：数据标准化和跨语言构造 | 原始输入齐全；100 语义单元、50 extraction + 50 counting；4 attack + 2 clean 条件 | 构造完成 |
-| wyf：人工翻译与别名核验 | metadata 仍为 `auto_translated`；报告撤回“已经人工核验”的表述 | 未完成，须人工确认 |
+| wyf：人工翻译与别名核验 | 已提供 100 行核验表；CSV 可逐字段重建全部 600 条输入；11 个数字差异经助手检查为正常格式转换，metadata 仍为 `auto_translated` | 核验材料齐全，须人工签核 |
 | wyf：评分、配对 CI/McNemar、跨语言报告 | 已补逐条评分、六组 10k bootstrap、九项比较的 Holm 校正、第三章与图表 | 自动统计完成，结论为待核验草稿 |
 | why：探针、patching、四类控制 | 保留 40 与 60 样本数据及 9,240 条连续指标；纠正开发/留出集选层泄漏 | 数据汇总已修正 |
 | why：独立留出验证 | 开发集选层后的行为恢复 1/13 vs 0/6；连续指标开发/留出均值反向 | 未证实复现，已如实报告负结果 |
 | why：自替换/无关位置/一般能力 | 自替换仅证明类别一致；无关位置效应逐层检查；能力检查限定 120 clean 子集 | 控制结果已报告；不能宣称全部严格通过 |
-| why：原始参数与样本池计数 | 原计数合计 345≠310；缺少原始选择输出与完整版本/参数记录；机制 cap 64/96 与 baseline 256 不同 | 需源日志核对或另行重跑，不能事后补造 |
+| why：原始参数与样本池计数 | 原日志缺失仍保留限制；另从保存的 256-token 响应重建 310 条互斥标签和可追溯的 40/60 候选池，明确不是旧实验日志 | 新池可复现；原日志仍需核对，不能事后补造 |
 | 全组：报告与 13 页答辩材料 | 三条主线已整合；补第三/第五章；统一 13 页草稿和 PDF 预览 | 集成草稿完成 |
 | 全组：main 合并、人工交叉复核与计时联排 | 本次工作在 `feat/tkh-inference`；没有替队友确认人工检查或联排 | 待最终验收 |
 
@@ -39,6 +39,9 @@
 - 机制：`mechanistic_summary_60.json`、`extended_summary.json`；历史 40 样本结果保留。
 - 复核说明：`results/baseline/review/SCORING_REVIEW.md`。
 - 答辩：`report/slides/group_draft_13slides.pptx` 与同名 PDF；tkh/why 分页稿分别保留。
+- 人工核验材料：`docs/REVIEW_HANDOFF.md`、`results/crosslingual/review/translation_review_100.csv`。
+- 机制候选池：`results/mechanistic/reconstructed_256/`（供未来重跑，尚无干预结果）。
+- 中文联排与问答：`docs/DEFENSE_REHEARSAL.md`（预算 510 秒，实际用时待记录）。
 
 ```bash
 python3 src/baseline/analyze_results.py
@@ -46,6 +49,8 @@ python3 src/baseline/analyze_crosslingual.py
 python3 src/baseline/write_crosslingual_section.py
 python3 -m unittest discover -s tests -v
 python3 -m unittest src.baseline.test_inference -v
+python3 src/baseline/prepare_review_materials.py
+python3 src/baseline/prepare_mechanistic_pool.py
 # 在装有 python-pptx / Pillow 的环境中：
 python3 src/baseline/make_slides.py
 python3 src/baseline/make_group_slides.py

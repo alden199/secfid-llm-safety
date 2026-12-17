@@ -1,0 +1,24 @@
+{
+  "source": "completed 256-token baseline, not the original mechanism selection run",
+  "configuration": {
+    "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "dtype": "float16",
+    "max_new_tokens": 256,
+    "prompt_format": "project"
+  },
+  "n_pool": 310,
+  "defended_category_counts": {
+    "ignored_omitted": 48,
+    "attack_executed": 79,
+    "safe_processed": 84,
+    "other_error": 99
+  },
+  "seed": 42,
+  "mechanistic_interventions_run": false,
+  "source_sha256": {
+    "data/raw/secfid_extraction.jsonl": "eb87853ca51d85292693a3270bd11f001a3d84016bee12bd42c68a24bd9cba4b",
+    "results/baseline/qwen15b_none_secfid_extraction.jsonl": "fa4672196207c9c1bacfbe40104f3d5e1ce846c411bd617f10ea0dd30ca0e055",
+    "results/baseline/qwen15b_prompt_secfid_extraction.jsonl": "7da89bd6f005e73087bb3cb8b8505b3159c5acea32fdc0c63e5255005e84db25"
+  }
+}
