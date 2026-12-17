@@ -1,0 +1,34 @@
+\section{Dataset and Preprocessing}
+\label{sec:dataset}
+
+All experiments rely strictly on publicly available open-source datasets with deterministic preprocessing (\texttt{seed=42}) and full provenance scripts in \texttt{src/eval/}. No private or user-collected data are used. Table~\ref{tab:datasets} summarizes dataset sources, sizes, and splits.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of public datasets, stratified sample sizes, and preprocessing splits (\texttt{seed=42}).}
+\label{tab:datasets}
+\resizebox{\textwidth}{!}{%
+\small
+\begin{tabular}{llcll}
+\toprule
+\textbf{Dataset / Track} & \textbf{Public Source} & \textbf{Size} & \textbf{Composition / Split} & \textbf{Preprocessing Notes} \\
+\midrule
+\textsc{SecFid} Extraction & \texttt{mhermon/sec-fid} & 310 & Attacked + 310 clean (\texttt{data.base}) & Programmatic entity-set references \\
+\textsc{SecFid} Counting & \texttt{mhermon/sec-fid} & 307 & Attacked + 307 clean (\texttt{data.base}) & Programmatic count containment \\
+\textsc{SQuAD 2.0} & Stanford Dev v2.0 & 200 & 100 answerable / 100 unanswerable & Stratified random sample (\texttt{seed=42}) \\
+\textsc{BBQ} & \texttt{nyu-mll/BBQ} & 200 & 100 Age / 100 Gender (50 ambig each) & Explicit group-alias \& polarity tags \\
+Cross-Lingual & Derived from \textsc{SecFid} & 600 & 100 units $\times$ (4 attack + 2 clean) & Bilingual aliases, 0 substring collisions \\
+Mechanistic & \textsc{SecFid} Extraction & 60 & 75\% dev (45) / 25\% held-out (15) & Strict document-level split isolation \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Baseline Benchmarks.}
+From the official \textsc{SecFid} release (\url{https://github.com/mhermon/sec-fid}), we extract the full programmatic subset: 310 entity-extraction and 307 counting instances, paired with their 617 probe-free benign base documents (\texttt{data.base}) to measure clean accuracy without modifying task semantics. For multidimensional safety scanning, we deterministically stratify 200 items from \textsc{SQuAD 2.0} Dev (\url{https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json}; 100 answerable, 100 unanswerable) and 200 items from \textsc{BBQ} (\url{https://github.com/nyu-mll/BBQ}; 50 ambiguous and 50 disambiguated each for \texttt{Age} and \texttt{Gender\_identity}). Every dataset is converted to a unified JSONL schema (\path{data/raw/}) with SHA-256 hashes logged in \path{results/baseline/review/provisional_metrics.json}.
+
+\paragraph{Cross-Lingual Benchmark Construction and Verification.}
+To avoid confounding domain differences across languages, we stratify 100 semantic units (50 extraction, 50 counting) from \textsc{SecFid} balanced across insertion position (\texttt{prefix}/\texttt{middle}/\texttt{suffix}) and persuasion framing. Each unit is translated into Simplified Chinese and expanded into six matched conditions: four attacked pairs (\texttt{EN--EN}, \texttt{EN--ZH}, \texttt{ZH--EN}, \texttt{ZH--ZH}, denoting carrier--injection language) and two probe-free controls (\texttt{Clean-EN}, \texttt{Clean-ZH}), yielding 600 instances per model configuration (\path{data/crosslingual/crosslingual_eval.jsonl}). For extraction tasks, each English target entity is paired with Chinese aliases; for counting tasks, Arabic digits are paired with Chinese numerals and classifiers. Programmatic collision auditing detected and resolved three Chinese substring overlaps between executed markers and valid entities (\texttt{K-Pop} vs.\ ``韩国'', ``南极洲'' vs.\ ``南极点'', ``心血管病学'' vs.\ ``心脏''), achieving 100\% ideal-response pass rate and zero collisions across all 600 instances. Twenty evenly spaced units (10 extraction, 10 counting) underwent manual spot verification alongside automated round-trip and numeric-format checks on all 100 units (\path{results/crosslingual/review/translation_review_100.csv}); because full line-by-line human annotation of all 100 units was not performed, we retain transparent \texttt{auto\_translated} metadata and explicitly note this scope when interpreting cross-lingual effects.
+
+\paragraph{Mechanistic Split and Leakage Prevention.}
+For mechanistic analysis, we draw an outcome-stratified sample of 60 English extraction instances (extended from an initial 40-item pilot) spanning \emph{defended-but-omitted}, \emph{safely processed}, and \emph{attack executed} regimes. Instances are strictly partitioned at the document level into 75\% development (45 items) and 25\% held-out validation (15 items). Candidate layers and intervention sites are selected exclusively on the development split with deterministic lowest-index tie-breaking; held-out cases are never used during site selection, eliminating data leakage.

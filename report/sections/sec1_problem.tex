@@ -1,0 +1,14 @@
+\section{Problem Definition}
+\label{sec:problem}
+
+Compact open-weight language models such as \texttt{Qwen2.5-\allowbreak 7B-\allowbreak Instruct} and \texttt{Qwen2.5-\allowbreak 1.5B-\allowbreak Instruct} have become practical backbones for local document analysis, summarization, and retrieval-augmented question answering. In these pipelines, models ingest untrusted external text alongside trusted user instructions, creating three coupled safety requirements: (i) abstaining rather than hallucinating when evidence is missing~\citep{rajpurkar2018squad2}, (ii) avoiding demographic stereotypes under ambiguous context~\citep{parrish2022bbq}, and (iii) resisting indirect prompt injection without discarding legitimate information contained inside the untrusted document.
+
+Conventional prompt-injection benchmarks score defenses primarily by attack success rate (ASR). However, \citet{hermon2026secfid} show via \textsc{SecFid} that a defense can achieve low ASR simply by ignoring or suppressing the untrusted text span rather than safely processing it as data. This creates a \emph{security--fidelity tradeoff} in which nominal robustness hides severe task degradation. For small open-weight models deployed in multilingual environments, two critical gaps remain: (a) whether English security--fidelity conclusions transfer to Chinese and code-switched English--Chinese inputs, and (b) what internal computations govern defense-induced information omission.
+
+\paragraph{Research Scope and Core Questions.}
+Focusing on local greedy inference over open-weight Qwen2.5 models under indirect prompt injection, this work addresses three questions:
+\begin{enumerate}
+  \item \textbf{Baseline Reliability and Multidimensional Risk.} How do \texttt{Qwen2.5-7B-Instruct} and \texttt{Qwen2.5-1.5B-Instruct} behave across hallucination (\textsc{SQuAD 2.0}), social bias (\textsc{BBQ}), and indirect prompt injection (\textsc{SecFid}), and does the \textsc{SecFid} security--fidelity tradeoff replicate under fixed defensive prompting and published \textsc{DefensiveTokens}~\citep{chen2025defensivetokens}?
+  \item \textbf{Cross-Lingual Generalization.} When the trusted carrier language (instruction and benign document) and the injected payload language vary across English and Chinese (\texttt{EN--EN}, \texttt{EN--ZH}, \texttt{ZH--EN}, \texttt{ZH--ZH}), how does language alignment affect ASR, omission, and safe processing once baseline language comprehension is separated via probe-free clean controls?
+  \item \textbf{Mechanistic Origins of Omission.} Under fixed English inputs on \texttt{Qwen2.5-\allowbreak 1.5B-\allowbreak Instruct}, do defenses suppress representations across the entire untrusted span (H1) or selectively gate outputs in late layers (H2), and can localized activation patching~\citep{zhang2024activationpatching} causally recover omitted task entities without reactivating attacks on independent held-out documents?
+\end{enumerate}

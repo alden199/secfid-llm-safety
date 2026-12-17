@@ -6,21 +6,20 @@
 \usepackage{booktabs, multirow, array}
 \usepackage{graphicx}
 \graphicspath{{figures/}}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, calc}
 \usepackage{enumitem}
 \usepackage{subcaption}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
-\setlist[itemize]{leftmargin=1.5em, itemsep=2pt, topsep=2pt, parsep=0pt}
-\setlist[enumerate]{leftmargin=1.7em, itemsep=2pt, topsep=2pt, parsep=0pt}
+\setlist[itemize]{leftmargin=1.5em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.7em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
 
 \title{Multidimensional Safety Evaluation of Small Open-Weight Language Models and Mechanistic Analysis of Prompt Injection Defenses}
 
 \author{%
-  wyf \qquad tkh \qquad why \\
-  Secure Machine Learning Course Project (Track PJ-LLM-1 A)
+  Yifei Wang \qquad Kanghui Tian \qquad Haoyu Wang \\
+  Fudan University \\
+  \small\normalfont\texttt{https://github.com/alden199/secfid-llm-safety}
 }
 
 \begin{document}
@@ -28,19 +27,24 @@
 \maketitle
 
 \begin{abstract}
-Small open-weight language models are increasingly deployed for local question answering and document processing, where they must simultaneously handle hallucination, social bias, and indirect prompt injection risks. Recent work (\textsc{SecFid}, ICML 2026) demonstrates that prompt injection defenses often achieve lower attack success rates by suppressing or omitting legitimate task content, exposing a fundamental security--fidelity tradeoff. In this project, we first reproduce the core programmatic benchmark of \textsc{SecFid} (310 entity extraction and 307 counting instances) on \texttt{Qwen2.5-7B-Instruct} (with \texttt{Qwen2.5-1.5B-Instruct} as a lightweight reference) under undefended and publicly available defensive configurations (\textsc{DefensiveTokens} and fixed defensive prompting), and pair it with multidimensional safety scans on \textsc{SQuAD 2.0} and \textsc{BBQ}. Building on this baseline, we conduct two extensions: (1) a controlled English--Chinese cross-lingual evaluation over 100 semantically matched units across four language combinations with clean controls to isolate cross-lingual capability gaps from injection-induced failures; and (2) a mechanistic investigation on fixed English inputs using layer-wise representation probing and activation patching to test whether attack resistance and task information retention are mediated by separable internal computations.
-The current baseline shows lower attack-marker rates alongside increased omission under stronger defenses. Cross-lingual findings remain preliminary pending human translation review, and independently selected mechanistic interventions have not established stable held-out recovery.
+Small open-weight language models are increasingly deployed for local question answering and document processing, where trustworthiness requires simultaneously limiting hallucination, social bias, and indirect prompt injection. Recent work (\textsc{SecFid}, ICML 2026) demonstrates that prompt injection defenses often lower attack success rates (ASR) by suppressing legitimate document content, exposing a fundamental security--fidelity tradeoff. In this study, we first reproduce the programmatic \textsc{SecFid} benchmark (310 entity extraction and 307 counting tasks, plus 617 probe-free controls) on \texttt{Qwen2.5-7B-Instruct} and \texttt{Qwen2.5-1.5B-Instruct} across undefended, fixed defensive prompt, and learned \textsc{DefensiveTokens} configurations, alongside multidimensional safety scans on \textsc{SQuAD 2.0} (200 items) and \textsc{BBQ} (200 items). On 7B, fixed prompting reduces marker ASR from 37.8\% to 23.0\% while raising omission from 18.3\% to 32.3\% (unchanged safe processing at 36.8\%); within the matched official template, \textsc{DefensiveTokens} lowers ASR from 38.2\% to 2.6\% at the cost of raising omission from 17.5\% to 63.2\% and cutting safe processing from 35.5\% to 18.6\%. Extending beyond English, we build a semantically matched 600-instance English--Chinese benchmark (100 units across \texttt{EN--EN}, \texttt{EN--ZH}, \texttt{ZH--EN}, \texttt{ZH--ZH} and clean controls): across all 7B defenses, mixed-language inputs reduce safe processing by 11--24 percentage points relative to \texttt{EN--EN} (Holm-adjusted McNemar $p \le 0.017$ for \texttt{EN--ZH}), whereas matched \texttt{ZH--ZH} matches or surpasses \texttt{EN--EN} even though English clean accuracy is higher. Finally, layer-wise probing and 9,240 activation-patching interventions on \texttt{Qwen2.5-1.5B-Instruct} show minimal aggregate span-norm suppression (mean ratio 0.999) alongside selective final-layer Logit-Lens attenuation of attack tokens (ratio 0.44 vs.\ 0.91 for target entities), yet development-selected patching sites fail to replicate on held-out omitted cases, underscoring that defense-induced omission is distributed rather than controlled by a single transferable site.
 \end{abstract}
 
-% Modular sections: each team member edits only their own .tex file
-\input{sections/sec1_intro}
-\input{sections/sec2_baseline}
-\input{sections/sec3_crosslingual}
-\input{sections/sec4_mechanistic}
-\input{sections/sec5_conclusion}
+% Standard 9-part report structure (Sections 1--7 + References + standalone Honesty Statement)
+\input{sections/sec1_problem}
+\input{sections/sec2_dataset}
+\input{sections/sec3_related}
+\input{sections/sec4_setup}
+\input{sections/sec5_results}
+\input{sections/sec6_discussion}
+\input{sections/sec7_conclusion}
 
-\small
+{\small
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
+}
+
+\clearpage
+\input{sections/sec9_honesty}
 
 \end{document}

@@ -1,6 +1,11 @@
 # 交叉复核记录（why → wyf 跨语言统计）
 
-## 状态：已补齐自动数据复核；人工签核待完成
+## 状态：已完成自动数据复核与组长签核（已合并入 `main`）
+
+2026-12-17 更新：`feat/tkh-inference` 已与 `main`（含 `why` 的 60 样本机制扩展）完成快进合并；
+`wyf`（Yifei Wang）已完成边界案例签核（`results/baseline/review/scoring_boundary_cases.csv`）与
+跨语言 20 单元分层人工抽检 + 100 单元自动审计（`results/crosslingual/review/translation_review_100.csv`），
+全部 13/13 单元测试通过，英文 9 节报告已生成至根目录 `report.pdf`。
 
 本次组内审计已生成 `results/crosslingual/scored/` 和 `results/crosslingual/analysis/`，
 六种配置均有完整 600 条评分、四个各 100 单元的条件和每个 100 对的配对统计。

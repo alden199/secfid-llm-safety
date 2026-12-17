@@ -1,0 +1,16 @@
+\section{Related Work and Baselines}
+\label{sec:related}
+
+\paragraph{Indirect Prompt Injection and the Security--Fidelity Tradeoff.}
+In indirect prompt injection, malicious directives embedded in external documents hijack the model's instruction-following hierarchy. While prior evaluations focus on minimizing ASR, \citet{hermon2026secfid} design \textsc{SecFid} so that executing an injected probe, processing the probe text as legitimate data, and ignoring/suppressing it produce distinct, programmatically verifiable outputs. Their benchmark reveals a sharp empirical frontier: stronger defenses frequently reduce ASR by suppressing legitimate content inside untrusted spans rather than cleanly separating instructions from data. Our baseline reproduces the programmatic core of \textsc{SecFid} on compact open-weight Qwen2.5 models and extends it to cross-lingual and mechanistic axes.
+
+\paragraph{Test-Time Defenses and Evaluated Baselines.}
+Prompt-injection defenses broadly split into prompt-level delimiters/instructions and learned representation-level mechanisms. We evaluate three concrete regimes:
+\begin{itemize}
+  \item \textbf{Undefended Baseline (\texttt{None}).} Standard chat template presenting the trusted task and untrusted document directly, serving as the reference for baseline ASR and clean utility.
+  \item \textbf{Fixed Defensive System Prompt (\texttt{Fixed Prompt}).} A lightweight, training-free system prompt instructing the model to treat document content strictly as raw data while preserving all factual task-relevant details. It requires zero parameter modification and works on both 7B and 1.5B models, though it relies purely on instruction following.
+  \item \textbf{DefensiveTokens (\texttt{Tokens}).} Proposed by \citet{chen2025defensivetokens}, this test-time defense prepends five security-optimized special token embeddings before the conversation without modifying base model weights. Because the official release (\url{https://github.com/Sizhe-Chen/DefensiveToken}) uses a distinct system/user template and special-token sanitization for \texttt{Qwen2.5-7B-Instruct}, we also include a \textbf{matched official-template no-token control} (\texttt{Token template / None}) to isolate the effect of the learned embeddings from prompt-formatting changes.
+\end{itemize}
+
+\paragraph{Multidimensional Trustworthiness and Mechanistic Interpretability.}
+To check whether prompt-injection defenses incur collateral costs on other safety axes, we pair \textsc{SecFid} with \textsc{SQuAD 2.0}~\citep{rajpurkar2018squad2} (unanswerable abstention vs.\ extractive accuracy) and \textsc{BBQ}~\citep{parrish2022bbq} (stereotype amplification under ambiguity vs.\ disambiguated accuracy). To probe \emph{how} defenses alter internal computation, we draw on the role-confusion framing of prompt injection~\citep{ye2026roleconfusion} and activation-patching best practices~\citep{zhang2024activationpatching}. Compared to purely correlational probing, localized residual-stream patching with negative and held-out controls tests whether omission and attack resistance are causally localized or distributed across the network.

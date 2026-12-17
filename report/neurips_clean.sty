@@ -21,15 +21,15 @@
 \fi
 \emergencystretch=1.5em
 
-% NeurIPS exact page geometry (5.5in x 9.0in body, centered on US Letter / A4)
+% Balanced clean single-column geometry centered on A4 (fits 8-page target cleanly)
 \RequirePackage[
   a4paper,
-  textwidth=5.5in,
-  textheight=9.0in,
+  textwidth=6.35in,
+  textheight=9.95in,
   centering,
   headheight=12pt,
-  headsep=20pt,
-  footskip=30pt
+  headsep=14pt,
+  footskip=22pt
 ]{geometry}
 
 % No running header, no conference notice footer; clean centered page number only
@@ -37,16 +37,16 @@
 
 % Paragraph style matching NeurIPS (no indentation, vertical spacing)
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5.5pt}
+\setlength{\parskip}{3.2pt}
 
 % Section formatting matching NeurIPS
 \RequirePackage{titlesec}
-\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
-\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
-\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
-\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{3pt plus 1pt minus 1pt}
-\titlespacing*{\subsubsection}{0pt}{8pt plus 1pt minus 1pt}{2pt plus 1pt minus 1pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 1pt}{2.5pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt minus 1pt}{2pt plus 1pt minus 1pt}
+\titlespacing*{\subsubsection}{0pt}{4.5pt plus 1pt minus 1pt}{1.5pt plus 1pt minus 1pt}
 
 % NeurIPS-style title rules (4pt top, 1pt bottom)
 \newcommand{\@toptitlebar}{\hrule height 4\p@ \vskip 0.25in \vskip -\parskip}
@@ -87,11 +87,11 @@
 
 % Float & caption spacing matching NeurIPS
 \RequirePackage{caption}
-\captionsetup{font=small, labelfont=bf, skip=6pt}
-\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
-\setlength{\floatsep}{10pt plus 2pt minus 2pt}
-\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\captionsetup{font=small, labelfont=bf, skip=3.5pt}
+\setlength{\textfloatsep}{6.5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
 
 % Bibliography: natbib numerical style
 \RequirePackage[numbers, sort&compress]{natbib}
-\setlength{\bibsep}{3pt}
+\setlength{\bibsep}{1pt}

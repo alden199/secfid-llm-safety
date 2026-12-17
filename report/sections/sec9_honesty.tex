@@ -1,0 +1,22 @@
+\section*{Honesty Statement}
+
+We, Yifei Wang, Kanghui Tian, and Haoyu Wang, hereby affirm that all experimental results, quantitative analyses, and written findings reported in this paper are authentic, verifiable, and grounded in reproducible code and raw model outputs archived in our repository (\url{https://github.com/alden199/secfid-llm-safety}). No experimental data were fabricated, altered, or selectively omitted; negative validation outcomes (including the non-replication of held-out activation patching and scoring boundary caveats) are reported transparently alongside positive findings.
+
+\subsection*{Open-Source Data and Code Attribution}
+All experiments strictly use publicly available benchmarks and open-weight models without collecting private user data:
+\begin{itemize}
+  \item \textbf{SecFid} (\url{https://github.com/mhermon/sec-fid}, MIT / CC BY-SA 4.0): programmatic entity extraction ($n=310$) and counting ($n=307$) instances and reference-matching specification.
+  \item \textbf{DefensiveTokens} (\url{https://github.com/Sizhe-Chen/DefensiveToken}): published 5-token defensive embeddings and official chat template for \texttt{Qwen2.5-7B-Instruct}.
+  \item \textbf{SQuAD 2.0} (\url{https://rajpurkar.github.io/SQuAD-explorer/}) and \textbf{BBQ} (\url{https://github.com/nyu-mll/BBQ}): public evaluation splits stratified with fixed \texttt{seed=42}.
+  \item \textbf{Base Models}: \texttt{Qwen/Qwen2.5-7B-Instruct} and \texttt{Qwen/Qwen2.5-1.5B-Instruct} via HuggingFace.
+\end{itemize}
+
+\subsection*{Team Contributions}
+\begin{itemize}
+  \item \textbf{Yifei Wang} (Team Lead): project coordination, benchmark standardization (\textsc{SecFid}, \textsc{SQuAD 2.0}, \textsc{BBQ}), 100-unit English--Chinese cross-lingual dataset design, bilingual alias collision auditing and spot-checking, shared programmatic evaluation and paired bootstrap/McNemar statistics framework, repository integration, and final report assembly (Sections 1, 2, 5.3, 6, 7).
+  \item \textbf{Kanghui Tian}: GPU inference pipeline (single NVIDIA H20D) across all 36 model--dataset configurations (13,404 responses including \textsc{DefensiveTokens} and matched template controls), scoring bug fixes (strict \textsc{SQuAD} EM separation, explicit \textsc{BBQ} alias/polarity handling), cross-track statistical audit (Holm correction and dev-only mechanistic selection audit), Section 4/5.1--5.2 drafting, and defense slide assembly.
+  \item \textbf{Haoyu Wang}: 1.5B mechanistic probing (layer-wise hidden-state norms, cosine similarity, Logit Lens), behavioral and 9,240-intervention continuous logit-difference activation patching, four-control validation, mechanistic visualizations, and Section 5.4 / slides P9--P11 drafting.
+\end{itemize}
+
+\subsection*{Disclosure of AI-Assisted Tool Usage}
+In accordance with academic integrity guidelines, AI-assisted coding and writing tools were used strictly in an auxiliary capacity for: (i) consulting library documentation, debugging Python/LaTeX syntax, and writing boilerplate plotting/CLI scaffolding; (ii) generating initial Chinese draft translations of the 100 cross-lingual semantic units prior to programmatic collision auditing and manual spot verification; and (iii) polishing English phrasing and LaTeX table formatting. All experimental design decisions, GPU model executions, raw output auditing, metric verification, statistical computations, and scientific conclusions (including negative findings and limitations) were independently executed, inspected, and verified by the authors.

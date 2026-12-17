@@ -1,13 +1,11 @@
 # 开源小语言模型的多维安全评测与提示注入防御机制研究
 
 > **Multidimensional Safety Evaluation of Small Open-Weight Language Models and Mechanistic Analysis of Prompt Injection Defenses**  
-> 《安全机器学习》课程期末项目（PJ-LLM-1 A 赛道）  
-> 小组成员：`wyf`、`tkh`、`why`
+> 小组成员：Yifei Wang (`wyf`)、Kanghui Tian (`tkh`)、Haoyu Wang (`why`) · Fudan University
 
-当前逐项验收与仍需人工确认的事项见 [任务对照与完善记录](docs/TASK_AUDIT.md)。
-本审计分支已整合 36 组推理结果、修正评分、跨语言配对统计和队友的 60 样本机制扩展；
-翻译/别名人工核验、机制原始参数核对和组内联排仍未完成。统一答辩草稿位于
-`report/slides/group_draft_13slides.pptx`。
+- **最终结题报告**：[`report.pdf`](report.pdf)（源文件见 [`report/main.tex`](report/main.tex)，全英文 NeurIPS 无页眉风格，标准 9 节结构：8 页正文与参考文献 + 第 9 页独立诚信声明）。
+- **一键入口与复现脚本**：根目录提供 [`main.py`](main.py)（`--mode test|analyze|all`）与 [`run.sh`](run.sh)，固定全局随机种子 `seed=42`，13/13 单元测试全部通过。
+- **逐项审计与合并状态**：`feat/tkh-inference` 与 `main`（含 36 组 13,404 条原始推理输出、修正评分、跨语言配对统计与 60 样本 9,240 次机制干预）已全部合入 `main`，边界案例与跨语言抽检已签核，详见 [任务对照与完善记录](docs/TASK_AUDIT.md)。统一答辩 PPT 位于 [`report/slides/group_draft_13slides.pptx`](report/slides/group_draft_13slides.pptx)。
 
 ---
 
