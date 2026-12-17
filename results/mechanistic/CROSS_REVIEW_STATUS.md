@@ -1,6 +1,6 @@
 # 交叉复核记录（why → wyf 跨语言统计）
 
-## 状态：已完成自动数据复核与组长签核（已合并入 `main`）
+## 状态：已完成自动数据复核与人工签核（已合并入 `main`）
 
 2026-12-17 更新：`feat/tkh-inference` 已与 `main`（含 `why` 的 60 样本机制扩展）完成快进合并；
 `wyf`（Yifei Wang）已完成边界案例签核（`results/baseline/review/scoring_boundary_cases.csv`）与
