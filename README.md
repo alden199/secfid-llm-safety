@@ -4,7 +4,8 @@
 > 小组成员：Yifei Wang (`wyf`)、Kanghui Tian (`tkh`)、Haoyu Wang (`why`) · Fudan University
 
 - **最终结题报告**：[`report.pdf`](report.pdf)（源文件见 [`report/main.tex`](report/main.tex)，全英文 NeurIPS 无页眉风格，标准 9 节结构：8 页正文与参考文献 + 第 9 页独立诚信声明）。
-- **一键入口与复现脚本**：根目录提供 [`main.py`](main.py)（`--mode test|analyze|all`）与 [`run.sh`](run.sh)，固定全局随机种子 `seed=42`，13/13 单元测试全部通过。
+- **一键入口与复现脚本**：根目录提供 [`main.py`](main.py)（`--mode test|analyze|all`）与 [`run.sh`](run.sh)，统计与预处理采用 `seed=42`；当前 15 项发现测试和 3 项推理接口测试均通过。
+- **报告初版对齐复核**：见 [`docs/REPORT_DRAFT_REVIEW.md`](docs/REPORT_DRAFT_REVIEW.md)；数值已核对，跨语言模板例外、因果解释边界和一键分析入口已修正。
 - **逐项审计与合并状态**：`feat/tkh-inference` 与 `main`（含 36 组 13,404 条原始推理输出、修正评分、跨语言配对统计与 60 样本 9,240 次机制干预）已全部合入 `main`，边界案例与跨语言抽检已签核，详见 [任务对照与完善记录](docs/TASK_AUDIT.md)。统一答辩 PPT 位于 [`report/slides/group_draft_13slides.pptx`](report/slides/group_draft_13slides.pptx)。
 
 ---
@@ -124,10 +125,10 @@ secfid-llm-safety/
      --out-json results/crosslingual/stats_summary.json \
      --out-tex results/crosslingual/analysis/tab_crosslingual_auto.tex
    ```
-4. **模块化英文 NeurIPS 论文并发写作与在线自动编译（无需 Overleaf）**：
-   - `wyf` 编辑 `report/sections/sec1_intro.tex`、`sec3_crosslingual.tex`、`sec5_conclusion.tex`
-   - `tkh` 编辑 `report/sections/sec2_baseline.tex`
-   - `why` 编辑 `report/sections/sec4_mechanistic.tex` 与 `report/figures/`
+4. **模块化英文报告并发写作与在线自动编译**：
+   - 新稿使用 `sec1_problem`、`sec2_dataset`、`sec3_related`、`sec4_setup`、`sec5_results`、`sec6_discussion`、`sec7_conclusion` 和 `sec9_honesty`，参考文献单列。
+   - `tkh` 重点核对 `sec4_setup.tex`、`sec5_results.tex` 的基线与多维扫描部分；`why` 核对机制部分；`wyf` 统筹跨语言和合稿。
+   - 历史分章生成脚本不参与新稿编译；它们生成的旧章节不能替代 `sec5_results.tex`。
    - **在线自动出 PDF**：只要推送修改到 `report/`，GitHub Actions（`Build Final Report PDF`）会自动运行 `latexmk -xelatex` 编译，点进仓库顶部 **Actions** 即可直接下载最新 `final-report-pdf` 预览；本地亦可直接在 `report/` 下执行 `latexmk -xelatex main.tex`。
 5. **答辩与报告进度**：详见 [`docs/DEFENSE_PLAN.md`](docs/DEFENSE_PLAN.md)（答辩 PPT 建议用飞书幻灯片 / WPS 在线协作，定稿后导出归档至 `report/slides/`）。
 

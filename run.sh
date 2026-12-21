@@ -17,8 +17,19 @@ if command -v latexmk >/dev/null 2>&1 && command -v xelatex >/dev/null 2>&1; the
   latexmk -xelatex -interaction=nonstopmode -cd report/main.tex
   cp report/main.pdf report.pdf
   echo "Compiled report.pdf successfully."
+elif command -v pdflatex >/dev/null 2>&1 && command -v bibtex >/dev/null 2>&1 && ! rg -q '[\p{Han}]' report/main.tex report/sections/*.tex; then
+  # English-only source can use the supported local pdfLaTeX fallback.
+  (
+    cd report
+    pdflatex -halt-on-error -interaction=nonstopmode main.tex
+    bibtex main
+    pdflatex -halt-on-error -interaction=nonstopmode main.tex
+    pdflatex -halt-on-error -interaction=nonstopmode main.tex
+  )
+  cp report/main.pdf report.pdf
+  echo "Compiled English report.pdf with pdfLaTeX."
 else
-  echo "=== Step 2: Skipped LaTeX compilation (latexmk/xelatex not in PATH; see GitHub Actions artifact) ==="
+  echo "=== Step 2: Analysis passed; PDF was NOT rebuilt (LaTeX unavailable or XeLaTeX required). Use the latest GitHub Actions artifact. ==="
 fi
 
 echo "=== Done ==="

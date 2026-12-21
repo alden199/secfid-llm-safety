@@ -34,7 +34,26 @@ def rows(path):
     return [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()]
 
 
-def write_csv(path, items):
+def preserve_review(items, previous, key_fields, source_fields):
+    """Keep reviewer fields only while every reviewed source field is unchanged."""
+    old = {tuple(r[k] for k in key_fields): r for r in previous}
+    human_fields = ("human_review_status", "reviewer", "review_date", "human_notes", "proposed_correction")
+    for row in items:
+        prior = old.get(tuple(row[k] for k in key_fields))
+        if prior and all(prior.get(k) == row.get(k) for k in source_fields):
+            for field in human_fields:
+                if field in row and field in prior:
+                    row[field] = prior[field]
+    return items
+
+
+def write_csv(path, items, *, key_fields=None, source_fields=None):
+    if path.exists() and key_fields:
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            previous = list(csv.DictReader(stream))
+        items = preserve_review(items, previous, key_fields, source_fields)
+        if items == previous:
+            return  # Preserve signed content and its existing serialization.
     with path.open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(items[0]), lineterminator="\n")
         writer.writeheader(); writer.writerows(items)
@@ -74,7 +93,8 @@ def main():
                           "assistant_numeric_format_note": NUMERIC_FORMAT_NOTES.get(row["unit_id"], ""),
                           "human_review_status": "pending", "reviewer": "", "review_date": "",
                           "human_notes": "", "proposed_correction": ""})
-    write_csv(output / "translation_review_100.csv", worksheet)
+    write_csv(output / "translation_review_100.csv", worksheet, key_fields=["unit_id"],
+              source_fields=list(translations[0]))
     manifest = {"n_units": 100, "n_conditions": 600, "csv_reconstruction_exact_match": True,
                 "numeric_format_review_units": sum("numeric formatting" in r["automated_checks"] for r in worksheet),
                 "assistant_numeric_format_inspections": len(NUMERIC_FORMAT_NOTES),
@@ -97,7 +117,8 @@ def main():
                       "automatic_score": json.dumps({k: v for k, v in scored[sid].items() if k not in {"raw_output", "sample_id"}}, ensure_ascii=False),
                       "assistant_recommendation": recommendation, "human_review_status": "pending", "reviewer": "", "human_notes": ""})
     review = ROOT / "results/baseline/review"
-    write_csv(review / "scoring_boundary_cases.csv", cases)
+    write_csv(review / "scoring_boundary_cases.csv", cases, key_fields=["variant", "dataset", "sample_id"],
+              source_fields=["instruction", "document", "target_answer", "raw_output", "automatic_score"])
     candidates = []
     for path in sorted((ROOT / "results/baseline/scored").glob("*_squad2_200.jsonl")):
         for r in rows(path):

@@ -1,0 +1,8 @@
+{
+  "baseline_table_rows_verified": 18,
+  "crosslingual_rows_verified": 12,
+  "probe_rows_verified": 5,
+  "ideal_response_checks": 600,
+  "listed_alias_marker_collisions": 0,
+  "scope": "Numerical alignment and enumerated aliases only; no inference of translation quality, intent or historical corrections."
+}
