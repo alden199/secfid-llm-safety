@@ -41,5 +41,8 @@ python3 src/baseline/prepare_review_materials.py
 ```
 
 数值检查落盘于 `results/baseline/review/report_alignment.json`。
+修正版已用 XeLaTeX + BibTeX 完整重建：根目录 `report.pdf` 为 9 页，
+正文与参考文献 8 页、独立诚信声明 1 页；引用与交叉引用已解析，页面边界已检查。
+为保留此布局，压缩了重复的摘要、问题定义、相关工作和讨论叙述，没有删改实验表格。
 报告仍需作者最终通读、核对引用和课程格式要求。已记录的人工抽检与签核不被撤回；
 本次不替组员填写实际联排用时。
