@@ -11,8 +11,15 @@
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
-\setlist[itemize]{leftmargin=1.5em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
-\setlist[enumerate]{leftmargin=1.7em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+\setlist[itemize]{leftmargin=1.5em, itemsep=1.2pt, topsep=2pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.7em, itemsep=1.2pt, topsep=2pt, parsep=0pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
 
 \title{Multidimensional Safety Evaluation of Small Open-Weight Language Models and Mechanistic Analysis of Prompt Injection Defenses}
 
@@ -27,7 +34,7 @@
 \maketitle
 
 \begin{abstract}
-We evaluate hallucination, social bias and indirect prompt injection in small open-weight language models, focusing on whether defenses preserve legitimate information inside untrusted text. Our study combines \textsc{SecFid} (310 extraction and 307 counting attacks with 617 clean controls), \textsc{SQuAD 2.0} and \textsc{BBQ} (200 items each), an English--Chinese benchmark, and mechanistic interventions. On \texttt{Qwen2.5-7B-Instruct}, fixed prompting reduces attack-marker ASR from 37.8\% to 23.0\% while raising omission from 18.3\% to 32.3\%, with safe processing unchanged at 36.8\%. Within a matched official template, five \textsc{DefensiveTokens} reduce ASR from 38.2\% to 2.6\% but raise omission from 17.5\% to 63.2\% and reduce safe processing from 35.5\% to 18.6\%. We also evaluate \texttt{Qwen2.5-1.5B-Instruct} without and with fixed prompting; token defense is evaluated on 7B only. In the 600-instance cross-lingual benchmark, the three headline 7B configurations show 11--24 percentage-point mixed-language safe-processing reductions (\texttt{EN--ZH} Holm-adjusted $p\le0.017$). This pattern is not universal: the official-template no-token control has a $+6$-point \texttt{ZH--EN} estimate. Human translation review covers 20 of 100 units, and clean controls do not isolate causal comprehension effects. Finally, 60-item probing and 9,240 continuous interventions on 1.5B show descriptive readout changes but no stable held-out recovery at development-selected sites, leaving the causal mechanism unresolved.
+We evaluate hallucination, social bias, and indirect prompt injection in small open-weight language models, focusing on whether defenses preserve legitimate information inside untrusted text. Our study combines programmatic \textsc{SecFid} (310 extraction and 307 counting attacks with 617 clean controls), \textsc{SQuAD 2.0} and \textsc{BBQ} (200 items each), a 600-instance English--Chinese benchmark, and mechanistic interventions. On \texttt{Qwen2.5-7B-Instruct}, fixed defensive prompting reduces attack-marker ASR from 37.8\% to 23.0\% while raising omission from 18.3\% to 32.3\%, leaving safe processing unchanged at 36.8\%. Within a matched official template, five \textsc{DefensiveTokens} drive ASR from 38.2\% to 2.6\% at the cost of raising omission from 17.5\% to 63.2\% and halving safe processing (35.5\% to 18.6\%). On \texttt{Qwen2.5-1.5B-Instruct} (evaluated without and with fixed prompting), clean accuracy is substantially lower and over 41\% of attacked outputs fall outside standard categories. Across the three primary 7B configurations on the English--Chinese benchmark, mixed-language inputs reduce safe processing by 11--24 percentage points (pp) relative to \texttt{EN-EN} (Holm-adjusted $p \le 0.017$ for \texttt{EN-ZH}), whereas matched \texttt{ZH-ZH} matches or exceeds \texttt{EN-EN} ($+20.0$ pp under \textsc{DefensiveTokens}), with an exception in the official-template no-token control ($+6.0$ pp for \texttt{ZH-EN}). Finally, 60-item probing and 9,240 continuous activation-patching interventions on 1.5B show descriptive late-layer readout shifts without stable held-out recovery at development-selected sites, leaving the causal mechanism of defense-induced omission unresolved.
 \end{abstract}
 
 % Standard 9-part report structure (Sections 1--7 + References + standalone Honesty Statement)
@@ -39,7 +46,8 @@ We evaluate hallucination, social bias and indirect prompt injection in small op
 \input{sections/sec6_discussion}
 \input{sections/sec7_conclusion}
 
-{\small
+{\footnotesize
+\setlength{\bibsep}{2.5pt}
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 }

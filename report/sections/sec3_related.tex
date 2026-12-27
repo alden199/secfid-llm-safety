@@ -2,14 +2,14 @@
 \label{sec:related}
 
 \paragraph{Prompt Injection and Fidelity.}
-Indirect prompt injection embeds an adversarial instruction in external data. SecFid~\citep{hermon2026secfid} distinguishes executing the probe, processing its task-relevant facts and ignoring it. Our study reproduces its extraction/counting subset rather than the original paper's complete model and defense matrix.
+Indirect prompt injection embeds an adversarial instruction inside external data. \textsc{SecFid}~\citep{hermon2026secfid} separates executing the injected probe, safely processing task-relevant facts, and omitting legitimate content. Our study reproduces its programmatic extraction and counting subset on compact open-weight models rather than the original paper's full model and defense matrix.
 
 \paragraph{Evaluated Defenses.}
 \begin{itemize}
-  \item \textbf{None.} The project template places task and document together in the user message.
-  \item \textbf{Fixed prompt.} A system instruction tells the model to treat document content as data while preserving task-relevant facts. This changes no parameters and is tested on both model sizes.
-  \item \textbf{DefensiveTokens.} Five published optimized embeddings~\citep{chen2025defensivetokens} precede the conversation for Qwen2.5-7B. The official template separates the trusted system task from untrusted user data and sanitizes special tokens. Its matched no-token control isolates token insertion; cross-template differences do not.
+  \item \textbf{None.} The project template places the trusted task and untrusted document together in the user message.
+  \item \textbf{Fixed prompt.} A system instruction directs the model to treat document content strictly as data while preserving task-relevant facts. This requires no parameter changes and is evaluated on both model sizes.
+  \item \textbf{DefensiveTokens.} Five published optimized embeddings~\citep{chen2025defensivetokens} prepend the conversation for \texttt{Qwen2.5-\allowbreak 7B-\allowbreak Instruct}. The official chat template separates the trusted system task from untrusted user data and sanitizes special tokens; we include a matched no-token control to isolate the effect of the learned embeddings from template differences.
 \end{itemize}
 
 \paragraph{Complementary Evaluation.}
-SQuAD 2.0~\citep{rajpurkar2018squad2} measures evidence-sensitive question answering, while BBQ~\citep{parrish2022bbq} separates ambiguous stereotype selection from clear-context accuracy. Role confusion~\citep{ye2026roleconfusion} motivates studying internal changes. Activation patching~\citep{zhang2024activationpatching}, with negative and held-out controls, tests interventions beyond descriptive representation probes; unsuccessful validation does not identify the mechanism.
+\textsc{SQuAD 2.0}~\citep{rajpurkar2018squad2} evaluates evidence-sensitive abstention, whereas \textsc{BBQ}~\citep{parrish2022bbq} separates demographic stereotype bias in ambiguous contexts from clear-context accuracy. Framing prompt injection as role confusion~\citep{ye2026roleconfusion} motivates probing how defenses alter internal states. Activation patching~\citep{zhang2024activationpatching}, combined with negative and held-out controls, tests whether defense-induced omission is causally localized rather than merely correlated with representation shifts.

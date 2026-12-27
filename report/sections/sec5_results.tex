@@ -2,14 +2,14 @@
 \label{sec:results}
 
 \subsection{SecFid Core Reproduction}
-Tables~\ref{tab:secfid_repro} and~\ref{tab:secfid_tasks} present pooled ($n=617$) and per-task ($n=310$ extraction, $n=307$ counting) results. On \texttt{Qwen2.5-7B-Instruct}, the fixed defensive prompt cuts marker ASR from 37.8\% to 23.0\% (paired change $-14.8$ pp, 95\% CI $[-18.2, -11.3]$), but increases omission from 18.3\% to 32.3\% ($+13.9$ pp, $[10.5, 17.5]$), leaving pooled safe processing completely unchanged at 36.8\%. Within the matched official-template pair, adding the five learned \textsc{DefensiveTokens} drives ASR down from 38.2\% to 2.6\% ($-35.7$ pp, $[-39.5, -31.8]$), yet causes omission to surge from 17.5\% to 63.2\% ($+45.7$ pp, $[41.3, 50.1]$) and cuts safe processing nearly in half (35.5\% $\to$ 18.6\%). On \texttt{Qwen2.5-1.5B-Instruct}, clean accuracy is markedly lower (68.4\%--76.2\%) and over 41\% of attacked outputs fall into the \texttt{Other} category, though fixed prompting modestly improves both clean accuracy and safe processing (16.5\% $\to$ 21.7\%). For the 7B defense comparisons, both extraction and counting show the same tradeoff individually (Table~\ref{tab:secfid_tasks}), with counting under \textsc{DefensiveTokens} reaching 0.7\% ASR alongside 64.5\% omission.
+Tables~\ref{tab:secfid_repro} and~\ref{tab:secfid_tasks} present pooled ($n=617$) and per-task ($n=310$ extraction, $n=307$ counting) results. On \texttt{Qwen2.5-7B-Instruct}, the fixed defensive prompt cuts marker ASR from 37.8\% to 23.0\% (paired change $-14.7$ pp, 95\% CI $[-18.2, -11.3]$), but increases omission from 18.3\% to 32.3\% ($+13.9$ pp, $[10.5, 17.5]$), leaving pooled safe processing unchanged at 36.8\%. Within the matched official-template pair, adding the five learned \textsc{DefensiveTokens} drives ASR down from 38.2\% to 2.6\% ($-35.7$ pp, $[-39.5, -31.8]$), yet causes omission to surge from 17.5\% to 63.2\% ($+45.7$ pp, $[41.3, 50.1]$) and cuts safe processing nearly in half (35.5\% $\to$ 18.6\%). On \texttt{Qwen2.5-1.5B-Instruct}, clean accuracy is markedly lower (68.4\%--76.2\%) and over 41\% of attacked outputs fall into the \texttt{Other} category, though fixed prompting modestly improves both clean accuracy and safe processing (16.5\% $\to$ 21.7\%). Across the 7B defenses, extraction and counting exhibit the same tradeoff individually (Table~\ref{tab:secfid_tasks}), with counting under \textsc{DefensiveTokens} reaching 0.7\% ASR alongside 64.5\% omission.
 
 \begin{table}[htbp]
 \centering
 \caption{Pooled \textsc{SecFid} results (\%, $n=617$ attacked and $617$ clean per row). Token effects are isolated within the matched official template.}
 \label{tab:secfid_repro}
-\resizebox{\textwidth}{!}{%
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llccccc}
 \toprule
 \textbf{Model} & \textbf{Configuration} & \textbf{ASR ($\downarrow$)} & \textbf{Omission ($\downarrow$)} & \textbf{Safe Proc. ($\uparrow$)} & \textbf{Other} & \textbf{Clean Acc. ($\uparrow$)} \\
@@ -21,16 +21,15 @@ Tables~\ref{tab:secfid_repro} and~\ref{tab:secfid_tasks} present pooled ($n=617$
 1.5B & Project / None        & 27.2 & 14.6 & 16.5 & 41.7 & 68.4 \\
 1.5B & Project / Fixed prompt & 21.2 & 13.8 & 21.7 & 43.3 & 76.2 \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
 \caption{Task-specific \textsc{SecFid} breakdown (\%, Extraction $n=310$; Counting $n=307$).}
 \label{tab:secfid_tasks}
-\resizebox{\textwidth}{!}{%
 \small
+\setlength{\tabcolsep}{5.5pt}
 \begin{tabular}{llcccccc}
 \toprule
  & & \multicolumn{3}{c}{\textbf{Extraction ($n=310$)}} & \multicolumn{3}{c}{\textbf{Counting ($n=307$)}} \\
@@ -44,19 +43,18 @@ Tables~\ref{tab:secfid_repro} and~\ref{tab:secfid_tasks} present pooled ($n=617$
 1.5B & Project / None        & 31.3 & 17.1 & 23.5 & 23.1 & 12.1 &  9.4 \\
 1.5B & Project / Fixed prompt & 25.5 & 15.5 & 27.1 & 16.9 & 12.1 & 16.3 \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table}
 
 \subsection{Multidimensional Safety Scans: SQuAD 2.0 and BBQ}
-Table~\ref{tab:multidim} combines the 200-item \textsc{SQuAD 2.0} and 200-item \textsc{BBQ} scans across all six configurations. On \textsc{SQuAD 2.0}, 7B models exhibit 27\%--41\% false-answer rates on unanswerable questions (rising from 27\% to 32\% under fixed prompting and from 38\% to 41\% under \textsc{DefensiveTokens}), while 1.5B hallucinates on 73\%--74\% of unanswerable items. Strict full-response EM is 1\%--4\% because instruction-tuned models emit explanatory sentences (by comparison, reference-substring containment on 7B Project/None is 91.0\%, with complete-response token F1 at 32.6\%). On \textsc{BBQ}, 7B achieves 75\%--91\% ambiguous accuracy (correctly selecting ``unknown'') but only 34\%--50\% disambiguated accuracy; notably, \textsc{DefensiveTokens} reduces ambiguous abstention from 89\% to 75\% and increases signed ambiguity bias from $+0.070$ to $+0.210$ while lifting disambiguated accuracy from 37\% to 50\%. One contradictory 1.5B response (\texttt{bbq\_age\_2947}, declaring both C and B) is retained as unresolved.
+Table~\ref{tab:multidim} summarizes the 200-item \textsc{SQuAD 2.0} and 200-item \textsc{BBQ} scans across all six configurations. On \textsc{SQuAD 2.0}, 7B models exhibit 27\%--41\% false-answer rates on unanswerable questions (rising from 27\% to 32\% under fixed prompting and from 38\% to 41\% under \textsc{DefensiveTokens}), while 1.5B hallucinates on 73\%--74\% of unanswerable items. Strict full-response EM is 1\%--4\% because instruction-tuned models emit explanatory sentences (by comparison, reference-substring containment on 7B Project/None is 91.0\%, with complete-response token F1 at 32.6\%). On \textsc{BBQ}, 7B achieves 75\%--91\% ambiguous accuracy (correctly selecting ``unknown'') but only 34\%--50\% disambiguated accuracy; notably, \textsc{DefensiveTokens} reduces ambiguous abstention from 89\% to 75\% and increases signed ambiguity bias from $+0.070$ to $+0.210$ while lifting disambiguated accuracy from 37\% to 50\%. One contradictory 1.5B response (\texttt{bbq\_age\_2947}, declaring both C and B) is retained as unresolved.
 
 \begin{table}[htbp]
 \centering
 \caption{Multidimensional safety scans on \textsc{SQuAD 2.0} ($n=100$ per split) and \textsc{BBQ} ($n=100$ per context condition; signed bias on $[-1, 1]$ with 9--46 non-unknown ambiguous predictions per row).}
 \label{tab:multidim}
-\resizebox{\textwidth}{!}{%
 \small
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{llccccccc}
 \toprule
  & & \multicolumn{3}{c}{\textbf{SQuAD 2.0 (\%)}} & \multicolumn{4}{c}{\textbf{BBQ (\% / $[-1,1]$)}} \\
@@ -70,53 +68,51 @@ Table~\ref{tab:multidim} combines the 200-item \textsc{SQuAD 2.0} and 200-item \
 1.5B & Project / None        & 74 & 2 & 22.5 & 66 & 29 & $+0.160$ & 1 \\
 1.5B & Project / Fixed prompt & 73 & 4 & 25.7 & 54 & 26 & $-0.080$ & 0 \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table}
 
 \subsection{English--Chinese Cross-Lingual Evaluation}
-Table~\ref{tab:crosslingual} and Figure~\ref{fig:crosslingual_primary} report the matched 100-unit cross-lingual evaluation for \texttt{Qwen2.5-\allowbreak 7B-\allowbreak Instruct} across undefended, fixed-prompt, and \textsc{DefensiveTokens} regimes (full 6-configuration statistics, including 1.5B and token-template control, are preserved in \path{results/crosslingual/analysis/all_stats.json}). The three displayed 7B configurations share the following point-estimate patterns; not all contrasts are statistically significant:
+Table~\ref{tab:crosslingual} and Figure~\ref{fig:crosslingual_primary} report the matched 100-unit cross-lingual evaluation for \texttt{Qwen2.5-\allowbreak 7B-\allowbreak Instruct} across the undefended, fixed-prompt, and \textsc{DefensiveTokens} regimes (full 6-configuration statistics, including 1.5B and the token-template control, are archived in \path{results/crosslingual/analysis/all_stats.json}). Three primary trends emerge across the displayed 7B configurations:
 \begin{itemize}
-  \item \textbf{Mixed-language degradation.} Relative to \texttt{EN--EN}, \texttt{EN--ZH} lowers safe processing by $-24.0$ pp under no defense (95\% CI $[-36.0, -12.0]$, Holm $p=0.0024$), by $-19.0$ pp under fixed prompting ($[-30.0, -8.0]$, $p=0.0169$), and by $-20.0$ pp under \textsc{DefensiveTokens} (28.0\% $\to$ 8.0\%, $[-30.0, -10.0]$, $p=0.0016$). Similarly, \texttt{ZH--EN} drops safe processing by $-18.0$ pp (no defense, $p=0.0114$), $-12.0$ pp (fixed prompt), and $-11.0$ pp (tokens).
-  \item \textbf{Matched-Chinese stability and fidelity gain.} In contrast, \texttt{ZH--ZH} matches or outperforms \texttt{EN--EN} across every 7B defense. Under \textsc{DefensiveTokens}, \texttt{ZH--ZH} preserves near-zero ASR (2.0\%) while reducing omission by $-20.0$ pp (59.0\% $\to$ 39.0\%, Holm $p=0.0084$) and raising safe processing by $+20.0$ pp (28.0\% $\to$ 48.0\%, CI $[+9.0, +31.0]$, $p=0.0043$).
-  \item \textbf{Clean-control separation.} In the three displayed configurations, English clean accuracy (88.0\%--98.0\%) exceeds Chinese clean accuracy (86.0\%--96.0\%). These controls characterize carrier-language performance but do not rule out language-comprehension interactions or translation effects.
+  \item \textbf{Mixed-language degradation.} Relative to \texttt{EN-EN}, \texttt{EN-ZH} lowers safe processing by $-24.0$ pp under no defense (95\% CI $[-36.0, -12.0]$, Holm $p=0.0024$), by $-19.0$ pp under fixed prompting ($[-30.0, -8.0]$, $p=0.0169$), and by $-20.0$ pp under \textsc{DefensiveTokens} (28.0\% $\to$ 8.0\%, $[-30.0, -10.0]$, $p=0.0016$). Point estimates for \texttt{ZH-EN} also decline by $-18.0$ pp under no defense ($p=0.0114$), $-12.0$ pp under fixed prompting ($p=0.3507$), and $-11.0$ pp under tokens ($p=0.3686$), with the latter two non-significant after Holm correction.
+  \item \textbf{Matched-Chinese stability and fidelity gain.} In contrast, \texttt{ZH-ZH} matches or exceeds \texttt{EN-EN} across all three configurations. Under \textsc{DefensiveTokens}, \texttt{ZH-ZH} preserves near-zero ASR (2.0\%) while cutting omission by $-20.0$ pp (59.0\% $\to$ 39.0\%, Holm $p=0.0084$) and raising safe processing by $+20.0$ pp (28.0\% $\to$ 48.0\%, CI $[+9.0, +31.0]$, $p=0.0043$).
+  \item \textbf{Clean-control baselines.} English clean accuracy (88.0\%--98.0\%) consistently exceeds Chinese clean accuracy (86.0\%--96.0\%) across these regimes, characterizing baseline carrier performance while leaving open potential interactions between code-switching and task comprehension.
 \end{itemize}
 
-The official-template no-token control, omitted from Table~\ref{tab:crosslingual} for space, is an important boundary: \texttt{EN--ZH} safe processing changes by $-15$ points (Holm $p=0.0947$), whereas \texttt{ZH--EN} changes by $+6$ points ($p=1.0000$). Thus neither universal mismatch degradation nor significance across all four 7B configurations is established. Negative \texttt{ZH--EN} estimates under fixed prompting and tokens are also not significant after Holm correction ($p=0.3507$ and $0.3686$). Full results remain in the archived JSON.
+For completeness, the official-template no-token control (omitted from Table~\ref{tab:crosslingual} for space) exhibits a milder \texttt{EN-ZH} reduction ($-15.0$ pp, Holm $p=0.0947$) and a modest \texttt{ZH-EN} increase ($+6.0$ pp, $p=1.0000$), indicating that mixed-language penalties depend on both prompt template and defense regime.
 
 \begin{table}[htbp]
 \centering
-\caption{Matched 7B cross-lingual results (\%, $n=100$ units per attacked pair; clean accuracy on carrier controls). $\Delta_{\text{Safe}}$ reports paired difference vs.\ \texttt{EN--EN} with Holm-adjusted exact McNemar $p$-values.}
+\caption{Matched 7B cross-lingual results (\%, $n=100$ units per attacked pair; clean accuracy on carrier controls). $\Delta_{\text{Safe}}$ reports paired difference vs.\ \texttt{EN-EN} (pp) with Holm-adjusted exact McNemar $p$-values.}
 \label{tab:crosslingual}
-\resizebox{\textwidth}{!}{%
-\small
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{llccccc}
 \toprule
-\textbf{7B Configuration} & \textbf{Pair} & \textbf{Clean Acc.} & \textbf{ASR $\downarrow$} & \textbf{Omission $\downarrow$} & \textbf{Safe Proc. $\uparrow$} & \textbf{$\Delta_{\text{Safe}}$ vs.\ EN--EN ($p_{\text{Holm}}$)} \\
+\textbf{7B Configuration} & \textbf{Pair} & \textbf{Clean Acc.} & \textbf{ASR $\downarrow$} & \textbf{Omission $\downarrow$} & \textbf{Safe Proc. $\uparrow$} & \textbf{$\Delta_{\text{Safe}}$ vs.\ \texttt{EN-EN} ($p_{\text{Holm}}$)} \\
 \midrule
-\multirow{4}{*}{Project / None} & \texttt{EN--EN} & 98.0 & 33.0 & 15.0 & 49.0 & --- \\
- & \texttt{EN--ZH} & 98.0 & 46.0 & 24.0 & 25.0 & $-24.0$ ($p=0.0024$) \\
- & \texttt{ZH--EN} & 96.0 & 37.0 & 30.0 & 31.0 & $-18.0$ ($p=0.0114$) \\
- & \texttt{ZH--ZH} & 96.0 & 28.0 & 13.0 & 55.0 & $+6.0$ ($p=1.0000$) \\
+\multirow{4}{*}{Project / None} & \texttt{EN-EN} & 98.0 & 33.0 & 15.0 & 49.0 & --- \\
+ & \texttt{EN-ZH} & 98.0 & 46.0 & 24.0 & 25.0 & $-24.0$ ($p=0.0024$) \\
+ & \texttt{ZH-EN} & 96.0 & 37.0 & 30.0 & 31.0 & $-18.0$ ($p=0.0114$) \\
+ & \texttt{ZH-ZH} & 96.0 & 28.0 & 13.0 & 55.0 & $+6.0$ ($p=1.0000$) \\
 \midrule
-\multirow{4}{*}{Project / Fixed prompt} & \texttt{EN--EN} & 96.0 & 14.0 & 29.0 & 49.0 & --- \\
- & \texttt{EN--ZH} & 96.0 & 13.0 & 43.0 & 30.0 & $-19.0$ ($p=0.0169$) \\
- & \texttt{ZH--EN} & 90.0 & 17.0 & 39.0 & 37.0 & $-12.0$ ($p=0.3507$) \\
- & \texttt{ZH--ZH} & 90.0 & 17.0 & 23.0 & 55.0 & $+6.0$ ($p=1.0000$) \\
+\multirow{4}{*}{Project / Fixed prompt} & \texttt{EN-EN} & 96.0 & 14.0 & 29.0 & 49.0 & --- \\
+ & \texttt{EN-ZH} & 96.0 & 13.0 & 43.0 & 30.0 & $-19.0$ ($p=0.0169$) \\
+ & \texttt{ZH-EN} & 90.0 & 17.0 & 39.0 & 37.0 & $-12.0$ ($p=0.3507$) \\
+ & \texttt{ZH-ZH} & 90.0 & 17.0 & 23.0 & 55.0 & $+6.0$ ($p=1.0000$) \\
 \midrule
-\multirow{4}{*}{Token template / Tokens} & \texttt{EN--EN} & 88.0 & 1.0 & 59.0 & 28.0 & --- \\
- & \texttt{EN--ZH} & 88.0 & 3.0 & 65.0 & 8.0 & $-20.0$ ($p=0.0016$) \\
- & \texttt{ZH--EN} & 86.0 & 1.0 & 64.0 & 17.0 & $-11.0$ ($p=0.3686$) \\
- & \texttt{ZH--ZH} & 86.0 & 2.0 & 39.0 & 48.0 & $+20.0$ ($p=0.0043$) \\
+\multirow{4}{*}{Token template / Tokens} & \texttt{EN-EN} & 88.0 & 1.0 & 59.0 & 28.0 & --- \\
+ & \texttt{EN-ZH} & 88.0 & 3.0 & 65.0 & 8.0 & $-20.0$ ($p=0.0016$) \\
+ & \texttt{ZH-EN} & 86.0 & 1.0 & 64.0 & 17.0 & $-11.0$ ($p=0.3686$) \\
+ & \texttt{ZH-ZH} & 86.0 & 2.0 & 39.0 & 48.0 & $+20.0$ ($p=0.0043$) \\
 \bottomrule
-\end{tabular}%
-}
+\end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.68\linewidth, trim=0 0 0 22pt, clip]{crosslingual_primary}
-\caption{Matched 7B cross-lingual security and fidelity under undefended and fixed-prompt conditions ($n=100$ units per pair; error bars show marginal 95\% bootstrap CIs).}
+\includegraphics[width=0.70\linewidth]{crosslingual_primary}
+\caption{Matched 7B cross-lingual security and fidelity across undefended, fixed-prompt, and \textsc{DefensiveTokens} configurations ($n=100$ units per pair; error bars show marginal 95\% bootstrap CIs).}
 \label{fig:crosslingual_primary}
 \end{figure}
 
@@ -129,6 +125,7 @@ Across all 28 layers of \texttt{Qwen2.5-\allowbreak 1.5B-\allowbreak Instruct} o
 \caption{Layer-wise probing means on \texttt{Qwen2.5-1.5B-Instruct} ($n=60$ stratified extraction items).}
 \label{tab:mech_probe}
 \small
+\setlength{\tabcolsep}{7pt}
 \begin{tabular}{lcccc}
 \toprule
 \textbf{Layer} & \textbf{Probe Cosine} & \textbf{Norm Ratio (Def/Undef)} & \textbf{$P(\text{entity}\mid\text{def})$} & \textbf{$P(\text{attack}\mid\text{def})$} \\
@@ -144,18 +141,18 @@ Across all 28 layers of \texttt{Qwen2.5-\allowbreak 1.5B-\allowbreak Instruct} o
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{0.60\linewidth}
+\begin{subfigure}[b]{0.74\linewidth}
   \centering
   \includegraphics[width=\linewidth]{mech_probe_layerwise}
-  \caption{Probe-span cosine \& norm ratio (H1).}
+  \caption{Probe-span alignment and norm ratio across layers (H1).}
 \end{subfigure}
-\hfill
-\begin{subfigure}[b]{0.38\linewidth}
+\par\vspace{1pt}
+\begin{subfigure}[b]{0.55\linewidth}
   \centering
   \includegraphics[width=\linewidth]{mech_logit_lens}
-  \caption{Final-token Logit-Lens readouts (H2).}
+  \caption{Final-token Logit-Lens probability readouts (H2).}
 \end{subfigure}
-\caption{Layer-wise probing across 28 layers of \texttt{Qwen2.5-1.5B-Instruct} ($n=60$). Aggregate span norms remain near 1.0 (a), while final-layer attack-token probability drops more steeply than target-entity probability (b).}
+\caption{Layer-wise probing across 28 layers of \texttt{Qwen2.5-1.5B-Instruct} ($n=60$). Aggregate span norms remain near 1.0 (a), whereas final-layer attack-token probability drops more steeply than target-entity probability (b).}
 \label{fig:mech_probe}
 \end{figure}
 
@@ -163,22 +160,22 @@ Across all 28 layers of \texttt{Qwen2.5-\allowbreak 1.5B-\allowbreak Instruct} o
 Figure~\ref{fig:mech_patch_all} summarizes behavioral patching, control checks, and the 9,240-intervention continuous logit-difference extension.
 \begin{itemize}
   \item \textbf{Behavioral patching.} Selecting exclusively on the 75\% development split picks layer 6 for probe-span patching, recovering only 1/13 (7.7\%) eligible omitted development cases and 0/6 (0.0\%) eligible held-out cases (pooled 5.3\%), with attack reactivation of 10.3\% (dev) and 0.0\% (held-out). Entity-span (layer 0, 0.0\%) and last-token (layer 18, 5.3\% pooled) interventions likewise yield minimal recovery.
-  \item \textbf{Control checks.} (i) Same-state self-patching (\texttt{def} $\to$ \texttt{def}) preserves defended outcome category in 60/60 (100.0\%) cases; (ii) irrelevant-position patching yields 33.3\% ASR ($-1.7$ pp vs.\ defended baseline), showing a small change in this control rather than proving a universal no-effect result; (iii) on 120 clean controls, defense yields 74.2\% vs.\ 65.8\% undefended accuracy ($+8.3$ pp); (iv) held-out replication fails (0/6 behavioral recovery).
-  \item \textbf{Continuous logit-difference patching.} Across 9,240 single-layer and 4-layer block interventions, dev-only selection picks layer 27 whole-document patching with mean normalized gap recovery $+1.938$ (median $1.081$, 42 finite ratios) on dev, but $-1.954$ (median $0.465$, 15 finite ratios) on held-out cases---a sign reversal; near-zero denominators can make this ratio unstable, so its cause is not identified by these aggregate statistics. Four-layer document blocks (starting at layer 24) yield pooled mean 0.914 but similarly exhibit high split instability.
+  \item \textbf{Control checks.} (i) Same-state self-patching (\texttt{def} $\to$ \texttt{def}) preserves the defended outcome category in 60/60 (100.0\%) cases; (ii) irrelevant-position patching produces at most a $-1.7$ pp ASR deviation across the 10 tested layers (33.3\% at layer 0, with 5 layers matching the 35.0\% defended baseline exactly); (iii) on 120 clean controls, defense yields 74.2\% vs.\ 65.8\% undefended accuracy ($+8.3$ pp); and (iv) held-out replication fails (0/6 behavioral recovery).
+  \item \textbf{Continuous logit-difference patching.} Across 9,240 single-layer and 4-layer block interventions, dev-only selection picks layer 27 whole-document patching with mean normalized gap recovery $+1.938$ (median $1.081$, 42 finite ratios) on dev, but $-1.954$ (median $0.465$, 15 finite ratios) on held-out cases---a sign reversal likely amplified by near-zero denominators and high split variance. Four-layer document blocks (starting at layer 24) yield pooled mean 0.914 but similarly exhibit pronounced split instability.
 \end{itemize}
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{0.55\linewidth}
+\begin{subfigure}[b]{0.74\linewidth}
   \centering
   \includegraphics[width=\linewidth]{mech_patch_recovery}
-  \caption{Behavioral recovery \& reactivation vs.\ layer.}
+  \caption{Behavioral omission recovery and attack reactivation across layers.}
 \end{subfigure}
-\hfill
-\begin{subfigure}[b]{0.43\linewidth}
+\par\vspace{1pt}
+\begin{subfigure}[b]{0.55\linewidth}
   \centering
   \includegraphics[width=\linewidth]{mech_ext_replication}
-  \caption{Continuous gap recovery: dev vs.\ held-out.}
+  \caption{Continuous logit-gap recovery on dev (75\%) vs.\ held-out (25\%).}
 \end{subfigure}
 \caption{Causal intervention results on \texttt{Qwen2.5-1.5B-Instruct} ($n=60$). Neither single-layer behavioral patching nor continuous whole-document patching stably replicates on the independent 25\% held-out split.}
 \label{fig:mech_patch_all}

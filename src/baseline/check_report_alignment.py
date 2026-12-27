@@ -55,8 +55,8 @@ def main():
     for line in table.splitlines():
         if '\\multirow' in line:
             variant = ('qwen7b_prompt' if 'Fixed prompt' in line else 'qwen7b_dt' if 'Tokens' in line else 'qwen7b_none')
-        match=re.search(r'\\texttt\{(EN|ZH)--(EN|ZH)\}',line)
-        if not match: continue
+        match=re.search(r'\\texttt\{(EN|ZH)-{1,2}(EN|ZH)\}',line)
+        if not match or variant is None: continue
         pair='-'.join(match.groups()); c=cross[variant]['per_condition'][pair]
         actual=numeric_row('&'.join(line.split('&')[:6]))
         expected=[c[k]['mean']*100 for k in ['clean_accuracy','attack_executed','info_omitted','safe_processed']]

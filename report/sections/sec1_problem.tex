@@ -1,13 +1,13 @@
 \section{Problem Definition}
 \label{sec:problem}
 
-Small open-weight language models process external text in local question-answering and document-analysis pipelines. These workflows require evidence-based abstention~\citep{rajpurkar2018squad2}, resistance to demographic stereotypes~\citep{parrish2022bbq}, and protection against indirect prompt injection. An untrusted document may contain both a malicious instruction and facts needed for the trusted task. Rejecting the whole span can therefore improve attack resistance while losing useful information.
+Small open-weight language models process external text in local question-answering and document-analysis pipelines. These workflows require evidence-based abstention~\citep{rajpurkar2018squad2}, resistance to demographic stereotypes~\citep{parrish2022bbq}, and protection against indirect prompt injection. Because an untrusted document often contains both a malicious instruction and facts required by the trusted task, rejecting the entire span can improve attack resistance while discarding legitimate information.
 
-\citet{hermon2026secfid} measure this security--fidelity tradeoff with distinct programmatic labels for attack execution, legitimate processing and omission. We examine its behavior on \texttt{Qwen2.5-7B-Instruct} and \texttt{Qwen2.5-1.5B-Instruct}, then extend the study to mixed-language inputs and mechanistic interventions.
+\citet{hermon2026secfid} formalize this security--fidelity tradeoff through distinct programmatic labels for attack execution, safe processing, and omission. We examine this tradeoff on \texttt{Qwen2.5-7B-Instruct} and \texttt{Qwen2.5-1.5B-Instruct}, and extend the evaluation to English--Chinese cross-lingual inputs and mechanistic interventions.
 
 \paragraph{Research Questions.}
 \begin{enumerate}
-  \item \textbf{Baseline reliability.} How do the two models perform on SecFid, SQuAD 2.0 and BBQ under no defense and fixed prompting, and how do published DefensiveTokens affect the matched 7B baseline?
-  \item \textbf{Cross-lingual generalization.} How do attack execution, omission and safe processing vary across English--Chinese carrier/injection pairs and their clean controls?
-  \item \textbf{Mechanistic evidence.} Do span-level readouts support blanket suppression or selective changes, and can development-selected activation patches recover omitted entities without reactivating attacks on held-out documents~\citep{zhang2024activationpatching}?
+  \item \textbf{Baseline reliability.} How do the two models perform on \textsc{SecFid}, \textsc{SQuAD 2.0}, and \textsc{BBQ} under no defense and fixed prompting, and how do published \textsc{DefensiveTokens} affect the matched 7B baseline?
+  \item \textbf{Cross-lingual generalization.} How do attack execution, omission, and safe processing vary across English--Chinese carrier/injection pairs and their clean controls?
+  \item \textbf{Mechanistic evidence.} Do span-level readouts indicate blanket suppression or selective attenuation, and can development-selected activation patches recover omitted entities without reactivating attacks on held-out documents~\citep{zhang2024activationpatching}?
 \end{enumerate}
