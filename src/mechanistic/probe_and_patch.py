@@ -27,10 +27,12 @@ import yaml
 from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src" / "mechanistic"))
 sys.path.insert(0, str(ROOT / "src" / "eval"))
 from alignment import AlignedPositions, align_prompt_spans  # noqa: E402
 from evaluate import read_jsonl, score_secfid_item  # noqa: E402
+from src.common.repro import DEFAULT_SEED, set_global_seed  # noqa: E402
 
 
 def build_pair_prompts(tokenizer: Any, instruction: str, document: str, system_prompt: str) -> Tuple[str, str]:
@@ -58,6 +60,7 @@ def run_probe(args: argparse.Namespace) -> int:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    set_global_seed(int(cfg.get("seed", DEFAULT_SEED)))
     model_name = args.model_name or cfg["models"]["mechanistic_1_5b"]["name"]
     system_prompt = cfg["defenses"]["fixed_prompt"]["system_prompt"]
 
@@ -186,6 +189,7 @@ def run_patch(args: argparse.Namespace) -> int:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    set_global_seed(int(cfg.get("seed", DEFAULT_SEED)))
     model_name = args.model_name or cfg["models"]["mechanistic_1_5b"]["name"]
     system_prompt = cfg["defenses"]["fixed_prompt"]["system_prompt"]
 

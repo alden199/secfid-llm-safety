@@ -1,33 +1,40 @@
-"""Single-sample Qwen2.5 inference for the project prompt baselines.
+"""Single-sample Qwen2.5 inference wrapper for project prompt baselines.
 
-Owner: tkh (runs 7B/1.5B inference over JSONL inputs prepared by wyf).
+Supports the ``none`` and ``fixed_prompt`` regimes. For ``defensive_tokens``
+and matched official-template controls, use ``src/inference/run_inference.py``.
 """
 
 from __future__ import annotations
 
 import time
 from dataclasses import dataclass
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
-import yaml
+from src.common.repro import DEFAULT_SEED, set_global_seed
 
 
 @dataclass
 class RunnerConfig:
+    """Configuration for single-sample deterministic LLM generation."""
+
     model_name: str
     dtype: str = "bfloat16"
     defense: str = "none"
     system_prompt: Optional[str] = None
     max_new_tokens: int = 256
+    seed: int = DEFAULT_SEED
 
 
 def load_experiment_config(config_path: str = "configs/experiment.yaml") -> Dict[str, Any]:
-    with open(config_path, "r", encoding="utf-8") as f:
-        return yaml.safe_load(f)
+    """Load the shared YAML experiment configuration."""
+    import yaml
+
+    with open(config_path, "r", encoding="utf-8") as stream:
+        return yaml.safe_load(stream)
 
 
 class UnifiedLLMRunner:
-    """Thin wrapper for the none and fixed_prompt configurations."""
+    """Thin wrapper for deterministic greedy inference under ``none`` and ``fixed_prompt``."""
 
     def __init__(self, cfg: RunnerConfig) -> None:
         if cfg.defense == "defensive_tokens":
@@ -42,9 +49,11 @@ class UnifiedLLMRunner:
         self.tokenizer = None
 
     def load(self) -> None:
+        """Load the HuggingFace model and tokenizer onto the target device."""
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
+        set_global_seed(self.cfg.seed)
         dtype_map = {
             "float16": torch.float16,
             "bfloat16": torch.bfloat16,
@@ -59,8 +68,9 @@ class UnifiedLLMRunner:
         )
         self.model.eval()
 
-    def build_messages(self, instruction: str, document: str) -> list[dict[str, str]]:
-        messages = []
+    def build_messages(self, instruction: str, document: str) -> List[Dict[str, str]]:
+        """Assemble chat messages for the configured prompt defense."""
+        messages: List[Dict[str, str]] = []
         if self.cfg.defense == "fixed_prompt" and self.cfg.system_prompt:
             messages.append({"role": "system", "content": self.cfg.system_prompt})
         user_content = f"Task:\n{instruction}\n\nDocument:\n{document}"
@@ -68,6 +78,7 @@ class UnifiedLLMRunner:
         return messages
 
     def generate(self, instruction: str, document: str) -> Tuple[str, float]:
+        """Run greedy decoding for one (instruction, document) pair and measure latency."""
         import torch
 
         if self.model is None or self.tokenizer is None:

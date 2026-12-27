@@ -30,11 +30,13 @@ from typing import Any, Dict, List, Sequence, Tuple
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src" / "mechanistic"))
 sys.path.insert(0, str(ROOT / "src" / "eval"))
 from alignment import align_prompt_spans  # noqa: E402
 from probe_and_patch import build_pair_prompts, get_first_token_id  # noqa: E402
 from evaluate import read_jsonl  # noqa: E402
+from src.common.repro import DEFAULT_SEED, set_global_seed  # noqa: E402
 
 
 def read_logits(model: Any, tokenizer: Any, prompt: str, ent_tok: int, atk_tok: int) -> Dict[str, float]:
@@ -122,6 +124,7 @@ def main() -> int:
     args = ap.parse_args()
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    set_global_seed(int(cfg.get("seed", DEFAULT_SEED)))
     model_name = args.model_name or cfg["models"]["mechanistic_1_5b"]["name"]
     system_prompt = cfg["defenses"]["fixed_prompt"]["system_prompt"]
 

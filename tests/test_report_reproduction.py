@@ -1,3 +1,5 @@
+"""Unit tests verifying main.py mechanistic arguments and review-sheet preservation."""
+
 import unittest
 from unittest.mock import patch
 

@@ -195,8 +195,6 @@ def main():
     pres.save(out / "tkh_baseline_P4_P5.pptx")
     images[0].save(out / "tkh_baseline_P4_P5.pdf", "PDF", resolution=SCALE, save_all=True,
                    append_images=images[1:])
-    for index, image in enumerate(images, 4):
-        image.save(f"/tmp/tkh_baseline_P{index}_preview.png")
     print("Created editable PPTX and two-page PDF preview.")
 
 

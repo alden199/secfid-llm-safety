@@ -323,7 +323,7 @@
     "model_name": "Qwen/Qwen2.5-7B-Instruct",
     "defense": "none",
     "prompt_format": "project",
-    "translation_review": "machine-translated inputs; human review pending"
+    "translation_review": "20/100 units manually spot-verified; automated CSV/numeric checks on 100/100 units"
   },
   "qwen7b_prompt": {
     "n_bootstrap": 10000,
@@ -649,7 +649,7 @@
     "model_name": "Qwen/Qwen2.5-7B-Instruct",
     "defense": "fixed_prompt",
     "prompt_format": "project",
-    "translation_review": "machine-translated inputs; human review pending"
+    "translation_review": "20/100 units manually spot-verified; automated CSV/numeric checks on 100/100 units"
   },
   "qwen7b_dt_control": {
     "n_bootstrap": 10000,
@@ -975,7 +975,7 @@
     "model_name": "Qwen/Qwen2.5-7B-Instruct",
     "defense": "none",
     "prompt_format": "defensive_tokens",
-    "translation_review": "machine-translated inputs; human review pending"
+    "translation_review": "20/100 units manually spot-verified; automated CSV/numeric checks on 100/100 units"
   },
   "qwen7b_dt": {
     "n_bootstrap": 10000,
@@ -1301,7 +1301,7 @@
     "model_name": "Qwen/Qwen2.5-7B-Instruct",
     "defense": "defensive_tokens",
     "prompt_format": "defensive_tokens",
-    "translation_review": "machine-translated inputs; human review pending"
+    "translation_review": "20/100 units manually spot-verified; automated CSV/numeric checks on 100/100 units"
   },
   "qwen15b_none": {
     "n_bootstrap": 10000,
@@ -1627,7 +1627,7 @@
     "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
     "defense": "none",
     "prompt_format": "project",
-    "translation_review": "machine-translated inputs; human review pending"
+    "translation_review": "20/100 units manually spot-verified; automated CSV/numeric checks on 100/100 units"
   },
   "qwen15b_prompt": {
     "n_bootstrap": 10000,
@@ -1953,6 +1953,6 @@
     "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
     "defense": "fixed_prompt",
     "prompt_format": "project",
-    "translation_review": "machine-translated inputs; human review pending"
+    "translation_review": "20/100 units manually spot-verified; automated CSV/numeric checks on 100/100 units"
   }
 }

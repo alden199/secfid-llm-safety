@@ -52,5 +52,7 @@ datasets:
     combos: ["EN-EN", "EN-ZH", "ZH-EN", "ZH-ZH"]
     include_clean_control: true
   mechanistic:
-    stratified_groups_n: 40
+    stratified_groups_n: 60
     heldout_ratio: 0.25
+    max_new_tokens_selection: 64
+    max_new_tokens_patching: 96

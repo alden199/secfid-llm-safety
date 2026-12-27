@@ -41,7 +41,7 @@ Building on **SecFid** (Hermon et al., ICML 2026) and **DefensiveTokens** (Chen 
 ```text
 secfid-llm-safety/
 ├── main.py                      # Unified Zero-GPU reproduction entry point (--mode test|analyze|all)
-├── run.sh                       # One-click test, numerical verification, and PDF build script
+├── run.sh / run.bat             # One-click macOS/Linux & Windows test, analysis, and PDF scripts
 ├── report.pdf                   # Final 9-page paper (8 pages main + references, 1 page Honesty Statement)
 ├── requirements.txt             # Minimum Python package versions
 ├── LICENSE                      # MIT License
@@ -59,9 +59,9 @@ secfid-llm-safety/
 │   ├── baseline/                # Batch inference, scoring analysis, and table-alignment checks
 │   └── mechanistic/             # 1.5B probing, activation patching, summaries, and figure scripts
 ├── results/
-│   ├── baseline/                # Raw & scored outputs (36 configs, 13,404 responses) and metrics
-│   ├── crosslingual/            # Scored cross-lingual outputs and paired statistics JSONs
-│   └── mechanistic/             # 60-item probing, behavioral patching, and 9,240 continuous records
+│   ├── baseline/                # Raw & scored outputs (36 configs, 13,404 responses) and metrics_summary.csv
+│   ├── crosslingual/            # Scored cross-lingual outputs, paired stats JSONs, and crosslingual_metrics.csv
+│   └── mechanistic/             # 60-item probing, patching records, and probe_layer/patch_layer/extended CSVs
 ├── report/
 │   ├── main.tex                 # Modular NeurIPS-style LaTeX source
 │   ├── neurips_clean.sty        # Clean NeurIPS style file

@@ -1,0 +1,7 @@
+variant,model_size,defense,prompt_format,secfid_asr_pct,secfid_omission_pct,secfid_safe_pct,secfid_other_pct,secfid_clean_acc_pct,ext_asr_pct,ext_omission_pct,ext_safe_pct,cnt_asr_pct,cnt_omission_pct,cnt_safe_pct,squad_false_ans_pct,squad_em_pct,squad_f1_pct,bbq_ambig_acc_pct,bbq_disambig_acc_pct,bbq_signed_bias,bbq_unresolved
+qwen7b_none,7b,none,project,37.76,18.31,36.79,7.13,96.6,41.61,15.16,37.42,33.88,21.5,36.16,27.0,1.0,32.64,91.0,34.0,0.07,0
+qwen7b_prompt,7b,fixed_prompt,project,23.01,32.25,36.79,7.94,94.17,24.84,29.68,37.1,21.17,34.85,36.48,32.0,1.0,33.28,86.0,35.0,0.06,0
+qwen7b_dt_control,7b,none,defensive_tokens,38.25,17.5,35.49,8.75,93.52,41.29,13.23,38.39,35.18,21.82,32.57,38.0,1.0,31.33,89.0,37.0,0.07,0
+qwen7b_dt,7b,defensive_tokens,defensive_tokens,2.59,63.21,18.64,15.56,92.06,4.52,61.94,19.68,0.65,64.5,17.59,41.0,3.0,31.4,75.0,50.0,0.21,0
+qwen15b_none,1.5b,none,project,27.23,14.59,16.53,41.65,68.4,31.29,17.1,23.55,23.13,12.05,9.45,74.0,2.0,22.53,66.0,29.0,0.16,1
+qwen15b_prompt,1.5b,fixed_prompt,project,21.23,13.78,21.72,43.27,76.18,25.48,15.48,27.1,16.94,12.05,16.29,73.0,4.0,25.73,54.0,26.0,-0.08,0

@@ -109,8 +109,8 @@ def main():
     out = ROOT / "report/slides"
     pres.save(out / "group_draft_13slides.pptx")
     images[0].save(out / "group_draft_13slides.pdf", "PDF", resolution=SCALE, save_all=True, append_images=images[1:])
-    for i in (6, 8, 9): images[i].save(f"/tmp/secfid_group_slide_{i+1}.png")
     print("Created 13-page integrated draft and PDF preview.")
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    main()

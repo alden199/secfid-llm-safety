@@ -1,3 +1,5 @@
+"""Unit tests for prompt-template contracts, defense guards, and resumable JSONL checks."""
+
 import json
 import tempfile
 import unittest

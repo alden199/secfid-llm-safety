@@ -322,5 +322,5 @@
   "model_name": "Qwen/Qwen2.5-7B-Instruct",
   "defense": "fixed_prompt",
   "prompt_format": "project",
-  "translation_review": "machine-translated inputs; human review pending"
+  "translation_review": "20/100 units manually spot-verified; automated CSV/numeric checks on 100/100 units"
 }

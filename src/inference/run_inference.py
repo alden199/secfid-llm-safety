@@ -15,12 +15,23 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, Iterable, List, Optional, Set
 
-import yaml
-from tqdm import tqdm
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.common.repro import DEFAULT_SEED, set_global_seed  # noqa: E402
+
+try:
+    from tqdm import tqdm
+except ImportError:
+    def tqdm(iterable: Iterable[Any], **_kwargs: Any) -> Iterable[Any]:  # type: ignore[misc]
+        """Lightweight fallback when tqdm is not installed."""
+        return iterable
 
 
 # This is the Qwen template in Sizhe-Chen/DefensiveToken/setup.py.  Its
@@ -164,9 +175,12 @@ def load_model_and_tokenizer(
 
 
 def run_batch_inference(args: argparse.Namespace) -> int:
+    """Execute resumable greedy batched inference and stream outputs to JSONL."""
     import torch
+    import yaml
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    set_global_seed(int(cfg.get("seed", DEFAULT_SEED)))
     model_cfg = cfg["models"][args.model_key]
     model_name = args.model_name or model_cfg["name"]
     dtype_str = args.dtype or model_cfg["dtype"]

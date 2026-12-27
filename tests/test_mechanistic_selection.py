@@ -1,3 +1,5 @@
+"""Unit tests ensuring mechanistic layer selection uses only the development split."""
+
 import unittest
 from src.mechanistic.summarize import patch_summary
 from src.mechanistic.summarize_extended import aggregate, select_development_layers
